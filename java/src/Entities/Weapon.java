@@ -1,28 +1,21 @@
 package Entities;
 
-public class Weapon {
-    private String name;
+public class Weapon extends Stackable {
     private double durability;
     private double damage;
     private double coolDown;
-    private int count = 1;
 
     public Weapon() {}
 
     public Weapon(String name, double durability, double damage, double coolDown) {
-        this.name = name;
-        this.durability = durability;
-        this.damage = damage;
-        this.coolDown = coolDown;
+        this(name, durability, damage, coolDown, 1);
     }
 
     public Weapon(String name, double durability, double damage, double coolDown, int count) {
-        this(name, durability, damage, coolDown);
-        this.count = Math.max(1, count);
-    }
-
-    public String getName() {
-        return name;
+        super(name, count);
+        this.durability = durability;
+        this.damage = damage;
+        this.coolDown = coolDown;
     }
 
     public double getDurability() {
@@ -37,24 +30,8 @@ public class Weapon {
         return coolDown;
     }
 
-    public int getCount() {
-        return count;
-    }
-
-    public void setCount(int count) {
-        this.count = Math.max(1, count);
-    }
-
-    public void increaseCount() {
-        increaseCount(1);
-    }
-
-    public void increaseCount(int amount) {
-        this.count = Math.max(1, this.count + Math.max(0, amount));
-    }
-
     @Override
-    public String toString() {
-        return name + " x" + count;
+    public Weapon copy() {
+        return new Weapon(name, durability, damage, coolDown, count);
     }
 }
