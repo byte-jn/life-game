@@ -1,0 +1,25 @@
+[package]
+name = "life-game"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Text based auto-battler, Rust port of the Java version"
+license = "MIT"
+publish = false
+default-run = "life-game"
+
+[features]
+# Compile the JSON files of ../java/resources/data into the binary, so it
+# runs without the data folder.
+embedded = []
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true

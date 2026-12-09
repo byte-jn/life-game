@@ -31,3 +31,7 @@ __pycache__/
 *.pyc
 out-test/
 .claude/
+
+# Rust build output
+rust/target/
+!rust/src/bin/
