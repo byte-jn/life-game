@@ -5,8 +5,6 @@ import Entities.*;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static Service.MinorFunction.*;
-
 public class Instance {
     private final List<MobEntity> mobs;
     private final List<Weapon> weapons;
@@ -16,6 +14,7 @@ public class Instance {
     private final List<Location> locations;
     private final List<Event> events;
     private final List<Player> players;
+    private final Console console = new Console();
     private Player player;
 
     public Instance() throws Exception {
@@ -152,7 +151,11 @@ public class Instance {
             for (Player player : players) {
                 message.append(" - ").append(player.getDifficultySlogan()).append(" ( ").append(player.getDifficulty()).append(" ) ").append(player.getDifficultyCode()).append("\n");
             }
-            int difficulty = getInputInt(message.toString());
+            Integer difficulty = console.readInt(message.toString());
+            if (difficulty == null) {
+                difficulty = 3;
+                System.out.println("No input, using difficulty " + difficulty);
+            }
             for (Player player : this.players) {
                 if (player.getDifficultyCode() == difficulty) {
                     this.player = player;
@@ -167,11 +170,12 @@ public class Instance {
      * Configures the name, by asking the user if not hard or very hard
      */
     public void configurePlayerName() {
-        if (!player.getName().isEmpty()) {
+        if (player.getName() != null && !player.getName().isEmpty()) {
             player.configure();
             return;
         }
-        player.configure(getInput("How would you like to be known under: "));
+        String name = console.readLine("How would you like to be known under: ");
+        player.configure(name == null || name.isEmpty() ? "Hero" : name);
     }
 
     /**
