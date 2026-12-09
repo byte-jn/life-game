@@ -1,6 +1,6 @@
 [
     {"info": "auf einen Berg"},
-    {"info": "auf die Toilette"},
+    {"info": "auf eine Blumenwiese"},
     {"info": "in einem Wald"},
     {"info": "in eine verlassene Stadt"},
     {"info": "in eine menschenreiche Stadt"},
@@ -8,23 +8,17 @@
     {"info": "in den Himmel"},
     {"info": "in eine Grube"},
     {"info": "in sein Zimmer"},
-    {"info": "auf eine Autobahn"},
-    {"info": "in einen Nachtclub"},
+    {"info": "(ue)ber eine Landstra(sz)e"},
+    {"info": "in eine Burg"},
     {"info": "in einen S(ue)(sz)igkeitenladen"},
     {"info": "durch einen Sumpf"},
-    {"info": "durch die Ho-elle"},
-    {"info": "in eine Bar"},
+    {"info": "durch eine dunkle H(oe)hle"},
+    {"info": "in eine Bibliothek"},
     {"info": "in ein Flugzeug"},
-    {"info": "in McDonalds"},
+    {"info": "auf einen Marktplatz"},
     {"info": "im Kreis"},
-    {"info": "eine Oma an"},
+    {"info": "an einen See"},
     {"info": "in die Schule"},
-    {"info": "durch die Mall"},
-    {"info": "sich in der U-Bahn"}
+    {"info": "durch das Einkaufszentrum"},
+    {"info": "in einen Bahnhof"}
 ]
-
-
-
-
-
-

@@ -22,7 +22,7 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
                 else:
                     weapon = {
                         "name": "Macht der Unendlichkeit",
-                        "waffe": "schoß mit der Magie der Unendlichkeit auf",
+                        "waffe": "wirkt die Magie der Unendlichkeit auf",
                         "attack-s": 1000000000000
                     }
             else:
@@ -45,7 +45,7 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
                 else:
                     weapon = {
                         "name": "Macht der Unendlichkeit",
-                        "waffe": "schoß mit der Magie der Unendlichkeit auf",
+                        "waffe": "wirkt die Magie der Unendlichkeit auf",
                         "attack-s": 1000000000000
                     }
 
@@ -64,10 +64,10 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
             if die > rd.randint(30,301):
                 gegner = moa #zufällige Variable für den Spawn des Dämonenkönigs
                 print(player1["name"] + " kämpft gegen " + gegner["name"])#Anzeige für den Kampf
-                print("Gegner hat sich als Dämonenkönig entpupt")
+                print("Der Gegner hat sich als Dämonenkönig entpuppt")
             else:
                 if automode == "e":
-                    print("Willst du gegen " + str(gegner["name"]) + " kämpfen?")#Anzeige für den Kampf
+                    print("Willst du gegen " + str(gegner["name"]) + " (HP: " + str(gegner["leben"]) + ") kämpfen?")#Anzeige für den Kampf
                 else:
                     print(player1["name"] + " kämpft gegen " + gegner["name"])#Anzeige für den Kampf
             if rd.randint(1,2) == 1:xs = True #Wer fängt an? Entscheidung durch Zufall
@@ -75,10 +75,10 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
             if automode == "e":
                 print("")
                 time.sleep(standartwartezeit)
-                print("Anfeuern gibt dem Helden 2% mehr schaden, aber der Gegner fängt an")
-                print("Hinweisen lässt den Helden an fangen, aber der Gegner macht mehr schaden")
+                print("Anfeuern gibt dem Helden 20% mehr Schaden, aber der Gegner fängt an")
+                print("Hinweisen lässt den Helden anfangen, aber der Held macht weniger Schaden")
                 print("")
-                print("fliehen (f/n) / kämpfen (k/j) / hinweisen (h) / anfeuern (a) / waffetausch (w) / Huhn Kampf (c)")
+                print("fliehen (f/n) / kämpfen (k/j) / hinweisen (h) / anfeuern (a) / Waffentausch (w) / Huhn kämpft (c)")
                 f = input()
                 print("")
                 if f == "f" or f == "n": 
@@ -105,7 +105,7 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
             time.sleep(standartwartezeit)
             loopcount = 1
             loop = 0
-            while True:#Loop bis Jemand tod ist
+            while True:#Loop bis jemand besiegt ist
                 loop += 1
                 if gegner["leben"] < 1:#Wer gewonnen/verloren hat
                     print(player1["name"] + " hat gegen " + gegner["name"] + " gewonnen")
@@ -121,12 +121,12 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
                         loopcount = loopcount*2
                     dmg = int(float(player1["attack-s"])*(float(rd.randint(80,120))/float(100))*loopcount)
                     gegner["leben"] = gegner["leben"] - dmg
-                    print( player1["name"] + " " + player1["waffe"] + " " + gegner["name"] + ". Und macht " + str(dmg) + " Schaden")
+                    print( player1["name"] + " " + player1["waffe"] + " " + gegner["name"] + " und macht " + str(dmg) + " Schaden")
                     xs = False
                 else:#Gegner schlägt zu
                     dmg = int(float(gegner["attack-s"])*(float(rd.randint(80,120))/float(100))*(float(loopcount)/1000))
                     player1["leben"] = player1["leben"] - dmg
-                    print( gegner["name"] + " " + gegner["waffe"] + " " + player1["name"] + ". Und macht " + str(dmg) + " Schaden")
+                    print( gegner["name"] + " " + gegner["waffe"] + " " + player1["name"] + " und macht " + str(dmg) + " Schaden")
                     xs = True
             if automode == "e":
                 if f == "a":
@@ -144,7 +144,8 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
                             .replace("(oe)", "ö")
                             .replace("(Ue)", "Ü")
                             .replace("(ue)", "ü")
-                            .replace("(sz)", "ß"))
+                            .replace("(sz)", "ß")
+                            .replace("(Sz)", "ẞ"))
             elif isinstance(data, dict):
                 for key, value in data.items():
                     data[key] = lg.replace_umlauts(value)
@@ -155,7 +156,7 @@ class LifeGameMain:#Alle wichtigen abläufe in dieser class
 
 lg = LifeGameMain #class in eine einfache Variable packen um darauf einfach zugreifen zu können
 
-print("Gebe einen Namen ein... ")
+print("Gib einen Namen ein... ")
 name = input()
 print(" ")
 
@@ -214,7 +215,9 @@ if randommode != "r":
         l = 1.5
         m = "d"
 elif randommode == "r":
-    if m in {"dev","s", "a", "b", "c", "d", "e", "f"}:
+    if m not in {"dev","sss","ss","s", "a", "b", "c", "d", "e", "f"}:
+        m = "d"
+    if m in {"dev","sss","ss","s", "a", "b", "c", "d", "e", "f"}:
         match m:
             case "dev": 
                 r = 11
@@ -252,7 +255,7 @@ elif randommode == "r":
 player1 = {"name": name,"alter": 0,"leben": 100*l, "rank": r}
 player1 = lg.weaponsgetaddon(player1)
 
-moa = {"name": "Der Dämonenkönig","alter": rd.randint(101,1000000),"attack-s": 90000000,"leben": 500000,"waffe": "schießt mit Atomic gegen", "rank": 10}
+moa = {"name": "Der Dämonenkönig","alter": rd.randint(101,1000000),"attack-s": 90000000,"leben": 500000,"waffe": "wirkt dunkle Magie auf", "rank": 10}
 
 die = 0
 dieten = 1
@@ -262,14 +265,14 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
     if goblin1["leben"] < 1 and goblin1["name"] == moa["name"]:#Ende wenn der Dämonenkönig stirbt
         print("")
         print(player1["name"] + " hat gegen den " + goblin1["name"] + " gewonnen")
-        print("Warte. Was!? Wie!?")
+        print("Ein großer Sieg!")
         time.sleep(standartwartezeit)
-        print("Auf Jeden Fall ist die Welt jetzt befreit")
+        print("Die Welt ist jetzt befreit")
         print("Vielen Dank")
         break      
     if player1["leben"] < 1:#Ende wenn Player1 stirbt
         print("")
-        print(player1["name"] + " wurde besiegt er war " + str(player1["alter"]) + " jahre alt"),
+        print(player1["name"] + " wurde besiegt. " + player1["name"] + " war " + str(player1["alter"]) + " Jahre unterwegs.")
         break
     
     player1["alter"] += 1
@@ -295,7 +298,7 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
         print(player1["name"] + " " + verb["verb"] + " " + location["info"])
     else:
         enemy = rd.choice(enemylist)
-        bodylocationslist = ["an totem " + enemy["name"] + " vorbei","an einem " + enemy["name"] + " vorbei"] 
+        bodylocationslist = ["an einem schlafenden " + enemy["name"] + " vorbei","an einem " + enemy["name"] + " vorbei"] 
         bodylocation = rd.choice(bodylocationslist)
         print(player1["name"] + " " + verb["verb"] + " " + bodylocation)
     print("")
@@ -312,8 +315,8 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
                         enemy = lg.fight(player1,enemy,die*dieten,automode)
                         goblin1 = enemy
                         if enemy["leben"] < 1:
-                            print(enemy["name"] + " ist gestorben er war " + str(enemy["alter"]) + " Jahre alt")
-                            die += enemy["rank"] #die beschreibt wie oft jemand schon gestorben sind. Um später dann den Dämonenkönig auszuwählen
+                            print(enemy["name"] + " wurde besiegt")
+                            die += enemy["rank"] #die zählt die Ränge der besiegten Gegner. Um später dann den Dämonenkönig auszuwählen
                         print(" ")
                         print(" ")
         else:
@@ -326,14 +329,14 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
                         enemy["alter"] += rd.randint(0,30)
                         enemy["leben"] = int(float(enemy["leben"]) * (float(rd.randint(80 ,120))/100))
                         enemy = lg.weaponsgetaddon(enemy)
-                        print(player1["name"] + " beobachtet kampf zwischen " + str(enemy["name"]) + " und " + str(enemy1["name"]))
+                        print(player1["name"] + " beobachtet einen Kampf zwischen " + str(enemy["name"]) + " und " + str(enemy1["name"]))
                         print(" ")
                         print(" ")
                         enemy = lg.fight(enemy,enemy1,die*dieten,"a")
                         if enemy["leben"] < 1:
-                            print(enemy["name"] + " ist gestorben er war " + str(enemy["alter"]) + " Jahre alt")
+                            print(enemy["name"] + " wurde besiegt")
                         elif enemy1["leben"] < 1:
-                            print(enemy1["name"] + " ist gestorben er war " + str(enemy1["alter"]) + " Jahre alt")
+                            print(enemy1["name"] + " wurde besiegt")
                         print(" ")
                         print(" ")
 
@@ -359,11 +362,11 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
                     case "dev": 
                         l = 10000
                         standartwartezeit = 0.2
-                        print(player1["name"] + "ist jetzt auf dem maximalem Level")
+                        print(player1["name"] + " ist jetzt auf dem maximalen Level")
                         m = "ssss"
                     case "sss": 
                         l = 1000
-                        print(player1["name"] + "ist jetzt auf dem maximalem Level")
+                        print(player1["name"] + " ist jetzt auf dem maximalen Level")
                         m = "ssss"
                     case "ss": 
                         l = 100
@@ -397,11 +400,11 @@ while True:# Wiederholung Unendlich mit einigen außnahmen
                         m = "ssss"
                     case "dev":
                         l = 1000
-                        print(player1["name"] + "ist jetzt auf dem maximalem Level")
+                        print(player1["name"] + " ist jetzt auf dem maximalen Level")
                         m = "ssss"
                     case "sss": 
                         l = 1000
-                        print(player1["name"] + "ist jetzt auf dem maximalem Level")
+                        print(player1["name"] + " ist jetzt auf dem maximalen Level")
                         m = "ssss"
                     case "ss": 
                         l = 100
