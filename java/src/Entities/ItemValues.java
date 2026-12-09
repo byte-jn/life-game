@@ -1,4 +1,4 @@
-package Entitys;
+package Entities;
 
 public class ItemValues {
     private double durabilityIncrease;

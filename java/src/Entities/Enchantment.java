@@ -1,21 +1,21 @@
-package Entitys;
+package Entities;
 
-public class Item {
+public class Enchantment {
     private String name;
     private String description;
-    private String group;
+    private ItemValues change;
     private int count = 1;
 
-    public Item() {}
+    public Enchantment() {}
 
-    public Item(String name, String description, String group) {
+    public Enchantment(String name, String description, ItemValues change) {
         this.name = name;
         this.description = description;
-        this.group = group;
+        this.change = change;
     }
 
-    public Item(String name, String description, String group, int count) {
-        this(name, description, group);
+    public Enchantment(String name, String description, ItemValues change, int count) {
+        this(name, description, change);
         this.count = Math.max(1, count);
     }
 
@@ -27,8 +27,8 @@ public class Item {
         return description;
     }
 
-    public String getGroup() {
-        return group;
+    public ItemValues getChange() {
+        return change;
     }
 
     public int getCount() {

@@ -14,7 +14,7 @@ public class Main {
     private static void run() throws Exception {
         Instance instance = new Instance();
 
-        instance.chosePlayerDifficulty();
+        instance.choosePlayerDifficulty();
         instance.configurePlayerName();
         while (instance.playerAlive()) {
             instance.wanderAround();

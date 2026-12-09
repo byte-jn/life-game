@@ -1,13 +1,13 @@
 package Service;
 
-import Entitys.Weapon;
-import Entitys.Enchantment;
-import Entitys.Item;
-import Entitys.Info;
-import Entitys.MobEntity;
-import Entitys.Location;
-import Entitys.Event;
-import Entitys.Player;
+import Entities.Weapon;
+import Entities.Enchantment;
+import Entities.Item;
+import Entities.Info;
+import Entities.MobEntity;
+import Entities.Location;
+import Entities.Event;
+import Entities.Player;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.util.ArrayList;
