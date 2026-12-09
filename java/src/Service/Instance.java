@@ -18,14 +18,14 @@ public class Instance {
     private Player player;
 
     public Instance() throws Exception {
-        mobs = EntityRepository.getMobEntities();
-        weapons = EntityRepository.getWeapons();
-        enchantments = EntityRepository.getEnchantments();
-        items = EntityRepository.getItems();
-        infos = EntityRepository.getInfos();
-        locations = EntityRepository.getLocations();
-        events = EntityRepository.getEvents();
-        players = EntityRepository.getPlayers();
+        mobs = EntityRepository.loadAll("mobs", MobEntity.class);
+        weapons = EntityRepository.loadAll("weapons", Weapon.class);
+        enchantments = EntityRepository.loadAll("enchantments", Enchantment.class);
+        items = EntityRepository.loadAll("items", Item.class);
+        infos = EntityRepository.loadAll("infos", Info.class);
+        locations = EntityRepository.loadAll("locations", Location.class);
+        events = EntityRepository.loadAll("events", Event.class);
+        players = EntityRepository.loadAll("initialPlayer", Player.class);
         player = null;
     }
 
