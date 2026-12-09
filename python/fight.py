@@ -43,13 +43,13 @@ def fight(player1,enemy,die, a, moa, standartwartezeit, randommode):#Der Kampf
         enemy = moa #random variable for the Demon King spawn
         print(player1["name"] + " fights against " + enemy["name"])#Display for the fight
         print("Opponent has revealed himself as the Demon King")
-    if automode == "e":
+    if automode == "i":
             print("Do you want to fight against " + str(enemy["name"]) + " (HP: " + str(enemy["leben"]) + ")?")#Display for the fight
     else:
             print(player1["name"] + " fights against " + enemy["name"])#Display for the fight
     if rd.randint(1,2) == 1:xs = True #Who starts? Decision by chance
     else: xs = False
-    if automode == "e":
+    if automode == "i":
         print("")
         time.sleep(standartwartezeit)
         print("Cheering gives the hero 2% more damage, but the opponent starts")
@@ -105,7 +105,7 @@ def fight(player1,enemy,die, a, moa, standartwartezeit, randommode):#Der Kampf
             player1["leben"] = player1["leben"] - dmg
             print( enemy["name"] + " " + enemy["waffe"] + " " + player1["name"] + ". And deals " + str(dmg) + " damage")
             xs = True
-    if automode == "e":
+    if automode == "i":
         if f == "a":
             player1["attack-s"] = player1["attack-s"] / 1.2
         elif f == "h": 
