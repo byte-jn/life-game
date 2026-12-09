@@ -1,6 +1,6 @@
 {
   "name": "Power",
-  "description": "stronger arrows",
+  "description": "Every strike lands harder, at the cost of a slightly slower rhythm.",
   "change": {
     "durabilityIncrease": 0,
     "damageIncrease": 20,

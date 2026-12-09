@@ -2,9 +2,12 @@
   "difficultySlogan": "Call me Terror",
   "difficulty": "hard",
   "difficultyCode": 4,
-  "name" : "Terror",
-  "health": 1000,
-  "regenerationRate": 10,
-  "enemyDamageMultiplier": 2,
-  "weapon": ["Sword"]
+  "name": "Terror",
+  "health": 900,
+  "regenerationRate": 8,
+  "enemyDamageMultiplier": 1.5,
+  "weapon": [
+    "Sword"
+  ],
+  "respawns": 3
 }

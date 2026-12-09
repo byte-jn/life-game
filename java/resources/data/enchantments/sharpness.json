@@ -1,6 +1,6 @@
 {
   "name": "Sharpness",
-  "description": "hot",
+  "description": "A finely honed edge: more damage, a little more wear.",
   "change": {
     "durabilityIncrease": -5,
     "damageIncrease": 10,
