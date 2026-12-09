@@ -11,7 +11,7 @@ There are three versions:
 | [`rust/`](rust/) | port of the Java version (2026) | Rust 1.80+ | `release/rust` |
 
 `main` holds all three versions. `release/python/en` contains only the Python
-version, `release/python/de/main` its German original. Older German variants:
+version, `release/python/de` its German original. Older German variants:
 `release/python/windowmode`, `release/python/henry` and `release/python/beta`
 (the first single-file version from June 2024). `release/java` and
 `release/rust` are the branches the Java version and the Rust port were
