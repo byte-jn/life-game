@@ -13,6 +13,8 @@ public class MobEntity {
     private String name;
     private int health;
     private int regenerationRate;
+    /** The boss ends the game when defeated. */
+    private boolean boss;
     @JsonProperty("weapon")
     private List<String> weaponNames = new ArrayList<>();
     @JsonProperty("enchantments")
@@ -47,6 +49,7 @@ public class MobEntity {
         mob.name = name;
         mob.initHealth((int) Math.round(health * (1 + Rules.MOB_LEVEL_SCALING * (playerLevel - 1))));
         mob.regenerationRate = regenerationRate;
+        mob.boss = boss;
         mob.weaponNames = new ArrayList<>(weaponNames);
         mob.enchantmentNames = new ArrayList<>(enchantmentNames);
         for (String weaponName : weaponNames) {
@@ -76,6 +79,10 @@ public class MobEntity {
 
     public int getRegenerationRate() {
         return regenerationRate;
+    }
+
+    public boolean isBoss() {
+        return boss;
     }
 
     public List<String> getWeaponNames() {

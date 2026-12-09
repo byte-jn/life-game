@@ -5,7 +5,6 @@ import Service.EntityRepository;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -68,6 +67,13 @@ public class Catalog {
         }
         if (players.isEmpty()) {
             errors.add("no difficulty in initialPlayer/");
+        }
+        long bosses = mobs.stream().filter(MobEntity::isBoss).count();
+        if (bosses != 1) {
+            errors.add("expected exactly one mob with \"boss\": true, found " + bosses);
+        }
+        if (mobs.size() - bosses < 1) {
+            errors.add("no regular mob in mobs/");
         }
         if (locations.isEmpty()) {
             errors.add("no location in locations/");
@@ -165,8 +171,30 @@ public class Catalog {
         return null;
     }
 
+    /** All mobs including the boss. */
     public List<MobEntity> getMobs() {
-        return Collections.unmodifiableList(mobs);
+        return mobs;
+    }
+
+    /** Mobs for normal encounters (no boss). */
+    public List<MobEntity> getRegularMobs() {
+        List<MobEntity> result = new ArrayList<>();
+        for (MobEntity mob : mobs) {
+            if (!mob.isBoss()) {
+                result.add(mob);
+            }
+        }
+        return result;
+    }
+
+    /** The boss (first mob with boss: true). */
+    public MobEntity getBoss() {
+        for (MobEntity mob : mobs) {
+            if (mob.isBoss()) {
+                return mob;
+            }
+        }
+        throw new DataException("No boss mob (\"boss\": true) in mobs/");
     }
 
     public List<Weapon> getWeapons() {

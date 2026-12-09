@@ -7,7 +7,6 @@ import Entities.MobEntity;
 import Entities.Player;
 
 import java.io.PrintStream;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -23,6 +22,7 @@ public class Instance {
     private Player player;
     private Location location;
     private int turn;
+    private GameOutcome outcome;
 
     public Instance(Catalog catalog, GameOptions options, Console console, PrintStream out) {
         this.catalog = catalog;
@@ -34,15 +34,20 @@ public class Instance {
         this.battle = new Battle(catalog, random, out);
     }
 
-    /** Plays until the game ends and returns the player. */
-    public Player run() {
+    /** Plays until the game ends. */
+    public GameOutcome run() {
         choosePlayerDifficulty();
         configurePlayerName();
-        while (player.isAlive() && (options.maxTurns() <= 0 || turn < options.maxTurns())) {
+        out.println(player.getName() + " sets out on difficulty \"" + player.getDifficultySlogan() + "\".");
+        while (outcome == null) {
+            if (options.maxTurns() > 0 && turn >= options.maxTurns()) {
+                outcome = GameOutcome.TURN_LIMIT;
+                break;
+            }
             playTurn();
             pause();
         }
-        return player;
+        return outcome;
     }
 
     void playTurn() {
@@ -55,7 +60,7 @@ public class Instance {
         }
         if (random.nextDouble() < Rules.ENCOUNTER_CHANCE) {
             encounter();
-            if (!checkDeath()) {
+            if (outcome != null || !checkDeath()) {
                 return;
             }
         }
@@ -121,11 +126,24 @@ public class Instance {
     }
 
     private void encounter() {
-        List<MobEntity> mobs = new ArrayList<>(catalog.getMobs());
-        MobEntity template = mobs.get(random.nextInt(mobs.size()));
+        MobEntity template;
+        if (player.getKills() >= Rules.BOSS_AFTER_KILLS) {
+            template = catalog.getBoss();
+            out.println("The sky turns black. The " + template.getName() + " blocks the way!");
+        } else {
+            List<MobEntity> mobs = catalog.getRegularMobs();
+            template = mobs.get(random.nextInt(mobs.size()));
+        }
         MobEntity mob = template.spawn(catalog, player.getLevel());
         Battle.Result result = battle.fight(player, mob);
         if (result.outcome() != Battle.Outcome.WON) {
+            return;
+        }
+        if (mob.isBoss()) {
+            player.addKill();
+            outcome = GameOutcome.VICTORY;
+            out.println("The " + mob.getName() + " falls. The land is free, and songs about "
+                    + player.getName() + " will be sung for ages.");
             return;
         }
         dropLoot(template);
@@ -154,7 +172,10 @@ public class Instance {
         switch (player.checkDeath()) {
             case TOTEM -> out.println("The Totem Of Undying shatters. " + player.getName() + " rises with full health!");
             case RESPAWN -> out.println(player.getName() + " died and respawns with half health.");
-            case DEAD -> out.println(player.getName() + " died. There is no coming back.");
+            case DEAD -> {
+                outcome = GameOutcome.DEFEAT;
+                out.println(player.getName() + " died. There is no coming back. The darkness wins.");
+            }
             default -> { }
         }
         return player.isAlive();
@@ -179,6 +200,10 @@ public class Instance {
 
     public Player getPlayer() {
         return player;
+    }
+
+    public GameOutcome getOutcome() {
+        return outcome;
     }
 
     public int getTurn() {
