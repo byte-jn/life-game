@@ -46,4 +46,18 @@ def LifeGame():
 
     time.sleep(10)
 
-LifeGame()
+def choose_language():
+    print("Language / Sprache: English (e) / Deutsch (d)")
+    answer = input("> ").strip().lower()
+    return "de" if answer in ("d", "de", "deutsch", "german") else "en"
+
+
+if choose_language() == "de":
+    # The German version lives unchanged in de/ and reads its JSON files from there
+    import os, runpy, sys
+    german = os.path.join(os.path.dirname(os.path.abspath(__file__)), "de")
+    os.chdir(german)
+    sys.path.insert(0, german)
+    runpy.run_path(os.path.join(german, "LifeGame.py"), run_name="__main__")
+else:
+    LifeGame()
