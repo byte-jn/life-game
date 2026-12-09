@@ -33,47 +33,31 @@ out-test/
 .claude/
 # ===== Sprache: python =====
 *.py[cod]
-*.pyo
 .venv/
 venv/
 env/
 *.egg-info/
-.eggs/
 dist/
 build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .tox/
-.nox/
 .coverage
-.coverage.*
 htmlcov/
 .ipynb_checkpoints/
-.hypothesis/
-instance/
-local_settings.py
+.pypirc
 
 # ===== Allgemein: Geheimnisse (niemals committen) =====
 .env
 .env.*
-!.env.example
-!.env.sample
-!.env.template
 *.pem
 *.key
 *.p12
 *.pfx
-*.jks
-*.keystore
-*.crt
-*.cer
 id_rsa*
 id_ed25519*
-id_ecdsa*
-.netrc
-.npmrc
-.pypirc
-.git-credentials
 *.token
-.token
 token.txt
 tokens.json
 *_token
@@ -85,54 +69,23 @@ apikey*
 secret.*
 secrets.*
 credentials.*
-service-account*.json
 client_secret*.json
-auth.json
-*.kdbx
-.aws/
-.ssh/
-.gnupg/
 # Beispiel- und Vorlagedateien ohne echte Werte bleiben erlaubt
 !*.example
 !*.example.*
 !*.sample
 !*.template
 
-# ===== Allgemein: Cache =====
-.cache/
-*.cache
-cache/
-.sass-cache/
-.eslintcache
-.stylelintcache
-.parcel-cache/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
 # ===== Allgemein: Temp und Backup =====
 tmp/
 temp/
-.tmp/
-.temp/
 *.tmp
 *.temp
 *.bak
-*.orig
-*.rej
 *.swp
-*.swo
 *~
-logs/
 .DS_Store
 Thumbs.db
-ehthumbs.db
 desktop.ini
-
-# ===== Allgemein: Editor und Werkzeuge =====
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
 .claude/settings.local.json
 .claude/worktrees/
-.worktrees/
