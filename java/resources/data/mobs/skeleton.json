@@ -1,6 +1,0 @@
-{
-  "name": "skeleton",
-  "health": 80,
-  "regenerationRate": 10,
-  "weapon": ["Bow"]
-}

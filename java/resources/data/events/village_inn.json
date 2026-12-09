@@ -1,8 +1,0 @@
-{
-  "name": "village_inn",
-  "description": "You rest at the inn. A warm meal and a soft bed.",
-  "effect": {
-    "name": "heal",
-    "value": 100
-  }
-}

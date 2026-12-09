@@ -1,24 +1,23 @@
-# life-game
+# life-game (Python version)
 
 A text-based hero story in the terminal with battles, weapons, enemies and locations. It is an auto-battler: you watch what the hero does.
 
-There are two versions:
+This branch (`release/python`) holds only the original Python version (2024). The finished Java version and the Rust port live on `main` (folders `java/` and `rust/`) and on the branches `release/java` and `release/rust`.
 
-| Folder | Status | Language |
-|---|---|---|
-| [`python/`](python/) | original version (2024), finished | Python 3 |
-| [`java/`](java/) | rewrite (2026), finished | Java 17+ |
+## Run
 
-## Python version
+Python 3.10 or newer (the code uses `match`).
 
 ```bash
 cd python
 python LifeGame.py
 ```
 
-New locations and enemies are added in `enemy.json` and `locations.json`.
+## Content
 
-Umlauts are typed as replacement codes (Python version only):
+New locations and enemies are added in `python/enemy.json` and `python/locations.json`.
+
+Umlauts are typed as replacement codes:
 
 ```
 (Ae) = Ä    (ae) = ä
@@ -26,25 +25,6 @@ Umlauts are typed as replacement codes (Python version only):
 (Ue) = Ü    (ue) = ü
 (sz) = ß    (Sz) = ẞ
 ```
-
-## Java version
-
-The Java version is the reference: time based battles with weapon wear and
-enchantments, level ups, weapon drops, events and infos with effects, totems,
-respawns or permadeath, and the Demon King as final boss. All content is JSON
-in [`java/resources/data/`](java/resources/data/).
-
-```bash
-cd java
-javac -cp "lib/*" -d out $(find src -name '*.java')
-java -cp "out:lib/*" Main
-```
-
-Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
-`--name X`, `--max-turns N`, `--help`.
-
-Rules, balance table, tests and the JSON data format (how to add mobs, weapons
-and events): [`java/README.md`](java/README.md).
 
 ## License
 

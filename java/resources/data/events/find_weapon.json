@@ -1,8 +1,0 @@
-{
-  "name": "find_weapon",
-  "description": "Among old ruins you find a weapon that is still usable.",
-  "effect": {
-    "name": "gain_weapon",
-    "value": 1
-  }
-}

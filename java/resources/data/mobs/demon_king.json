@@ -1,7 +1,0 @@
-{
-  "name": "Demon King",
-  "health": 1400,
-  "regenerationRate": 20,
-  "weapon": ["Hellfire Scythe"],
-  "boss": true
-}

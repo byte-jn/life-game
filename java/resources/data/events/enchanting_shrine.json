@@ -1,8 +1,0 @@
-{
-  "name": "enchanting_shrine",
-  "description": "An old shrine glows as you touch it. Your weapons feel different.",
-  "effect": {
-    "name": "gain_enchantment",
-    "value": 1
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "name": "healing_spring",
-  "description": "You drink from the clear water and feel refreshed.",
-  "effect": {
-    "name": "heal",
-    "value": 150
-  }
-}
