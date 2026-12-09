@@ -2,6 +2,7 @@ package Service;
 
 import Entities.Catalog;
 import Entities.Event;
+import Entities.Item;
 import Entities.Location;
 import Entities.MobEntity;
 import Entities.Player;
@@ -12,6 +13,8 @@ import java.util.Random;
 
 /** One game: the turn loop. All random numbers come from {@link #random}. */
 public class Instance {
+    public static final String TREASURE_GROUP = "treasure";
+
     private final Catalog catalog;
     private final GameOptions options;
     private final Console console;
@@ -181,10 +184,52 @@ public class Instance {
         return player.isAlive();
     }
 
+    /** Number of treasure items (group "treasure"). */
+    public int lootCount() {
+        int loot = 0;
+        for (Item item : player.getItems()) {
+            if (TREASURE_GROUP.equals(item.getGroup())) {
+                loot += item.getCount();
+            }
+        }
+        return loot;
+    }
+
+    /** Full report at the end of the game. */
+    public String summary() {
+        String line = "=".repeat(44);
+        return String.join(System.lineSeparator(),
+                line,
+                "Result:       " + (outcome == null ? "-" : outcome.text()),
+                "Name:         " + player.getName(),
+                "Difficulty:   " + player.getDifficultySlogan() + " (" + player.getDifficulty() + ")",
+                "Turns:        " + turn,
+                "Level:        " + player.getLevel(),
+                "Kills:        " + player.getKills(),
+                "Deaths:       " + player.getDeaths(),
+                "Loot:         " + lootCount(),
+                "HP:           " + player.getHealth() + "/" + player.getMaxHealth(),
+                "Weapon:       " + player.getPrimaryWeapon(),
+                "Weapons:      " + listOrNone(player.getWeapons()),
+                "Enchantments: " + listOrNone(player.getEnchantments()),
+                "Items:        " + listOrNone(player.getItems()),
+                "Infos:        " + listOrNone(player.getInfos()),
+                line);
+    }
+
+    private static String listOrNone(List<?> list) {
+        return list.isEmpty() ? "-" : list.toString().substring(1, list.toString().length() - 1);
+    }
+
+    public void printSummary() {
+        out.println();
+        out.println(summary());
+    }
+
     public String statusLine() {
-        return String.format("[Turn %d] Lv %d | HP %d/%d | %s | Kills %d | Deaths %d",
+        return String.format("[Turn %d] Lv %d | HP %d/%d | %s | Kills %d | Deaths %d | Loot %d",
                 turn, player.getLevel(), player.getHealth(), player.getMaxHealth(),
-                player.getPrimaryWeapon(), player.getKills(), player.getDeaths());
+                player.getPrimaryWeapon(), player.getKills(), player.getDeaths(), lootCount());
     }
 
     private void pause() {
