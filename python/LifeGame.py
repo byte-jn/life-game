@@ -54,10 +54,8 @@ def choose_language():
 
 if choose_language() == "de":
     # The German version lives unchanged in de/ and reads its JSON files from there
-    import os, runpy, sys
+    import os, subprocess, sys
     german = os.path.join(os.path.dirname(os.path.abspath(__file__)), "de")
-    os.chdir(german)
-    sys.path.insert(0, german)
-    runpy.run_path(os.path.join(german, "LifeGame.py"), run_name="__main__")
+    sys.exit(subprocess.call([sys.executable, "LifeGame.py"], cwd=german))
 else:
     LifeGame()
