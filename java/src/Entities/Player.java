@@ -22,6 +22,8 @@ public class Player {
     private int regenerationRate;
     private double enemyDamageMultiplier = 1.0;
     private boolean noRespawn;
+    /** Maximum number of respawns, null = unlimited. Ignored with noRespawn. */
+    private Integer respawns;
     @JsonProperty("weapon")
     private List<String> weaponNames = new ArrayList<>();
     @JsonProperty("enchantments")
@@ -69,6 +71,7 @@ public class Player {
         copy.regenerationRate = regenerationRate;
         copy.enemyDamageMultiplier = enemyDamageMultiplier;
         copy.noRespawn = noRespawn;
+        copy.respawns = respawns;
         copy.weaponNames = new ArrayList<>(weaponNames);
         copy.enchantmentNames = new ArrayList<>(enchantmentNames);
         copy.itemNames = new ArrayList<>(itemNames);
@@ -190,7 +193,7 @@ public class Player {
             health = maxHealth;
             return DeathOutcome.TOTEM;
         }
-        if (!noRespawn) {
+        if (canRespawn()) {
             deaths++;
             health = Math.max(1, (int) Math.round(maxHealth * Rules.RESPAWN_HEALTH));
             return DeathOutcome.RESPAWN;
@@ -198,6 +201,19 @@ public class Player {
         health = 0;
         dead = true;
         return DeathOutcome.DEAD;
+    }
+
+    /** True if the player may respawn once more. */
+    public boolean canRespawn() {
+        return !noRespawn && (respawns == null || deaths < respawns);
+    }
+
+    /** Respawns left, or -1 for unlimited. */
+    public int respawnsLeft() {
+        if (noRespawn) {
+            return 0;
+        }
+        return respawns == null ? -1 : Math.max(0, respawns - deaths);
     }
 
     private Item findRevivalTool() {
