@@ -1,11 +1,12 @@
 package Entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Location {
     private String name;
     private String description;
-    private List<String> possibleEvents;
+    private List<String> possibleEvents = new ArrayList<>();
 
     public Location() {}
 
@@ -27,4 +28,3 @@ public class Location {
         return possibleEvents;
     }
 }
-

@@ -1,6 +1,9 @@
 package Service;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -15,7 +18,14 @@ public final class EntityRepository {
     /** Data folder, relative to the working directory (start the game from java/). */
     public static final String DATA_DIR = "resources/data";
 
-    private static final ObjectMapper MAPPER = new ObjectMapper();
+    /**
+     * Reads private fields directly (no setters needed). Unknown properties
+     * stay an error, so typos in JSON files are reported.
+     */
+    private static final ObjectMapper MAPPER = new ObjectMapper()
+            .setVisibility(PropertyAccessor.ALL, Visibility.NONE)
+            .setVisibility(PropertyAccessor.FIELD, Visibility.ANY)
+            .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 
     private EntityRepository() {}
 
