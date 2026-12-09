@@ -1,0 +1,6 @@
+{
+  "name": "zombie",
+  "health": 150,
+  "regenerationRate": 10,
+  "weapon": ["Stone Axe"]
+}

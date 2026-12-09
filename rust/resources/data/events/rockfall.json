@@ -1,0 +1,9 @@
+{
+  "name": "rockfall",
+  "description": "Rocks tumble down the slope and hit you.",
+  "effect": {
+    "name": "lose_health",
+    "value": 30,
+    "group": "danger"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "difficultySlogan": "Don't hurt me",
+  "difficulty": "easy",
+  "difficultyCode": 2,
+  "health": 1000,
+  "regenerationRate": 12,
+  "enemyDamageMultiplier": 0.8,
+  "weapon": [
+    "Sword"
+  ],
+  "respawns": 12
+}
