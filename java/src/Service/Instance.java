@@ -1,29 +1,77 @@
 package Service;
 
-import Entities.*;
+import Entities.Catalog;
+import Entities.Event;
+import Entities.Location;
+import Entities.MobEntity;
+import Entities.Player;
 
+import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/** One game: the turn loop. All random numbers come from {@link #random}. */
 public class Instance {
     private final Catalog catalog;
-    private final Console console = new Console();
-    private final Random random = new Random();
+    private final GameOptions options;
+    private final Console console;
+    private final PrintStream out;
+    private final Random random;
     private final Effects effects;
+    private final Battle battle;
     private Player player;
+    private Location location;
+    private int turn;
 
-    public Instance() {
-        catalog = Catalog.load();
-        effects = new Effects(catalog, random);
+    public Instance(Catalog catalog, GameOptions options, Console console, PrintStream out) {
+        this.catalog = catalog;
+        this.options = options;
+        this.console = console;
+        this.out = out;
+        this.random = options.seed() == null ? new Random() : new Random(options.seed());
+        this.effects = new Effects(catalog, random, out);
+        this.battle = new Battle(catalog, random, out);
     }
 
-    public void printPlayerInfo() {
-        System.out.println("HP " + player.getHealth() + "/" + player.getMaxHealth()
-                + " | " + player.getPrimaryWeapon() + " | items " + player.getItems());
+    /** Plays until the game ends and returns the player. */
+    public Player run() {
+        choosePlayerDifficulty();
+        configurePlayerName();
+        while (player.isAlive() && (options.maxTurns() <= 0 || turn < options.maxTurns())) {
+            playTurn();
+            pause();
+        }
+        return player;
     }
 
-    /** Lets the user choose the difficulty. */
+    void playTurn() {
+        turn++;
+        out.println();
+        out.println("--- Turn " + turn + " ---");
+        wanderAround();
+        if (!checkDeath()) {
+            return;
+        }
+        if (random.nextDouble() < Rules.ENCOUNTER_CHANCE) {
+            encounter();
+            if (!checkDeath()) {
+                return;
+            }
+        }
+        player.heal();
+        out.println(statusLine());
+    }
+
+    /** Lets the user choose the difficulty (or uses --difficulty). */
     public void choosePlayerDifficulty() {
+        if (options.difficulty() != null) {
+            player = catalog.newPlayer(options.difficulty());
+            if (player == null) {
+                throw new IllegalArgumentException("Unknown difficulty " + options.difficulty());
+            }
+            return;
+        }
         while (true) {
             StringBuilder message = new StringBuilder("Choose one of the difficulties:\n");
             for (Player template : catalog.getPlayers()) {
@@ -34,18 +82,22 @@ public class Instance {
             Integer difficulty = console.readInt(message.toString());
             if (difficulty == null) {
                 difficulty = 3;
-                System.out.println("No input, using difficulty " + difficulty);
+                out.println("No input, using difficulty " + difficulty);
             }
             player = catalog.newPlayer(difficulty);
             if (player != null) {
                 return;
             }
-            System.out.println("Unknown difficulty, try again");
+            out.println("Unknown difficulty, try again");
         }
     }
 
-    /** Asks for the name unless the difficulty already defines one. */
+    /** Name from --name, else from the difficulty, else asked. */
     public void configurePlayerName() {
+        if (options.name() != null && !options.name().isBlank()) {
+            player.configure(options.name());
+            return;
+        }
         if (player.getName() != null && !player.getName().isEmpty()) {
             player.configure();
             return;
@@ -54,31 +106,62 @@ public class Instance {
         player.configure(name == null || name.isEmpty() ? "Hero" : name);
     }
 
-    public void wanderAround() {
+    private void wanderAround() {
         List<Location> locations = catalog.getLocations();
-        Location location = locations.get(random.nextInt(locations.size()));
-        System.out.println("You wander around and arrive at " + location.getName() + ".");
-        System.out.println(location.getDescription());
-        processEvent(location.getPossibleEvents());
-    }
-
-    private void processEvent(List<String> possibleEvents) {
+        location = locations.get(random.nextInt(locations.size()));
+        out.println(player.getName() + " arrives at the " + location.getName() + ". " + location.getDescription());
+        List<String> possibleEvents = location.getPossibleEvents();
         if (possibleEvents.isEmpty() || random.nextDouble() >= Rules.EVENT_CHANCE) {
-            System.out.println("Nothing happens here.");
+            out.println("Nothing happens here.");
             return;
         }
         Event event = catalog.event(possibleEvents.get(random.nextInt(possibleEvents.size())));
-        System.out.println(event.getDescription());
+        out.println(event.getDescription());
         effects.apply(event.getEffect(), player);
     }
 
-    public boolean playerAlive() {
+    private void encounter() {
+        List<MobEntity> mobs = new ArrayList<>(catalog.getMobs());
+        MobEntity mob = mobs.get(random.nextInt(mobs.size())).spawn(catalog);
+        Battle.Result result = battle.fight(player, mob);
+        if (result.outcome() == Battle.Outcome.WON) {
+            player.addKill();
+        }
+    }
+
+    /** @return false if the game is over */
+    private boolean checkDeath() {
         switch (player.checkDeath()) {
-            case TOTEM -> System.out.println("The Totem Of Undying shatters. " + player.getName() + " rises with full health!");
-            case RESPAWN -> System.out.println(player.getName() + " died and respawns with half health.");
-            case DEAD -> System.out.println(player.getName() + " died. There is no coming back.");
+            case TOTEM -> out.println("The Totem Of Undying shatters. " + player.getName() + " rises with full health!");
+            case RESPAWN -> out.println(player.getName() + " died and respawns with half health.");
+            case DEAD -> out.println(player.getName() + " died. There is no coming back.");
             default -> { }
         }
         return player.isAlive();
+    }
+
+    public String statusLine() {
+        return String.format("[Turn %d] Lv %d | HP %d/%d | %s | Kills %d | Deaths %d",
+                turn, player.getLevel(), player.getHealth(), player.getMaxHealth(),
+                player.getPrimaryWeapon(), player.getKills(), player.getDeaths());
+    }
+
+    private void pause() {
+        if (options.delayMs() <= 0) {
+            return;
+        }
+        try {
+            Thread.sleep(options.delayMs());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public int getTurn() {
+        return turn;
     }
 }
