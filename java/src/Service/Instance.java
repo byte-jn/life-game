@@ -73,7 +73,12 @@ public class Instance {
     }
 
     public boolean playerAlive() {
-        player.validateAlive();
-        return player.getAlive();
+        switch (player.checkDeath()) {
+            case TOTEM -> System.out.println("The Totem Of Undying shatters. " + player.getName() + " rises with full health!");
+            case RESPAWN -> System.out.println(player.getName() + " died and respawns with half health.");
+            case DEAD -> System.out.println(player.getName() + " died. There is no coming back.");
+            default -> { }
+        }
+        return player.isAlive();
     }
 }

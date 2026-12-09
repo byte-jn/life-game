@@ -1,5 +1,6 @@
 package Entities;
 
+import Service.Rules;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -45,6 +46,11 @@ public class Player {
     private final List<Info> infos = new ArrayList<>();
     @JsonIgnore
     private boolean dead;
+    @JsonIgnore
+    private int deaths;
+
+    /** Item group of totems. */
+    public static final String REVIVAL_GROUP = "revival_tools";
 
     public Player() {}
 
@@ -90,6 +96,7 @@ public class Player {
         primaryWeapon = weapons.isEmpty() ? catalog.fallbackWeapon() : weapons.get(0);
         maxHealth = health;
         dead = false;
+        deaths = 0;
     }
 
     public void configure(String name) {
@@ -101,40 +108,68 @@ public class Player {
         this.maxHealth = this.health;
     }
 
-    public void heal() {
-        if (health == maxHealth) {
+    /** Result of {@link #checkDeath()}. */
+    public enum DeathOutcome { ALIVE, TOTEM, RESPAWN, DEAD }
+
+    /** Heals by the amount, never above maxHealth. */
+    public void heal(int amount) {
+        if (amount <= 0 || dead) {
             return;
         }
-        if (health + regenerationRate > maxHealth) {
-            health = maxHealth;
-        }
-        health += regenerationRate;
+        health = Math.min(maxHealth, health + amount);
     }
 
-    public void validateAlive() {
-        if (health > 0) {
-            return;
+    /** Regular regeneration by regenerationRate. */
+    public void heal() {
+        heal(regenerationRate);
+    }
+
+    /**
+     * Handles health &lt;= 0: a totem is used up and heals to full health;
+     * without totem the player respawns with half health (deaths + 1), unless
+     * noRespawn (permadeath) is set, then the player is dead for good.
+     */
+    public DeathOutcome checkDeath() {
+        if (dead) {
+            return DeathOutcome.DEAD;
         }
-        if (hasRevivalTool()) {
-            health = (int) Math.round((double) maxHealth * 1.12);
+        if (health > 0) {
+            return DeathOutcome.ALIVE;
+        }
+        Item totem = findRevivalTool();
+        if (totem != null) {
+            totem.decrease(1);
+            if (totem.isEmpty()) {
+                items.remove(totem);
+            }
+            health = maxHealth;
+            return DeathOutcome.TOTEM;
         }
         if (!noRespawn) {
-            health = (int) Math.round((double) maxHealth * 0.12);
+            deaths++;
+            health = Math.max(1, (int) Math.round(maxHealth * Rules.RESPAWN_HEALTH));
+            return DeathOutcome.RESPAWN;
         }
+        health = 0;
         dead = true;
+        return DeathOutcome.DEAD;
     }
 
-    private boolean hasRevivalTool() {
+    private Item findRevivalTool() {
         for (Item item : items) {
-            if ("revival_tools".equals(item.getGroup()) && !item.isEmpty()) {
-                return true;
+            if (REVIVAL_GROUP.equals(item.getGroup()) && !item.isEmpty()) {
+                return item;
             }
         }
-        return false;
+        return null;
     }
 
-    public boolean getAlive() {
+    public boolean isAlive() {
         return !dead;
+    }
+
+    public int getDeaths() {
+        return deaths;
     }
 
     public List<String> getWeaponNames() {
