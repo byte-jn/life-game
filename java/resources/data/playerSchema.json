@@ -1,37 +1,70 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "DifficultySettings",
+  "title": "Difficulty",
+  "description": "One difficulty level in resources/data/initialPlayer/. Unknown fields are rejected by the game.",
   "type": "object",
   "properties": {
     "difficultySlogan": {
-      "type": "string"
+      "type": "string",
+      "description": "Name shown in the menu, e.g. \"Do or die\""
     },
     "difficulty": {
-      "type": "string"
+      "type": "string",
+      "description": "Short description, e.g. \"normal\""
     },
     "difficultyCode": {
-      "type": "integer"
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number used by --difficulty and the menu"
     },
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "Fixed hero name; if missing the player is asked (or --name is used)"
     },
     "health": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 1,
+      "description": "Start health, also the start maxHealth"
+    },
+    "regenerationRate": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Health regenerated per turn"
     },
     "enemyDamageMultiplier": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Multiplies all damage that mobs deal"
     },
     "weapon": {
       "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "minItems": 0
+      "items": { "type": "string" },
+      "description": "Weapon names from weapons/; empty means Hand"
     },
-    "respawn": {
-      "type": "boolean"
+    "enchantments": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Enchantment names from enchantments/"
+    },
+    "items": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Item names from items/"
+    },
+    "infos": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Info names from infos/"
+    },
+    "noRespawn": {
+      "type": "boolean",
+      "default": false,
+      "description": "Permadeath: the first death without totem ends the game"
+    },
+    "respawns": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum number of respawns; missing means unlimited"
     }
   },
   "required": [
@@ -39,7 +72,9 @@
     "difficulty",
     "difficultyCode",
     "health",
+    "regenerationRate",
     "enemyDamageMultiplier",
     "weapon"
-  ]
+  ],
+  "additionalProperties": false
 }
