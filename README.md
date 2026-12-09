@@ -2,7 +2,7 @@
 
 A text-based hero story in the terminal with battles, weapons, enemies and locations. It is an auto-battler: you watch what the hero does.
 
-This branch (`release/python`) holds only the original Python version (2024). The finished Java version and the Rust port live on `main` (folders `java/` and `rust/`) and on the branches `release/java` and `release/rust`.
+This branch (`release/python/en`) holds only the original Python version (2024) in English. The German version is on `release/python/de/main`, older German variants on `release/python/de/*`. The finished Java version and the Rust port live on `main` (folders `java/` and `rust/`) and on the branches `release/java` and `release/rust`.
 
 ## Run
 
