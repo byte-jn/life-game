@@ -7,6 +7,11 @@ description = "Text based auto-battler, Rust port of the Java version"
 license = "MIT"
 publish = false
 
+[features]
+# Compile the JSON files of ../java/resources/data into the binary, so it
+# runs without the data folder.
+embedded = []
+
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
 rand = "0.9"
