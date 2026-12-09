@@ -1,5 +1,6 @@
 package Entities;
 
+import Service.Rules;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
@@ -32,11 +33,19 @@ public class MobEntity {
         this.maxHealth = health;
     }
 
-    /** Fresh copy with weapons and enchantments resolved from the catalog. */
+    /** Fresh copy for player level 1. */
     public MobEntity spawn(Catalog catalog) {
+        return spawn(catalog, 1);
+    }
+
+    /**
+     * Fresh copy with weapons and enchantments resolved from the catalog.
+     * Health grows by MOB_LEVEL_SCALING per player level above 1.
+     */
+    public MobEntity spawn(Catalog catalog, int playerLevel) {
         MobEntity mob = new MobEntity();
         mob.name = name;
-        mob.initHealth(health);
+        mob.initHealth((int) Math.round(health * (1 + Rules.MOB_LEVEL_SCALING * (playerLevel - 1))));
         mob.regenerationRate = regenerationRate;
         mob.weaponNames = new ArrayList<>(weaponNames);
         mob.enchantmentNames = new ArrayList<>(enchantmentNames);
