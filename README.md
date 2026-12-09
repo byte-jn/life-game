@@ -6,13 +6,15 @@ There are three versions:
 
 | Folder | Status | Language | Release branch |
 |---|---|---|---|
-| [`python/`](python/) | original version (2024), finished | Python 3 | `release/python` |
+| [`python/`](python/) | original version (2024), finished | Python 3 | `release/python/en` |
 | [`java/`](java/) | rewrite (2026), finished | Java 17+ | `release/java` |
 | [`rust/`](rust/) | port of the Java version (2026) | Rust 1.80+ | `release/rust` |
 
-`main` holds all three versions. `release/python` contains only the Python
-version; `release/java` and `release/rust` are the branches the Java version and
-the Rust port were developed on (Rust reads the same game data in
+`main` holds all three versions. `release/python/en` contains only the Python
+version, `release/python/de/main` its German original and `release/python/de/*`
+older German variants (`windowmode`, `henry`, `beta`). `release/java` and
+`release/rust` are the branches the Java version and the Rust port were
+developed on (Rust reads the same game data in
 [`java/resources/data/`](java/resources/data/)).
 
 ## Python version
