@@ -91,8 +91,10 @@ public class Instance {
             }
             Integer difficulty = console.readInt(message.toString());
             if (difficulty == null) {
-                difficulty = 3;
+                difficulty = Catalog.DEFAULT_DIFFICULTY;
                 out.println("No input, using difficulty " + difficulty);
+                player = catalog.newPlayer(difficulty);
+                return;
             }
             player = catalog.newPlayer(difficulty);
             if (player != null) {
@@ -105,15 +107,14 @@ public class Instance {
     /** Name from --name, else from the difficulty, else asked. */
     public void configurePlayerName() {
         if (options.name() != null && !options.name().isBlank()) {
-            player.configure(options.name());
+            player.setName(options.name());
             return;
         }
         if (player.getName() != null && !player.getName().isEmpty()) {
-            player.configure();
             return;
         }
         String name = console.readLine("How would you like to be known under: ");
-        player.configure(name == null || name.isEmpty() ? "Hero" : name);
+        player.setName(name == null || name.isEmpty() ? "Hero" : name);
     }
 
     private void wanderAround() {

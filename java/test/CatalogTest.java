@@ -104,6 +104,46 @@ class CatalogTest {
     }
 
     @Test
+    void invalidNumbersAndDuplicatesAreReported() throws IOException {
+        copy = TestData.copyData();
+        TestData.replace(copy.resolve("weapons/axe.json"), "\"Axe\"", "\"Sword\"");
+        TestData.replace(copy.resolve("mobs/chicken.json"), "\"health\": 100", "\"health\": 0");
+        TestData.replace(copy.resolve("weapons/bow.json"), "\"durability\": 60,", "");
+        TestData.replace(copy.resolve("events/ambush.json"), "\"value\": 10", "\"value\": -500");
+        TestData.replace(copy.resolve("events/find_treasure.json"), "\"treasure\"", "\"treasures\"");
+        TestData.replace(copy.resolve("initialPlayer/4_CallMeTerror.json"), "\"difficultyCode\": 4", "\"difficultyCode\": 3");
+
+        String message = assertThrows(DataException.class, () -> Catalog.load(copy.toFile())).getMessage();
+        for (String expected : new String[] {"weapon 'Sword' exists twice", "mob 'chicken' needs health",
+                "weapon 'Bow' needs durability", "negative effect value", "group 'treasures'",
+                "difficulty code 3 is used twice"}) {
+            assertTrue(message.contains(expected), expected + " in " + message);
+        }
+    }
+
+    @Test
+    void nullJsonAndNullListsAreHandled() throws IOException {
+        copy = TestData.copyData();
+        TestData.replace(copy.resolve("locations/lake.json"), "\"possibleEvents\": [", "\"possibleEvents\": null, \"x\": [");
+        DataException e = assertThrows(DataException.class, () -> Catalog.load(copy.toFile()));
+        assertTrue(e.getMessage().contains("lake.json"), e.getMessage());
+
+        TestData.delete(copy);
+        copy = TestData.copyData();
+        Files.writeString(copy.resolve("mobs/zombie.json"), "null");
+        e = assertThrows(DataException.class, () -> Catalog.load(copy.toFile()));
+        assertTrue(e.getMessage().contains("zombie.json"), e.getMessage());
+    }
+
+    @Test
+    void syntaxErrorNamesLine() throws IOException {
+        copy = TestData.copyData();
+        TestData.replace(copy.resolve("weapons/sword.json"), "\"damage\": 10.0,", "\"damage\": 10.0,,");
+        DataException e = assertThrows(DataException.class, () -> Catalog.load(copy.toFile()));
+        assertTrue(e.getMessage().contains("sword.json (line 4"), e.getMessage());
+    }
+
+    @Test
     void missingFolderIsReported() {
         DataException e = assertThrows(DataException.class, () -> Catalog.load(Path.of("does-not-exist").toFile()));
         assertTrue(e.getMessage().contains("does-not-exist"), e.getMessage());

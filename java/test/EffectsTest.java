@@ -90,6 +90,18 @@ class EffectsTest {
     }
 
     @Test
+    void infosDoNotStack() {
+        Player player = catalog.newPlayer(3);
+        for (int i = 0; i < 10; i++) {
+            effects.apply(new EventEffect(EventEffect.GAIN_INFO, 1, "traveler"), player);
+        }
+        assertEquals(catalog.getInfos().size(), player.getInfos().size());
+        for (var info : player.getInfos()) {
+            assertEquals(1, info.getCount());
+        }
+    }
+
+    @Test
     void gainItemUsesGroup() {
         Player player = catalog.newPlayer(3);
         effects.apply(new EventEffect(EventEffect.GAIN_ITEM, 5, "treasure"), player);

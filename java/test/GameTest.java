@@ -66,6 +66,13 @@ class GameTest {
     }
 
     @Test
+    void endOfInputNeverLoops() {
+        String output = play(new GameOptions(5L, 0, null, null, 3), "7\n");
+        assertTrue(output.contains("Unknown difficulty"), output);
+        assertTrue(output.contains("Do or die"), output);
+    }
+
+    @Test
     void summaryHasAllFields() {
         String output = play(new GameOptions(1L, 0, 3, "Test", 200), "");
         for (String field : new String[] {"Result:", "Name:", "Difficulty:", "Turns:", "Level:",

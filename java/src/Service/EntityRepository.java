@@ -1,6 +1,8 @@
 package Service;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -22,18 +24,21 @@ public final class EntityRepository {
      * Reads private fields directly (no setters needed). Unknown properties
      * stay an error, so typos in JSON files are reported.
      */
-    private static final ObjectMapper MAPPER = new ObjectMapper()
-            .setVisibility(PropertyAccessor.ALL, Visibility.NONE)
-            .setVisibility(PropertyAccessor.FIELD, Visibility.ANY)
-            .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+    private static final ObjectMapper MAPPER = createMapper();
+
+    private static ObjectMapper createMapper() {
+        ObjectMapper mapper = new ObjectMapper()
+                .setVisibility(PropertyAccessor.ALL, Visibility.NONE)
+                .setVisibility(PropertyAccessor.FIELD, Visibility.ANY)
+                .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        // "possibleEvents": null and similar become empty lists
+        mapper.configOverride(List.class).setSetterInfo(JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY));
+        return mapper;
+    }
 
     private EntityRepository() {}
 
-    /** Loads every *.json file of resources/data/&lt;directory&gt;, sorted by file name. */
-    public static <T> List<T> loadAll(String directory, Class<T> type) {
-        return loadAll(new File(DATA_DIR, directory), type);
-    }
-
+    /** Loads every *.json file of the folder, sorted by file name. */
     public static <T> List<T> loadAll(File folder, Class<T> type) {
         File[] files = folder.listFiles((dir, name) -> name.endsWith(".json"));
         if (files == null) {
@@ -50,12 +55,19 @@ public final class EntityRepository {
     }
 
     public static <T> T load(File file, Class<T> type) {
+        T value;
         try {
-            return MAPPER.readValue(file, type);
+            value = MAPPER.readValue(file, type);
         } catch (JsonProcessingException e) {
-            throw new DataException("Invalid JSON in " + file.getPath() + ": " + e.getOriginalMessage(), e);
+            String where = e.getLocation() == null ? ""
+                    : " (line " + e.getLocation().getLineNr() + ", column " + e.getLocation().getColumnNr() + ")";
+            throw new DataException("Invalid JSON in " + file.getPath() + where + ": " + e.getOriginalMessage(), e);
         } catch (IOException e) {
             throw new DataException("Cannot read " + file.getPath() + ": " + e.getMessage(), e);
         }
+        if (value == null) {
+            throw new DataException("Empty JSON (null) in " + file.getPath());
+        }
+        return value;
     }
 }

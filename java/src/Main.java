@@ -58,10 +58,10 @@ public class Main {
                     return null;
                 }
                 case "--seed" -> seed = parseLong(arg, value(args, ++i, arg));
-                case "--delay" -> delay = nonNegative(arg, parseLong(arg, value(args, ++i, arg)));
-                case "--difficulty" -> difficulty = (int) parseLong(arg, value(args, ++i, arg));
+                case "--delay" -> delay = atLeast(arg, parseLong(arg, value(args, ++i, arg)), 0);
+                case "--difficulty" -> difficulty = parseInt(arg, value(args, ++i, arg), 1);
                 case "--name" -> name = value(args, ++i, arg);
-                case "--max-turns" -> maxTurns = (int) nonNegative(arg, parseLong(arg, value(args, ++i, arg)));
+                case "--max-turns" -> maxTurns = parseInt(arg, value(args, ++i, arg), 0);
                 default -> throw new IllegalArgumentException("Unknown option " + arg);
             }
         }
@@ -69,10 +69,18 @@ public class Main {
     }
 
     private static String value(String[] args, int index, String option) {
-        if (index >= args.length) {
+        if (index >= args.length || args[index].startsWith("--")) {
             throw new IllegalArgumentException(option + " needs a value");
         }
         return args[index];
+    }
+
+    private static int parseInt(String option, String value, int min) {
+        long number = atLeast(option, parseLong(option, value), min);
+        if (number > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException(option + " is too large: " + value);
+        }
+        return (int) number;
     }
 
     private static long parseLong(String option, String value) {
@@ -83,9 +91,9 @@ public class Main {
         }
     }
 
-    private static long nonNegative(String option, long value) {
-        if (value < 0) {
-            throw new IllegalArgumentException(option + " must not be negative");
+    private static long atLeast(String option, long value, long min) {
+        if (value < min) {
+            throw new IllegalArgumentException(option + " must be at least " + min);
         }
         return value;
     }

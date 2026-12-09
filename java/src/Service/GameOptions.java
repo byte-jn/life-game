@@ -10,8 +10,4 @@ package Service;
  */
 public record GameOptions(Long seed, long delayMs, Integer difficulty, String name, int maxTurns) {
     public static final long DEFAULT_DELAY_MS = 300;
-
-    public static GameOptions defaults() {
-        return new GameOptions(null, DEFAULT_DELAY_MS, null, null, 0);
-    }
 }

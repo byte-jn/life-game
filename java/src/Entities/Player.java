@@ -147,13 +147,12 @@ public class Player {
         return 1 + Rules.LEVEL_DAMAGE_BONUS * (level - 1);
     }
 
-    public void configure(String name) {
+    public void setName(String name) {
         this.name = name;
-        this.maxHealth = this.health;
     }
 
-    public void configure() {
-        this.maxHealth = this.health;
+    public Integer getRespawns() {
+        return respawns;
     }
 
     /** Result of {@link #checkDeath()}. */
