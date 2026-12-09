@@ -2,12 +2,13 @@
 
 A text-based hero story in the terminal with battles, weapons, enemies and locations. It is an auto-battler: you watch what the hero does.
 
-There are two versions:
+There are three versions:
 
 | Folder | Status | Language |
 |---|---|---|
 | [`python/`](python/) | original version (2024), finished | Python 3 |
 | [`java/`](java/) | rewrite (2026), finished | Java 17+ |
+| [`rust/`](rust/) | port of the Java version (2026) | Rust 1.80+ |
 
 ## Python version
 
@@ -45,6 +46,25 @@ Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
 
 Rules, balance table, tests and the JSON data format (how to add mobs, weapons
 and events): [`java/README.md`](java/README.md).
+
+## Rust version
+
+A port of the Java version with the same rules, constants and command line
+options. It reads the same JSON files from `java/resources/data/`.
+
+```bash
+cd rust
+cargo build --release
+cargo run --release -- --difficulty 3 --seed 42
+```
+
+The binary is `rust/target/release/life-game` (`life-game.exe` on Windows).
+Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
+`--name X`, `--max-turns N`, `--data DIR`, `--help`. Without `--data` the
+data folder is searched in `./resources/data`, `../java/resources/data` and
+next to the binary; `cargo build --release --features embedded` compiles the
+data into the binary. Tests: `cargo test`; win rates: `cargo run --release
+--bin simulate`. Details: [`rust/README.md`](rust/README.md).
 
 ## License
 
