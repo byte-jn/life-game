@@ -54,7 +54,7 @@ java -cp "out:lib/*" Main --seed 1 --difficulty 3 --name Test --delay 0 --max-tu
 | `--help` | Show the options. |
 
 Invalid options or broken data files end the program with exit code 1 and a message.
-At the end of input (EOF) the game uses difficulty 3 and the name "Hero".
+At the end of input (EOF) the game uses difficulty 3 and the difficulty's name, or "Hero".
 
 ## Rules
 
@@ -71,8 +71,9 @@ Each turn:
 
 **Battle.** Time based: each side attacks in the rhythm of its weapon's `coolDown`, the hero strikes first.
 
-- Damage = weapon damage x enchantment factor x level factor x random 0.9-1.1.
-  Mob damage is also multiplied by the difficulty's `enemyDamageMultiplier`.
+- Hero damage = weapon damage x enchantment factor x level factor x random 0.9-1.1.
+- Mob damage = weapon damage x enchantment factor x `enemyDamageMultiplier` of the difficulty
+  x random 0.9-1.1 (mobs have no level factor; they get more health instead).
 - The enchantment factor is the product of all enchantments, each to the power of its count
   (two times Sharpness +10 % = x 1.21). The same applies to cool down and durability.
 - Every hit costs durability: 1 / durability factor. A weapon with `durability: -1` never breaks.
@@ -84,10 +85,11 @@ Each turn:
 
 - Every `KILLS_PER_LEVEL` (2) kills the hero levels up: max health +10 %, heals 25 % of max health,
   +5 % damage per level.
-- Mob health grows by `MOB_LEVEL_SCALING` (8 %) per hero level.
+- Mob health grows by `MOB_LEVEL_SCALING` (8 %) per hero level above 1.
 - A defeated mob drops its weapon with `DROP_CHANCE` (25 %). The best weapon becomes the primary weapon.
 - After `BOSS_AFTER_KILLS` (12) kills the next encounter is the **Demon King**. Defeating him wins the game.
-  If he wins, he leaves and returns after `KILLS_PER_LEVEL` more kills.
+  If the hero loses or the battle runs out of time, the boss leaves and returns after
+  `KILLS_PER_LEVEL` more kills.
 
 **Death.** When health drops to 0:
 
@@ -96,7 +98,7 @@ Each turn:
    respawns (`respawns` limit).
 3. With `noRespawn` (permadeath) or no respawns left, the game is lost.
 
-**Infos** learned from travelers work passively:
+**Infos** learned from travelers work passively (each info is learned only once):
 
 | Info | Effect |
 |---|---|
@@ -115,10 +117,13 @@ The test class [`test/Simulation.java`](test/Simulation.java) plays 200 games pe
 | Code | Difficulty | Health | Regen | Enemy damage | Respawns | Win rate |
 |---|---|---|---|---|---|---|
 | 1 | Can I play, Daddy? | 1200 | 15 | x 0.6 | unlimited | 100.0 % |
-| 2 | Don't hurt me | 1000 | 12 | x 0.8 | 12 | 99.5 % |
-| 3 | Do or die | 1000 | 10 | x 1.0 | 6 | 68.5 % |
-| 4 | Call me Terror | 900 | 8 | x 1.5 | 3 | 14.0 % |
-| 5 | Mein Leben | 800 | 10 | x 1.5 | none (permadeath) | 1.0 % |
+| 2 | Don't hurt me | 1000 | 12 | x 0.8 | 12 | 98.0 % |
+| 3 | Do or die | 1000 | 10 | x 1.0 | 6 | 62.0 % |
+| 4 | Call me Terror | 900 | 8 | x 1.5 | 3 | 13.5 % |
+| 5 | Mein Leben | 800 | 10 | x 1.5 | none (permadeath) | 2.0 % |
+
+With other seed ranges (1001-1200, 5001-5200) the rates stay within a few points
+(difficulty 3: 62-68 %, difficulty 4: 13-17 %, difficulty 5: 0.5-2 %).
 
 Print the table yourself (after building the tests, see below):
 
@@ -160,9 +165,14 @@ resources/data/          game content as JSON
 ## Data format
 
 Every file in a folder of `resources/data/` is one entity. Files are read in alphabetical
-order. Unknown fields are an error (typos are reported with the file name), and references
-by name are checked when the game starts: an unknown weapon, event or effect stops the game
-with a clear message.
+order. Unknown fields are an error (typos are reported with the file name and line), and the
+whole catalog is checked when the game starts; all problems are reported at once:
+
+- unknown weapons, enchantments, items, infos, events or effect names,
+- duplicate names or difficulty codes, a missing `Hand`, a missing difficulty 3,
+- not exactly one boss, no regular mob,
+- `health <= 0`, `coolDown <= 0`, `damage < 0`, `durability` not `> 0` and not `-1`,
+  negative effect values, an effect `group` that no item/info has.
 
 ### Weapons (`weapons/*.json`)
 
@@ -175,7 +185,7 @@ with a clear message.
 }
 ```
 
-`durability` is the number of hits (`-1` = unbreakable), `coolDown` the seconds between hits.
+`durability` is the number of hits (`-1` = unbreakable, required), `coolDown` the seconds between hits.
 Optional: `"lootable": false` for weapons that can not be found by `gain_weapon`
 (`Hand`, the boss weapon). The weapon `Hand` must exist; it is the fallback.
 

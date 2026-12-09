@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 /**
- * A weapon. durability -1 means unbreakable. count is the number of spare
- * copies: when a weapon breaks and count &gt; 1, the next copy is used.
+ * A weapon. durability -1 means unbreakable. count is the number of copies
+ * the owner has: when one breaks and count &gt; 1, the next copy is used.
  */
 public class Weapon extends Stackable {
     private double durability;
@@ -71,10 +71,6 @@ public class Weapon extends Stackable {
 
     public double getDurability() {
         return durability;
-    }
-
-    public double getMaxDurability() {
-        return maxDurability;
     }
 
     public double getDamage() {

@@ -36,5 +36,9 @@ class MainTest {
         assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--seed", "x"}));
         assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--delay", "-5"}));
         assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--fast"}));
+        assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--difficulty", "4294967299"}));
+        assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--max-turns", "4294967296"}));
+        assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--difficulty", "0"}));
+        assertThrows(IllegalArgumentException.class, () -> Main.parse(new String[] {"--name", "--delay", "0"}));
     }
 }

@@ -5,8 +5,10 @@ import Service.EntityRepository;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * All entities loaded from the data folder. Access by name returns copies,
@@ -14,6 +16,8 @@ import java.util.Objects;
  */
 public class Catalog {
     public static final String FALLBACK_WEAPON = "Hand";
+    /** Difficulty used when the console input ends. */
+    public static final int DEFAULT_DIFFICULTY = 3;
 
     private final List<MobEntity> mobs;
     private final List<Weapon> weapons;
@@ -68,6 +72,50 @@ public class Catalog {
         if (players.isEmpty()) {
             errors.add("no difficulty in initialPlayer/");
         }
+        checkUnique(errors, "weapon", weapons);
+        checkUnique(errors, "enchantment", enchantments);
+        checkUnique(errors, "item", items);
+        checkUnique(errors, "info", infos);
+        checkUniqueNames(errors, "mob", mobs.stream().map(MobEntity::getName).toList());
+        checkUniqueNames(errors, "location", locations.stream().map(Location::getName).toList());
+        checkUniqueNames(errors, "event", events.stream().map(Event::getName).toList());
+        Set<Integer> codes = new HashSet<>();
+        for (Player player : players) {
+            if (!codes.add(player.getDifficultyCode())) {
+                errors.add("difficulty code " + player.getDifficultyCode() + " is used twice");
+            }
+            if (player.getHealth() <= 0) {
+                errors.add("difficulty " + player.getDifficultyCode() + " needs health > 0");
+            }
+            if (player.getRegenerationRate() < 0 || player.getEnemyDamageMultiplier() < 0) {
+                errors.add("difficulty " + player.getDifficultyCode()
+                        + " has a negative regenerationRate or enemyDamageMultiplier");
+            }
+            if (player.getRespawns() != null && player.getRespawns() < 0) {
+                errors.add("difficulty " + player.getDifficultyCode() + " has negative respawns");
+            }
+        }
+        if (!players.isEmpty() && !codes.contains(DEFAULT_DIFFICULTY)) {
+            errors.add("default difficulty " + DEFAULT_DIFFICULTY + " is missing");
+        }
+        for (Weapon weapon : weapons) {
+            if (weapon.getDamage() < 0 || weapon.getCoolDown() <= 0) {
+                errors.add("weapon '" + weapon.getName() + "' needs damage >= 0 and coolDown > 0");
+            }
+            if (!weapon.isUnbreakable() && weapon.getDurability() <= 0) {
+                errors.add("weapon '" + weapon.getName() + "' needs durability > 0 or -1 (unbreakable)");
+            }
+        }
+        for (Enchantment enchantment : enchantments) {
+            if (enchantment.getChange() == null) {
+                errors.add("enchantment '" + enchantment.getName() + "' has no change");
+            }
+        }
+        for (MobEntity mob : mobs) {
+            if (mob.getHealth() <= 0 || mob.getRegenerationRate() < 0) {
+                errors.add("mob '" + mob.getName() + "' needs health > 0 and regenerationRate >= 0");
+            }
+        }
         long bosses = mobs.stream().filter(MobEntity::isBoss).count();
         if (bosses != 1) {
             errors.add("expected exactly one mob with \"boss\": true, found " + bosses);
@@ -84,6 +132,8 @@ public class Catalog {
             } else if (!EventEffect.KNOWN_EFFECTS.contains(event.getEffect().getName())) {
                 errors.add("event '" + event.getName() + "' has unknown effect '"
                         + event.getEffect().getName() + "', known: " + EventEffect.KNOWN_EFFECTS);
+            } else {
+                checkEffect(errors, event);
             }
         }
         for (Location location : locations) {
@@ -106,6 +156,40 @@ public class Catalog {
         }
         if (!errors.isEmpty()) {
             throw new DataException("Invalid game data:\n  - " + String.join("\n  - ", errors));
+        }
+    }
+
+    private void checkEffect(List<String> errors, Event event) {
+        EventEffect effect = event.getEffect();
+        if (effect.getValue() < 0) {
+            errors.add("event '" + event.getName() + "' has a negative effect value");
+        }
+        String group = effect.getGroup();
+        if (group == null) {
+            return;
+        }
+        boolean found = switch (effect.getName()) {
+            case EventEffect.GAIN_ITEM -> items.stream().anyMatch(item -> group.equals(item.getGroup()));
+            case EventEffect.GAIN_INFO -> infos.stream().anyMatch(info -> group.equals(info.getGroup()));
+            default -> true;
+        };
+        if (!found) {
+            errors.add("event '" + event.getName() + "' uses group '" + group + "', but nothing has this group");
+        }
+    }
+
+    private static void checkUnique(List<String> errors, String kind, List<? extends Stackable> list) {
+        checkUniqueNames(errors, kind, list.stream().map(Stackable::getName).toList());
+    }
+
+    private static void checkUniqueNames(List<String> errors, String kind, List<String> names) {
+        Set<String> seen = new HashSet<>();
+        for (String name : names) {
+            if (name == null || name.isBlank()) {
+                errors.add(kind + " without name");
+            } else if (!seen.add(name)) {
+                errors.add(kind + " '" + name + "' exists twice");
+            }
         }
     }
 

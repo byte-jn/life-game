@@ -2,7 +2,7 @@ package Service;
 
 /** How a game ended. */
 public enum GameOutcome {
-    VICTORY("Victory - the Demon King is defeated"),
+    VICTORY("Victory - the final boss is defeated"),
     DEFEAT("Defeat - the hero is dead for good"),
     TURN_LIMIT("Turn limit reached - the journey ends here");
 

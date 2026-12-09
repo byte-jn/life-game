@@ -75,17 +75,17 @@ public class Effects {
     }
 
     private void loseHealth(Player player, int damage) {
-        int reduced = reducedDamage(player, damage);
+        int reduced = Math.max(0, reducedDamage(player, damage));
         player.setHealth(Math.max(0, player.getHealth() - reduced));
         out.println(reduced < damage
-                ? "Thanks to what you know, you lose only " + reduced + " health instead of " + damage + "."
-                : "You lose " + reduced + " health.");
+                ? player.getName() + " knows the area and loses only " + reduced + " health instead of " + damage + "."
+                : player.getName() + " loses " + reduced + " health.");
     }
 
     private void heal(Player player, int amount) {
         int before = player.getHealth();
-        player.heal(amount);
-        out.println("You recover " + (player.getHealth() - before) + " health.");
+        player.heal(Math.max(0, amount));
+        out.println(player.getName() + " recovers " + (player.getHealth() - before) + " health.");
     }
 
     private void gainItem(Player player, String group) {
@@ -100,22 +100,25 @@ public class Effects {
         }
         Item item = candidates.get(random.nextInt(candidates.size())).copy();
         Stackable.addOrStack(player.getItems(), item);
-        out.println("You found an item: " + item.getName());
+        out.println(player.getName() + " finds: " + item.getName());
     }
 
+    /** Teaches one info the player does not know yet (infos do not stack). */
     private void gainInfo(Player player, String group) {
         List<Info> candidates = new ArrayList<>();
         for (Info info : catalog.getInfos()) {
-            if (group == null || group.equals(info.getGroup())) {
+            if ((group == null || group.equals(info.getGroup()))
+                    && Stackable.findByName(player.getInfos(), info.getName()) == null) {
                 candidates.add(info);
             }
         }
         if (candidates.isEmpty()) {
+            out.println(player.getName() + " has heard it all before.");
             return;
         }
         Info info = candidates.get(random.nextInt(candidates.size())).copy();
-        Stackable.addOrStack(player.getInfos(), info);
-        out.println("You learned: " + info.getName() + " - " + info.getDescription());
+        player.getInfos().add(info);
+        out.println(player.getName() + " learns: " + info.getName() + " - " + info.getDescription());
     }
 
     private void gainWeapon(Player player) {
@@ -130,7 +133,7 @@ public class Effects {
         }
         Weapon weapon = candidates.get(random.nextInt(candidates.size())).copy();
         player.addWeapon(weapon);
-        out.println("You found a weapon: " + weapon.getName() + ". Primary weapon: "
+        out.println(player.getName() + " finds a weapon: " + weapon.getName() + ". Primary weapon: "
                 + player.getPrimaryWeapon().getName());
     }
 
@@ -141,6 +144,6 @@ public class Effects {
         }
         Enchantment enchantment = all.get(random.nextInt(all.size())).copy();
         Enchantment owned = Stackable.addOrStack(player.getEnchantments(), enchantment);
-        out.println("Enchantment gained: " + owned);
+        out.println(player.getName() + " gains an enchantment: " + owned);
     }
 }
