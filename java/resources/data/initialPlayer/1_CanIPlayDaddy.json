@@ -2,9 +2,11 @@
   "difficultySlogan": "Can I play, Daddy?",
   "difficulty": "very easy",
   "difficultyCode": 1,
-  "name" : "Baby",
-  "health": 1000,
-  "regenerationRate": 10,
-  "enemyDamageMultiplier": 0.8,
-  "weapon": ["Sword"]
+  "name": "Baby",
+  "health": 1200,
+  "regenerationRate": 15,
+  "enemyDamageMultiplier": 0.6,
+  "weapon": [
+    "Sword"
+  ]
 }
