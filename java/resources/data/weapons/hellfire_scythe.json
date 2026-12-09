@@ -2,5 +2,6 @@
   "name": "Hellfire Scythe",
   "durability": -1,
   "damage": 25,
-  "coolDown": 1.6
+  "coolDown": 1.6,
+  "lootable": false
 }

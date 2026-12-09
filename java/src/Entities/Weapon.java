@@ -11,6 +11,8 @@ public class Weapon extends Stackable {
     private double durability;
     private double damage;
     private double coolDown;
+    /** false for weapons that can not be found (Hand, boss weapons). */
+    private boolean lootable = true;
     @JsonIgnore
     private double maxDurability;
 
@@ -63,6 +65,10 @@ public class Weapon extends Stackable {
         return coolDown > 0 ? damage / coolDown : damage;
     }
 
+    public boolean isLootable() {
+        return lootable;
+    }
+
     public double getDurability() {
         return durability;
     }
@@ -83,6 +89,7 @@ public class Weapon extends Stackable {
     public Weapon copy() {
         Weapon copy = new Weapon(name, maxDurability, damage, coolDown, count);
         copy.durability = durability;
+        copy.lootable = lootable;
         return copy;
     }
 

@@ -64,7 +64,7 @@ public class Instance {
                 return;
             }
         }
-        player.heal();
+        player.heal(Effects.regeneration(player, location.getName()));
         out.println(statusLine());
     }
 
