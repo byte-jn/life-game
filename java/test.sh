@@ -5,8 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 rm -rf out out-test
-javac -encoding UTF-8 -cp "lib/*" -d out $(find src -name '*.java')
-javac -encoding UTF-8 -d out-test -cp "out:lib/*:lib-test/*" $(find test -name '*.java')
+javac --release 17 -encoding UTF-8 -cp "lib/*" -d out $(find src -name '*.java')
+javac --release 17 -encoding UTF-8 -d out-test -cp "out:lib/*:lib-test/*" $(find test -name '*.java')
 
 classpath="out:out-test"
 for jar in lib/*.jar; do
