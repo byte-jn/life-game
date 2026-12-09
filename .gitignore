@@ -31,3 +31,54 @@ __pycache__/
 *.pyc
 out-test/
 .claude/
+# ===== Sprache: python =====
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.pypirc
+
+# ===== Allgemein: Geheimnisse (niemals committen) =====
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.token
+token.txt
+tokens.json
+*_token
+*_token.*
+api_key*
+apikey*
+*.secret
+*.secrets
+secret.*
+secrets.*
+credentials.*
+client_secret*.json
+# Beispiel- und Vorlagedateien ohne echte Werte bleiben erlaubt
+!*.example
+!*.example.*
+!*.sample
+!*.template
+
+# ===== Allgemein: Temp und Backup =====
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
