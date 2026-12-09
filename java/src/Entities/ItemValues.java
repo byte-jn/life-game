@@ -1,5 +1,9 @@
 package Entities;
 
+/**
+ * Change of an enchantment in percent, e.g. damageIncrease 15 means +15 %.
+ * The getters return the factor (1.15).
+ */
 public class ItemValues {
     private double durabilityIncrease;
     private double damageIncrease;

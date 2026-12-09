@@ -48,6 +48,10 @@ public class Player {
     private boolean dead;
     @JsonIgnore
     private int deaths;
+    @JsonIgnore
+    private int level = 1;
+    @JsonIgnore
+    private int kills;
 
     /** Item group of totems. */
     public static final String REVIVAL_GROUP = "revival_tools";
@@ -93,10 +97,51 @@ public class Player {
         for (String infoName : infoNames) {
             Stackable.addOrStack(infos, catalog.info(infoName));
         }
-        primaryWeapon = weapons.isEmpty() ? catalog.fallbackWeapon() : weapons.get(0);
+        if (weapons.isEmpty()) {
+            weapons.add(catalog.fallbackWeapon());
+        }
+        primaryWeapon = bestWeapon();
         maxHealth = health;
         dead = false;
         deaths = 0;
+        level = 1;
+        kills = 0;
+    }
+
+    /** Weapon with the highest damage per second. */
+    public Weapon bestWeapon() {
+        Weapon best = null;
+        for (Weapon weapon : weapons) {
+            if (!weapon.isEmpty() && (best == null || weapon.damagePerSecond() > best.damagePerSecond())) {
+                best = weapon;
+            }
+        }
+        return best;
+    }
+
+    /** Adds a weapon (stacking by name) and makes the best weapon primary. */
+    public Weapon addWeapon(Weapon weapon) {
+        Weapon owned = Stackable.addOrStack(weapons, weapon);
+        Weapon hand = Stackable.findByName(weapons, Catalog.FALLBACK_WEAPON);
+        if (hand != null && weapons.size() > 1) {
+            weapons.remove(hand);
+        }
+        primaryWeapon = bestWeapon();
+        return owned;
+    }
+
+    /** Removes a broken weapon; the best remaining one or "Hand" becomes primary. */
+    public void removeBrokenWeapon(Weapon broken, Catalog catalog) {
+        weapons.remove(broken);
+        if (weapons.isEmpty()) {
+            weapons.add(catalog.fallbackWeapon());
+        }
+        primaryWeapon = bestWeapon();
+    }
+
+    /** Damage factor from the level: 1 + LEVEL_DAMAGE_BONUS per level above 1. */
+    public double damageFactor() {
+        return 1 + Rules.LEVEL_DAMAGE_BONUS * (level - 1);
     }
 
     public void configure(String name) {
@@ -166,6 +211,18 @@ public class Player {
 
     public boolean isAlive() {
         return !dead;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public int getKills() {
+        return kills;
+    }
+
+    public void addKill() {
+        kills++;
     }
 
     public int getDeaths() {

@@ -7,6 +7,7 @@ import Entities.Item;
 import Entities.Player;
 import Entities.Stackable;
 
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -15,10 +16,12 @@ import java.util.Random;
 public class Effects {
     private final Catalog catalog;
     private final Random random;
+    private final PrintStream out;
 
-    public Effects(Catalog catalog, Random random) {
+    public Effects(Catalog catalog, Random random, PrintStream out) {
         this.catalog = catalog;
         this.random = random;
+        this.out = out;
     }
 
     public void apply(EventEffect effect, Player player) {
@@ -40,7 +43,7 @@ public class Effects {
 
     private void loseHealth(Player player, int damage) {
         player.setHealth(Math.max(0, player.getHealth() - damage));
-        System.out.println("You lose " + damage + " health.");
+        out.println("You lose " + damage + " health.");
     }
 
     private void gainItem(Player player, String group) {
@@ -50,7 +53,7 @@ public class Effects {
         }
         Item item = candidates.get(random.nextInt(candidates.size())).copy();
         Stackable.addOrStack(player.getItems(), item);
-        System.out.println("You found an item: " + item.getName());
+        out.println("You found an item: " + item.getName());
     }
 
     private void gainInfo(Player player, String group) {
@@ -60,7 +63,7 @@ public class Effects {
         }
         Info info = candidates.get(random.nextInt(candidates.size())).copy();
         Stackable.addOrStack(player.getInfos(), info);
-        System.out.println("You learned: " + info.getName() + " - " + info.getDescription());
+        out.println("You learned: " + info.getName() + " - " + info.getDescription());
     }
 
     private static List<Item> byGroup(List<Item> items, String group) {
