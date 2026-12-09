@@ -71,7 +71,7 @@ public class EventEffect {
 
     private void giveRandomItem(Player player) {
         try {
-            List<Item> items = EntityRepository.getItems();
+            List<Item> items = EntityRepository.loadAll("items", Item.class);
             List<Item> filteredItems = filterItemsByGroup(items);
             if (filteredItems.isEmpty()) {
                 return;
@@ -98,7 +98,7 @@ public class EventEffect {
 
     private void giveRandomInfo(Player player) {
         try {
-            List<Info> infos = EntityRepository.getInfos();
+            List<Info> infos = EntityRepository.loadAll("infos", Info.class);
             List<Info> filteredInfos = filterInfosByGroup(infos);
             if (filteredInfos.isEmpty()) {
                 return;

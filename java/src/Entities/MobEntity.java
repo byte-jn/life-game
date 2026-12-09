@@ -1,5 +1,7 @@
 package Entities;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+
 import java.util.ArrayList;
 
 public class MobEntity {
@@ -23,6 +25,13 @@ public class MobEntity {
         this.enchantments = enchantments;
         this.name = name;
         this.regenerationRate = regenerationRate;
+        this.health = health;
+        this.maxHealth = health;
+    }
+
+    /** maxHealth is not stored in JSON, it is the initial health. */
+    @JsonSetter("health")
+    private void initHealth(int health) {
         this.health = health;
         this.maxHealth = health;
     }

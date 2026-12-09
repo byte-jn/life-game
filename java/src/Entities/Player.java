@@ -210,7 +210,7 @@ public class Player {
         }
 
         try {
-            List<Weapon> availableWeapons = EntityRepository.getWeapons();
+            List<Weapon> availableWeapons = EntityRepository.loadAll("weapons", Weapon.class);
             for (Object entry : weaponEntries) {
                 if (entry instanceof Weapon weapon) {
                     resolvedWeapons.add(weapon);
@@ -236,7 +236,7 @@ public class Player {
         }
 
         try {
-            List<Enchantment> availableEnchantments = EntityRepository.getEnchantments();
+            List<Enchantment> availableEnchantments = EntityRepository.loadAll("enchantments", Enchantment.class);
             for (Object entry : enchantmentEntries) {
                 if (entry instanceof Enchantment enchantment) {
                     resolvedEnchantments.add(enchantment);
@@ -262,7 +262,7 @@ public class Player {
         }
 
         try {
-            List<Item> availableItems = EntityRepository.getItems();
+            List<Item> availableItems = EntityRepository.loadAll("items", Item.class);
             for (Object entry : itemEntries) {
                 if (entry instanceof Item item) {
                     resolvedItems.add(item);
@@ -288,7 +288,7 @@ public class Player {
         }
 
         try {
-            List<Info> availableInfos = EntityRepository.getInfos();
+            List<Info> availableInfos = EntityRepository.loadAll("infos", Info.class);
             for (Object entry : infoEntries) {
                 if (entry instanceof Info info) {
                     resolvedInfos.add(info);
