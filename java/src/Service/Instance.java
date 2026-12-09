@@ -1,6 +1,6 @@
 package Service;
 
-import Entitys.*;
+import Entities.*;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -146,7 +146,7 @@ public class Instance {
     /**
      * Lets you chose Player Difficulty
      */
-    public void chosePlayerDifficulty() {
+    public void choosePlayerDifficulty() {
         while (true) {
             StringBuilder message = new StringBuilder("Chose one of the difficulties:" + "\n");
             for (Player player : players) {
@@ -230,7 +230,7 @@ public class Instance {
             System.out.println(event.getDescription());
 
             processEffect(event.getEffect());
-        } catch (Exception _) {
+        } catch (Exception ignored) {
             System.out.println("Something feels off, but nothing notable happens.");
         }
     }

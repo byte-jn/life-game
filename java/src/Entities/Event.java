@@ -1,4 +1,4 @@
-package Entitys;
+package Entities;
 
 public class Event {
     private String name;

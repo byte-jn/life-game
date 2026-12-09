@@ -1,4 +1,4 @@
-package Entitys;
+package Entities;
 
 import Service.EntityRepository;
 import com.fasterxml.jackson.annotation.JsonIgnore;
