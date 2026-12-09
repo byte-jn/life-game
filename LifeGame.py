@@ -51,7 +51,7 @@ class LifeGameMain:
         else:
                 weapon = {
                     "name": "Macht der Unendlichkeit",
-                    "waffe": "schießt mit der Magie der Unendlichkeit",
+                    "waffe": "wirkt die Magie der Unendlichkeit auf",
                     "attack-s": 1000000000000
                 }
 
@@ -70,10 +70,10 @@ class LifeGameMain:
         messages = []
 
         if die > rd.randint(30, 301):
-            moa = {"name": "Der Dämonenkönig", "alter": rd.randint(101,1000000), "attack-s": 90000000, "leben": 500000, "waffe": "schießt mit Atomic gegen", "rank": 10}
+            moa = {"name": "Der Dämonenkönig", "alter": rd.randint(101,1000000), "attack-s": 90000000, "leben": 500000, "waffe": "wirkt dunkle Magie auf", "rank": 10}
             gegner = moa
             messages.append(f"{player1['name']} kämpft gegen {gegner['name']}")
-            messages.append("Gegner hat sich als Dämonenkönig entpuppt")
+            messages.append("Der Gegner hat sich als Dämonenkönig entpuppt")
         else:
             messages.append(f"{player1['name']} kämpft gegen {gegner['name']}")
 
@@ -89,20 +89,17 @@ class LifeGameMain:
                 messages.append(f"{player1['name']} hat gegen {gegner['name']} verloren")
                 break
 
-            if loop < 10:
-                time.sleep(standartwartezeit)
-
             if xs:
                 if loop >= 6:
                     loopcount *= 2
                 dmg = int(player1["attack-s"] * (rd.randint(80, 120) / 100) * loopcount)
                 gegner["leben"] -= dmg
-                messages.append(f"{player1['name']} {player1['waffe']} {gegner['name']}. Und macht {dmg} Schaden")
+                messages.append(f"{player1['name']} {player1['waffe']} {gegner['name']} und macht {dmg} Schaden")
                 xs = False
             else:
                 dmg = int(gegner["attack-s"] * (rd.randint(80, 120) / 100) * (loopcount / 1000))
                 player1["leben"] -= dmg
-                messages.append(f"{gegner['name']} {gegner['waffe']} {player1['name']}. Und macht {dmg} Schaden")
+                messages.append(f"{gegner['name']} {gegner['waffe']} {player1['name']} und macht {dmg} Schaden")
                 xs = True
 
         return gegner, messages
@@ -115,7 +112,8 @@ class LifeGameMain:
                         .replace("(oe)", "ö")
                         .replace("(Ue)", "Ü")
                         .replace("(ue)", "ü")
-                        .replace("(sz)", "ß"))
+                        .replace("(sz)", "ß")
+                        .replace("(Sz)", "ẞ"))
         elif isinstance(data, dict):
             for key, value in data.items():
                 data[key] = self.replace_umlauts(value)
@@ -136,6 +134,30 @@ def draw_multiple_texts(surface, texts, start_position, color=BLACK):
         draw_text(surface, text, (surface.get_width() // 2, start_position + y_offset), color)
         y_offset += 40  # Abstand zwischen den Zeilen
 
+def wait(seconds):
+    """Wartet, verarbeitet dabei Fenster-Ereignisse. Gibt False zurück, wenn beendet werden soll."""
+    global SCREEN_WIDTH, SCREEN_HEIGHT, screen
+    end = time.time() + seconds
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return False
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                return False
+            if event.type == pygame.VIDEORESIZE:
+                SCREEN_WIDTH, SCREEN_HEIGHT = event.size
+                screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.RESIZABLE)
+        if time.time() >= end:
+            return True
+        time.sleep(0.02)
+
+def show(lines):
+    """Zeigt Textzeilen mittig an, darunter den Hinweis zum Beenden."""
+    screen.fill(WHITE)
+    draw_multiple_texts(screen, lines, SCREEN_HEIGHT // 2 - 20 * len(lines))
+    draw_text(screen, "Drücke ESC zum Beenden", (SCREEN_WIDTH // 2, SCREEN_HEIGHT - 20))
+    pygame.display.flip()
+
 def main_game():
     global standartwartezeit
     global automode
@@ -153,39 +175,29 @@ def main_game():
     lg = LifeGameMain()
     player1 = lg.weaponsgetaddon(player1)
 
-    moa = {"name": "Der Dämonenkönig", "alter": rd.randint(101, 1000000), "attack-s": 90000000, "leben": 500000, "waffe": "schießt mit Atomic gegen", "rank": 10}
+    moa = {"name": "Der Dämonenkönig", "alter": rd.randint(101, 1000000), "attack-s": 90000000, "leben": 500000, "waffe": "wirkt dunkle Magie auf", "rank": 10}
 
     die = 0
     goblin1 = moa
 
     running = True
     while running:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
-            elif event.type == pygame.VIDEORESIZE:
-                SCREEN_WIDTH, SCREEN_HEIGHT = event.size
-                screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.RESIZABLE)
-
-        screen.fill(WHITE)
-        draw_text(screen, "Drücke ESC zum Beenden", (SCREEN_WIDTH // 2, SCREEN_HEIGHT - 20))
-
         if goblin1["leben"] < 1 and goblin1["name"] == moa["name"]:
-            screen.fill(WHITE)  # Bildschirm löschen
-            draw_text(screen, f"{player1['name']} hat gegen den {goblin1['name']} gewonnen", (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
-            pygame.display.flip()
-            time.sleep(standartwartezeit)
-            running = False
-            continue  # Weiter zur nächsten Schleife
+            show([f"{player1['name']} hat gegen den {goblin1['name']} gewonnen", "Die Welt ist jetzt befreit"])
+            wait(standartwartezeit * 3)
+            break
+        if player1["leben"] < 1:
+            show([f"{player1['name']} wurde besiegt", f"Punkte: {die}"])
+            wait(standartwartezeit * 3)
+            break
 
-        
         #addons
-        f = open("verb.json")
-        verblist = json.load(f)
-        f = open("enemy.json")
-        enemylist = json.load(f)
-        f = open("locations.json")
-        locationslist = json.load(f)
+        with open("verb.json") as f:
+            verblist = json.load(f)
+        with open("enemy.json") as f:
+            enemylist = json.load(f)
+        with open("locations.json") as f:
+            locationslist = json.load(f)
 
         # Replace characters in the JSON objects
         enemy_list = lg.replace_umlauts(enemylist)
@@ -194,22 +206,22 @@ def main_game():
 
         verb = rd.choice(verb_list)
         location = rd.choice(locations_list)
-        screen.fill(WHITE)
-        draw_text(screen, f"{player1['name']} {verb['verb']} {location['info']}", (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
-        pygame.display.flip()
-        time.sleep(standartwartezeit)
+        show([f"{player1['name']} {verb['verb']} {location['info']}"])
+        if not wait(standartwartezeit):
+            break
 
         if rd.randint(r, 25) > 15:
             if rd.randint(1, 5) != 1:
                 enemy = rd.choice(enemy_list)
-                enemy_data, messages = lg.weaponsgetaddon(enemy), []
+                enemy_data = lg.weaponsgetaddon(enemy)
                 goblin1, messages = lg.fight(player1, enemy_data, die, r)
-                die = r
+                if goblin1["leben"] < 1:
+                    die += goblin1["rank"]  # Ränge der besiegten Gegner, ab 30 kann der Dämonenkönig erscheinen
                 for msg in messages:
-                    screen.fill(WHITE)  # Bildschirm löschen
-                    draw_multiple_texts(screen, [msg], SCREEN_HEIGHT // 2 - 100)
-                    pygame.display.flip()
-                    time.sleep(standartwartezeit)
+                    show([msg])
+                    if not wait(standartwartezeit):
+                        running = False
+                        break
 
     pygame.quit()
 

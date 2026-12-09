@@ -1,12 +1,36 @@
-# life-game-de-windowmode
-Eine generierung einer geschichte zu deinem Helden im Terminal mit Python. 
+# Life Game – Fenstermodus
 
-Wenn man das Python script startet öffnet sich das terminal und es wird eine geschichte von dem Helden generiert. Nur in Text form. Dabei gibt es auch kämpfe und verschiedene Waffentypen. Eis ist ein autobattler heißt man kann nur zugucken was Harald so macht.
-Man kann auch in denn Dateien enemy.json und location.json neue Orte und Menschen hinzufügen. 
-Umlaute möglich. Kein Buchstaben mit keinem anfangsbuchstaben möglich.
-- (Ae) = Ä
-- (Oe) = Ö
-- (Ue) = Ü
-- (sz) = ß
+Deutschsprachige Variante des Python-Autobattlers aus dem Projekt [life-game](https://github.com/byte-jn/life-game), die die Geschichte des Helden in einem eigenen Fenster (pygame) statt im Terminal anzeigt.
+Der Held zieht durch die Welt, trifft auf Gegner und tritt am Ende gegen den Dämonenkönig an. Das Spiel läuft automatisch ab, man schaut zu.
+Die Hauptversion (Deutsch und Englisch, Terminal) liegt im Branch `release/python`.
 
-You need Python 3.11 to run it.
+## Starten
+
+Benötigt Python 3.10 oder neuer und pygame.
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python LifeGame.py
+```
+
+Das Spiel muss aus diesem Ordner gestartet werden, da die JSON-Dateien relativ zum aktuellen Verzeichnis gelesen werden.
+ESC oder Schließen des Fensters beendet das Spiel. Die Größe des Fensters lässt sich ändern.
+
+## Eigene Inhalte
+
+Gegner (`enemy.json`), Orte (`locations.json`), Bewegungen (`verb.json`) und Waffen (`weapondmg.json`, Ränge `r1` bis `r10`) lassen sich erweitern.
+Umlaute werden in den JSON-Dateien so geschrieben:
+
+| Code | Zeichen |
+|------|---------|
+| `(Ae)` / `(ae)` | Ä / ä |
+| `(Oe)` / `(oe)` | Ö / ö |
+| `(Ue)` / `(ue)` | Ü / ü |
+| `(sz)` / `(Sz)` | ß / ẞ |
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
