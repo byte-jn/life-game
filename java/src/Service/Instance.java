@@ -122,11 +122,31 @@ public class Instance {
 
     private void encounter() {
         List<MobEntity> mobs = new ArrayList<>(catalog.getMobs());
-        MobEntity mob = mobs.get(random.nextInt(mobs.size())).spawn(catalog);
+        MobEntity template = mobs.get(random.nextInt(mobs.size()));
+        MobEntity mob = template.spawn(catalog, player.getLevel());
         Battle.Result result = battle.fight(player, mob);
-        if (result.outcome() == Battle.Outcome.WON) {
-            player.addKill();
+        if (result.outcome() != Battle.Outcome.WON) {
+            return;
         }
+        dropLoot(template);
+        if (player.addKill()) {
+            out.println("Level up! " + player.getName() + " is now level " + player.getLevel()
+                    + " (max HP " + player.getMaxHealth() + ").");
+        }
+    }
+
+    /** With DROP_CHANCE the mob leaves its weapon (a fresh copy). */
+    private void dropLoot(MobEntity template) {
+        if (template.getWeaponNames().isEmpty() || random.nextDouble() >= Rules.DROP_CHANCE) {
+            return;
+        }
+        String weaponName = template.getWeaponNames().get(random.nextInt(template.getWeaponNames().size()));
+        if (Catalog.FALLBACK_WEAPON.equals(weaponName)) {
+            return;
+        }
+        player.addWeapon(catalog.weapon(weaponName));
+        out.println(template.getName() + " dropped " + weaponName + ". "
+                + player.getName() + " now wields " + player.getPrimaryWeapon().getName() + ".");
     }
 
     /** @return false if the game is over */

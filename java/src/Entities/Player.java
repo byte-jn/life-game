@@ -221,8 +221,24 @@ public class Player {
         return kills;
     }
 
-    public void addKill() {
+    /**
+     * Counts a kill. Every KILLS_PER_LEVEL kills the player levels up.
+     * @return true on level up
+     */
+    public boolean addKill() {
         kills++;
+        if (kills % Rules.KILLS_PER_LEVEL == 0) {
+            levelUp();
+            return true;
+        }
+        return false;
+    }
+
+    /** maxHealth +LEVEL_HP_BONUS, heals LEVEL_UP_HEAL of maxHealth, damage bonus via level. */
+    public void levelUp() {
+        level++;
+        maxHealth = (int) Math.round(maxHealth * (1 + Rules.LEVEL_HP_BONUS));
+        heal((int) Math.round(maxHealth * Rules.LEVEL_UP_HEAL));
     }
 
     public int getDeaths() {
