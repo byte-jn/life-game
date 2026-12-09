@@ -63,7 +63,7 @@ public class Instance {
     }
 
     private void processEvent(List<String> possibleEvents) {
-        if (possibleEvents.isEmpty()) {
+        if (possibleEvents.isEmpty() || random.nextDouble() >= Rules.EVENT_CHANCE) {
             System.out.println("Nothing happens here.");
             return;
         }
