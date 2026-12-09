@@ -82,10 +82,3 @@ temp/
 *.tmp
 *.temp
 *.bak
-*.swp
-*~
-.DS_Store
-Thumbs.db
-desktop.ini
-.claude/settings.local.json
-.claude/worktrees/
