@@ -26,6 +26,8 @@ public class Instance {
     private Location location;
     private int turn;
     private GameOutcome outcome;
+    /** Kills needed before the boss appears; grows after a lost boss fight. */
+    private int bossKillsNeeded = Rules.BOSS_AFTER_KILLS;
 
     public Instance(Catalog catalog, GameOptions options, Console console, PrintStream out) {
         this.catalog = catalog;
@@ -130,7 +132,7 @@ public class Instance {
 
     private void encounter() {
         MobEntity template;
-        if (player.getKills() >= Rules.BOSS_AFTER_KILLS) {
+        if (player.getKills() >= bossKillsNeeded) {
             template = catalog.getBoss();
             out.println("The sky turns black. The " + template.getName() + " blocks the way!");
         } else {
@@ -140,6 +142,11 @@ public class Instance {
         MobEntity mob = template.spawn(catalog, player.getLevel());
         Battle.Result result = battle.fight(player, mob);
         if (result.outcome() != Battle.Outcome.WON) {
+            if (mob.isBoss()) {
+                bossKillsNeeded = player.getKills() + Rules.KILLS_PER_LEVEL;
+                out.println("The " + mob.getName() + " laughs and vanishes. He will return when "
+                        + player.getName() + " has grown stronger.");
+            }
             return;
         }
         if (mob.isBoss()) {
@@ -174,7 +181,8 @@ public class Instance {
     private boolean checkDeath() {
         switch (player.checkDeath()) {
             case TOTEM -> out.println("The Totem Of Undying shatters. " + player.getName() + " rises with full health!");
-            case RESPAWN -> out.println(player.getName() + " died and respawns with half health.");
+            case RESPAWN -> out.println(player.getName() + " died and respawns with half health"
+                    + (player.respawnsLeft() < 0 ? "." : " (" + player.respawnsLeft() + " respawns left)."));
             case DEAD -> {
                 outcome = GameOutcome.DEFEAT;
                 out.println(player.getName() + " died. There is no coming back. The darkness wins.");
