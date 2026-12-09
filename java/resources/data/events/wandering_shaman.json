@@ -1,0 +1,9 @@
+{
+  "name": "wandering_shaman",
+  "description": "A wandering shaman gives you a carved totem.",
+  "effect": {
+    "name": "gain_item",
+    "value": 1,
+    "group": "revival_tools"
+  }
+}
