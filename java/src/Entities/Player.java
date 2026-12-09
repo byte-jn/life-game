@@ -1,62 +1,95 @@
 package Entities;
 
-import Service.EntityRepository;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
+/**
+ * The hero. The JSON files in initialPlayer/ describe one difficulty each and
+ * name weapons, enchantments, items and infos; {@link #resolve(Catalog)} turns
+ * these names into objects.
+ */
 public class Player {
-    @JsonIgnore
-    public ArrayList<Weapon> weapon;
-    @JsonIgnore
-    public ArrayList<Enchantment> enchantments;
-    @JsonIgnore
-    public ArrayList<Item> items;
-    @JsonIgnore
-    public ArrayList<Info> infos;
-    public Weapon primaryWeapon;
-    public int health;
-    private String name;
-    private int maxHealth;
-    private int regenerationRate;
+    // ---- loaded from JSON ----
+    private String difficultySlogan;
     private String difficulty;
     private int difficultyCode;
-    private String difficultySlogan;
-    private double enemyDamageMultiplier;
+    private String name;
+    private int health;
+    private int regenerationRate;
+    private double enemyDamageMultiplier = 1.0;
     private boolean noRespawn;
+    @JsonProperty("weapon")
+    private List<String> weaponNames = new ArrayList<>();
+    @JsonProperty("enchantments")
+    private List<String> enchantmentNames = new ArrayList<>();
+    @JsonProperty("items")
+    private List<String> itemNames = new ArrayList<>();
+    @JsonProperty("infos")
+    private List<String> infoNames = new ArrayList<>();
+
+    // ---- runtime state ----
+    @JsonIgnore
+    private int maxHealth;
+    @JsonIgnore
+    private final List<Weapon> weapons = new ArrayList<>();
+    @JsonIgnore
+    private Weapon primaryWeapon;
+    @JsonIgnore
+    private final List<Enchantment> enchantments = new ArrayList<>();
+    @JsonIgnore
+    private final List<Item> items = new ArrayList<>();
+    @JsonIgnore
+    private final List<Info> infos = new ArrayList<>();
+    @JsonIgnore
     private boolean dead;
 
     public Player() {}
 
-    public Player(
-            ArrayList<Weapon> weapon,
-            ArrayList<Enchantment> enchantments,
-            ArrayList<Item> items,
-            ArrayList<Info> infos,
-            int health,
-            int regenerationRate,
-            String difficulty,
-            int difficultyCode,
-            String difficultySlogan,
-            double enemyDamageMultiplier,
-            boolean noRespawn
-    ) {
-        this.weapon = weapon;
-        this.enchantments = enchantments;
-        this.items = items;
-        this.infos = infos;
-        this.enemyDamageMultiplier = enemyDamageMultiplier;
-        this.regenerationRate = regenerationRate;
-        this.difficulty = difficulty;
-        this.difficultyCode = difficultyCode;
-        this.difficultySlogan = difficultySlogan;
-        this.noRespawn = noRespawn;
-        this.health = health;
-        this.maxHealth = health;
-        this.dead = false;
+    /** Fresh, unresolved copy of a difficulty template. */
+    public Player copyTemplate() {
+        Player copy = new Player();
+        copy.difficultySlogan = difficultySlogan;
+        copy.difficulty = difficulty;
+        copy.difficultyCode = difficultyCode;
+        copy.name = name;
+        copy.health = health;
+        copy.regenerationRate = regenerationRate;
+        copy.enemyDamageMultiplier = enemyDamageMultiplier;
+        copy.noRespawn = noRespawn;
+        copy.weaponNames = new ArrayList<>(weaponNames);
+        copy.enchantmentNames = new ArrayList<>(enchantmentNames);
+        copy.itemNames = new ArrayList<>(itemNames);
+        copy.infoNames = new ArrayList<>(infoNames);
+        return copy;
+    }
+
+    /**
+     * Replaces the names from JSON with copies from the catalog.
+     * @throws Service.DataException if a name is unknown
+     */
+    public void resolve(Catalog catalog) {
+        weapons.clear();
+        enchantments.clear();
+        items.clear();
+        infos.clear();
+        for (String weaponName : weaponNames) {
+            Stackable.addOrStack(weapons, catalog.weapon(weaponName));
+        }
+        for (String enchantmentName : enchantmentNames) {
+            Stackable.addOrStack(enchantments, catalog.enchantment(enchantmentName));
+        }
+        for (String itemName : itemNames) {
+            Stackable.addOrStack(items, catalog.item(itemName));
+        }
+        for (String infoName : infoNames) {
+            Stackable.addOrStack(infos, catalog.info(infoName));
+        }
+        primaryWeapon = weapons.isEmpty() ? catalog.fallbackWeapon() : weapons.get(0);
+        maxHealth = health;
+        dead = false;
     }
 
     public void configure(String name) {
@@ -68,22 +101,6 @@ public class Player {
         this.maxHealth = this.health;
     }
 
-    public boolean isNoRespawn() {
-        return noRespawn;
-    }
-
-    public boolean isRespawn() {
-        return !noRespawn;
-    }
-
-    public String getDifficultySlogan() {
-        return difficultySlogan;
-    }
-
-    public String getDifficulty() {
-        return difficulty;
-    }
-
     public void heal() {
         if (health == maxHealth) {
             return;
@@ -92,90 +109,6 @@ public class Player {
             health = maxHealth;
         }
         health += regenerationRate;
-    }
-
-    public int getMaxHealth() {
-        return maxHealth;
-    }
-
-    public int getRegenerationRate() {
-        return regenerationRate;
-    }
-
-    public void setRegenerationRate(int regenerationRate) {
-        this.regenerationRate = regenerationRate;
-    }
-
-    public int getDifficultyCode() {
-        return difficultyCode;
-    }
-
-    public double getEnemyDamageMultiplier() {
-        return enemyDamageMultiplier;
-    }
-
-    public void setEnemyDamageMultiplier(double enemyDamageMultiplier) {
-        this.enemyDamageMultiplier = enemyDamageMultiplier;
-    }
-
-    public ArrayList<Enchantment> getEnchantments() {
-        return enchantments;
-    }
-
-    @JsonIgnore
-    public void setEnchantments(ArrayList<Enchantment> enchantments) {
-        this.enchantments = enchantments;
-    }
-
-    public ArrayList<Item> getItems() {
-        return items;
-    }
-
-    @JsonIgnore
-    public void setItems(ArrayList<Item> items) {
-        this.items = items;
-    }
-
-    public ArrayList<Info> getInfos() {
-        return infos;
-    }
-
-    @JsonIgnore
-    public void setInfos(ArrayList<Info> infos) {
-        this.infos = infos;
-    }
-
-    public ArrayList<Weapon> getWeapon() {
-        return weapon;
-    }
-
-    @JsonIgnore
-    public void setWeapon(ArrayList<Weapon> weapon) {
-        this.weapon = weapon;
-    }
-
-    @JsonSetter("weapon")
-    public void setWeaponNames(List<?> weaponEntries) {
-        this.weapon = resolveWeapons(weaponEntries);
-    }
-
-    @JsonSetter("enchantments")
-    public void setEnchantmentsNames(List<?> enchantmentEntries) {
-        this.enchantments = resolveEnchantments(enchantmentEntries);
-    }
-
-    @JsonSetter("items")
-    public void setItemsNames(List<?> itemEntries) {
-        this.items = resolveItems(itemEntries);
-    }
-
-    @JsonSetter("infos")
-    public void setInfosNames(List<?> infoEntries) {
-        this.infos = resolveInfos(infoEntries);
-    }
-
-    public String getName() {
-        return name;
     }
 
     public void validateAlive() {
@@ -192,163 +125,91 @@ public class Player {
     }
 
     private boolean hasRevivalTool() {
-        Item totem = findItemByGroup(items, "revival_tools");
-        if (totem == null) {
-            return false;
+        for (Item item : items) {
+            if ("revival_tools".equals(item.getGroup()) && !item.isEmpty()) {
+                return true;
+            }
         }
-        return totem.getCount() > 0;
+        return false;
     }
 
     public boolean getAlive() {
         return !dead;
     }
 
-    private ArrayList<Weapon> resolveWeapons(List<?> weaponEntries) {
-        ArrayList<Weapon> resolvedWeapons = new ArrayList<>();
-        if (weaponEntries == null) {
-            return resolvedWeapons;
-        }
-
-        try {
-            List<Weapon> availableWeapons = EntityRepository.loadAll("weapons", Weapon.class);
-            for (Object entry : weaponEntries) {
-                if (entry instanceof Weapon weapon) {
-                    resolvedWeapons.add(weapon);
-                    continue;
-                }
-                if (entry instanceof String weaponName) {
-                    Weapon weapon = findWeaponByName(availableWeapons, weaponName);
-                    if (weapon != null) {
-                        resolvedWeapons.add(weapon);
-                    }
-                }
-            }
-        } catch (Exception ignored) {
-            // Keep the player usable even if the repository cannot be loaded.
-        }
-        return resolvedWeapons;
+    public List<String> getWeaponNames() {
+        return weaponNames;
     }
 
-    private ArrayList<Enchantment> resolveEnchantments(List<?> enchantmentEntries) {
-        ArrayList<Enchantment> resolvedEnchantments = new ArrayList<>();
-        if (enchantmentEntries == null) {
-            return resolvedEnchantments;
-        }
-
-        try {
-            List<Enchantment> availableEnchantments = EntityRepository.loadAll("enchantments", Enchantment.class);
-            for (Object entry : enchantmentEntries) {
-                if (entry instanceof Enchantment enchantment) {
-                    resolvedEnchantments.add(enchantment);
-                    continue;
-                }
-                if (entry instanceof String enchantmentName) {
-                    Enchantment enchantment = findEnchantmentByName(availableEnchantments, enchantmentName);
-                    if (enchantment != null) {
-                        resolvedEnchantments.add(enchantment);
-                    }
-                }
-            }
-        } catch (Exception ignored) {
-            // Keep the player usable even if the repository cannot be loaded.
-        }
-        return resolvedEnchantments;
+    public List<String> getEnchantmentNames() {
+        return enchantmentNames;
     }
 
-    private ArrayList<Item> resolveItems(List<?> itemEntries) {
-        ArrayList<Item> resolvedItems = new ArrayList<>();
-        if (itemEntries == null) {
-            return resolvedItems;
-        }
-
-        try {
-            List<Item> availableItems = EntityRepository.loadAll("items", Item.class);
-            for (Object entry : itemEntries) {
-                if (entry instanceof Item item) {
-                    resolvedItems.add(item);
-                    continue;
-                }
-                if (entry instanceof String itemName) {
-                    Item item = findItemByName(availableItems, itemName);
-                    if (item != null) {
-                        resolvedItems.add(item);
-                    }
-                }
-            }
-        } catch (Exception ignored) {
-            // Keep the player usable even if the repository cannot be loaded.
-        }
-        return resolvedItems;
+    public List<String> getItemNames() {
+        return itemNames;
     }
 
-    private ArrayList<Info> resolveInfos(List<?> infoEntries) {
-        ArrayList<Info> resolvedInfos = new ArrayList<>();
-        if (infoEntries == null) {
-            return resolvedInfos;
-        }
-
-        try {
-            List<Info> availableInfos = EntityRepository.loadAll("infos", Info.class);
-            for (Object entry : infoEntries) {
-                if (entry instanceof Info info) {
-                    resolvedInfos.add(info);
-                    continue;
-                }
-                if (entry instanceof String infoName) {
-                    Info info = findInfoByName(availableInfos, infoName);
-                    if (info != null) {
-                        resolvedInfos.add(info);
-                    }
-                }
-            }
-        } catch (Exception ignored) {
-            // Keep the player usable even if the repository cannot be loaded.
-        }
-        return resolvedInfos;
+    public List<String> getInfoNames() {
+        return infoNames;
     }
 
-    private Weapon findWeaponByName(List<Weapon> weapons, String weaponName) {
-        for (Weapon candidate : weapons) {
-            if (Objects.equals(candidate.getName(), weaponName)) {
-                return candidate;
-            }
-        }
-        return null;
+    public int getHealth() {
+        return health;
     }
 
-    private Enchantment findEnchantmentByName(List<Enchantment> enchantments, String enchantmentName) {
-        for (Enchantment candidate : enchantments) {
-            if (Objects.equals(candidate.getName(), enchantmentName)) {
-                return candidate;
-            }
-        }
-        return null;
+    public void setHealth(int health) {
+        this.health = health;
     }
 
-    private Item findItemByName(List<Item> items, String itemName) {
-        for (Item candidate : items) {
-            if (Objects.equals(candidate.getName(), itemName)) {
-                return candidate;
-            }
-        }
-        return null;
+    public int getMaxHealth() {
+        return maxHealth;
     }
 
-    private Item findItemByGroup(List<Item> items, String itemGroupName) {
-        for (Item candidate : items) {
-            if (Objects.equals(candidate.getGroup(), itemGroupName) && candidate.getCount() > 0) {
-                return candidate;
-            }
-        }
-        return null;
+    public String getName() {
+        return name;
     }
 
-    private Info findInfoByName(List<Info> infos, String infoName) {
-        for (Info candidate : infos) {
-            if (Objects.equals(candidate.getName(), infoName)) {
-                return candidate;
-            }
-        }
-        return null;
+    public boolean isNoRespawn() {
+        return noRespawn;
+    }
+
+    public String getDifficultySlogan() {
+        return difficultySlogan;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public int getDifficultyCode() {
+        return difficultyCode;
+    }
+
+    public int getRegenerationRate() {
+        return regenerationRate;
+    }
+
+    public double getEnemyDamageMultiplier() {
+        return enemyDamageMultiplier;
+    }
+
+    public List<Weapon> getWeapons() {
+        return weapons;
+    }
+
+    public Weapon getPrimaryWeapon() {
+        return primaryWeapon;
+    }
+
+    public List<Enchantment> getEnchantments() {
+        return enchantments;
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public List<Info> getInfos() {
+        return infos;
     }
 }

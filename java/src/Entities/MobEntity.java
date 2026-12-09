@@ -1,49 +1,64 @@
 package Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.List;
 
+/** An enemy. maxHealth is not stored in JSON, it is the initial health. */
 public class MobEntity {
-    public ArrayList<String> weapon;
-    public ArrayList<String> enchantments;
-    public int health;
     private String name;
-    private int maxHealth;
+    private int health;
     private int regenerationRate;
+    @JsonProperty("weapon")
+    private List<String> weaponNames = new ArrayList<>();
+    @JsonProperty("enchantments")
+    private List<String> enchantmentNames = new ArrayList<>();
+
+    @JsonIgnore
+    private int maxHealth;
+    @JsonIgnore
+    private final List<Weapon> weapons = new ArrayList<>();
+    @JsonIgnore
+    private final List<Enchantment> enchantments = new ArrayList<>();
 
     public MobEntity() {}
 
-    public MobEntity(
-            ArrayList<String> weapon,
-            ArrayList<String> enchantments,
-            int health,
-            String name,
-            int regenerationRate
-    ) {
-        this.weapon = weapon;
-        this.enchantments = enchantments;
-        this.name = name;
-        this.regenerationRate = regenerationRate;
-        this.health = health;
-        this.maxHealth = health;
-    }
-
-    /** maxHealth is not stored in JSON, it is the initial health. */
     @JsonSetter("health")
     private void initHealth(int health) {
         this.health = health;
         this.maxHealth = health;
     }
 
-    public void heal() {
-        if (health == maxHealth) {
-            return;
+    /** Fresh copy with weapons and enchantments resolved from the catalog. */
+    public MobEntity spawn(Catalog catalog) {
+        MobEntity mob = new MobEntity();
+        mob.name = name;
+        mob.initHealth(health);
+        mob.regenerationRate = regenerationRate;
+        mob.weaponNames = new ArrayList<>(weaponNames);
+        mob.enchantmentNames = new ArrayList<>(enchantmentNames);
+        for (String weaponName : weaponNames) {
+            Stackable.addOrStack(mob.weapons, catalog.weapon(weaponName));
         }
-        if (health + regenerationRate > maxHealth) {
-            health = maxHealth;
+        for (String enchantmentName : enchantmentNames) {
+            Stackable.addOrStack(mob.enchantments, catalog.enchantment(enchantmentName));
         }
-        health += regenerationRate;
+        return mob;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
     }
 
     public int getMaxHealth() {
@@ -54,7 +69,19 @@ public class MobEntity {
         return regenerationRate;
     }
 
-    public String getName() {
-        return name;
+    public List<String> getWeaponNames() {
+        return weaponNames;
+    }
+
+    public List<String> getEnchantmentNames() {
+        return enchantmentNames;
+    }
+
+    public List<Weapon> getWeapons() {
+        return weapons;
+    }
+
+    public List<Enchantment> getEnchantments() {
+        return enchantments;
     }
 }
