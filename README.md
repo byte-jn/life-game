@@ -4,11 +4,14 @@ A text-based hero story in the terminal with battles, weapons, enemies and locat
 
 There are three versions:
 
-| Folder | Status | Language |
-|---|---|---|
-| [`python/`](python/) | original version (2024), finished | Python 3 |
-| [`java/`](java/) | rewrite (2026), finished | Java 17+ |
-| [`rust/`](rust/) | port of the Java version (2026) | Rust 1.80+ |
+| Folder | Status | Language | Branch with only this version |
+|---|---|---|---|
+| [`python/`](python/) | original version (2024), finished | Python 3 | `release/python` |
+| [`java/`](java/) | rewrite (2026), finished | Java 17+ | `release/java` |
+| [`rust/`](rust/) | port of the Java version (2026) | Rust 1.80+ | `release/rust` |
+
+`main` holds all three versions. Java and Rust read the same game data in
+[`java/resources/data/`](java/resources/data/).
 
 ## Python version
 
