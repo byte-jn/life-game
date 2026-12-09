@@ -39,7 +39,8 @@ Umlauts are typed as replacement codes / Umlaute als Ersatzcodes:
 | `release/python` | this branch: Python, English and German |
 | `release/java` | rewrite in Java 17 (time based battles, level ups, Demon King, JSON data, tests) |
 | `release/rust` | port of the Java version to Rust |
-| `release/python-windowmode`, `release/python-henry` | older German variants |
+| `release/python-windowmode` | older German variant in a window (pygame) |
+| `feature/henry` | German variant with its own enemies, locations and weapons |
 | `release/python-beta` | first single-file version (June 2024) |
 
 ## License
