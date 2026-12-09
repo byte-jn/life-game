@@ -1,26 +1,19 @@
 package Entities;
 
-public class Item {
-    private String name;
+public class Item extends Stackable {
     private String description;
     private String group;
-    private int count = 1;
 
     public Item() {}
 
     public Item(String name, String description, String group) {
-        this.name = name;
-        this.description = description;
-        this.group = group;
+        this(name, description, group, 1);
     }
 
     public Item(String name, String description, String group, int count) {
-        this(name, description, group);
-        this.count = Math.max(1, count);
-    }
-
-    public String getName() {
-        return name;
+        super(name, count);
+        this.description = description;
+        this.group = group;
     }
 
     public String getDescription() {
@@ -31,24 +24,8 @@ public class Item {
         return group;
     }
 
-    public int getCount() {
-        return count;
-    }
-
-    public void setCount(int count) {
-        this.count = Math.max(1, count);
-    }
-
-    public void increaseCount() {
-        increaseCount(1);
-    }
-
-    public void increaseCount(int amount) {
-        this.count = Math.max(1, this.count + Math.max(0, amount));
-    }
-
     @Override
-    public String toString() {
-        return name + " x" + count;
+    public Item copy() {
+        return new Item(name, description, group, count);
     }
 }

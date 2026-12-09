@@ -158,32 +158,10 @@ public class EventEffect {
     }
 
     private void addOrIncreaseItem(Player player, Item item) {
-        ArrayList<Item> inventory = ensureItems(player);
-        for (Item owned : inventory) {
-            if (owned.getName() != null && owned.getName().equals(item.getName())) {
-                owned.increaseCount(item.getCount());
-                return;
-            }
-        }
-        inventory.add(copyItem(item));
+        Stackable.addOrStack(ensureItems(player), item.copy());
     }
 
     private void addOrIncreaseInfo(Player player, Info info) {
-        ArrayList<Info> inventory = ensureInfos(player);
-        for (Info owned : inventory) {
-            if (owned.getName() != null && owned.getName().equals(info.getName())) {
-                owned.increaseCount(info.getCount());
-                return;
-            }
-        }
-        inventory.add(copyInfo(info));
-    }
-
-    private Item copyItem(Item item) {
-        return new Item(item.getName(), item.getDescription(), item.getGroup(), item.getCount());
-    }
-
-    private Info copyInfo(Info info) {
-        return new Info(info.getName(), info.getDescription(), info.getGroup(), info.getCount());
+        Stackable.addOrStack(ensureInfos(player), info.copy());
     }
 }
