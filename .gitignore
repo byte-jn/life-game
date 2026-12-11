@@ -38,4 +38,5 @@ rust/target/
 go/life-game
 go/simulate
 go/*.exe
+go/bin/
 go/internal/catalog/embedded_data/
