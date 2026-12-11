@@ -3,13 +3,13 @@ name = "life-game"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.80"
-description = "Text based auto-battler, Rust port of the Java version"
+description = "Text based auto-battler for the terminal"
 license = "MIT"
 publish = false
 default-run = "life-game"
 
 [features]
-# Compile the JSON files of ../java/resources/data into the binary, so it
+# Compile the JSON files of resources/data into the binary, so it
 # runs without the data folder.
 embedded = []
 

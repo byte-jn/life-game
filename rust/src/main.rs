@@ -47,7 +47,7 @@ struct Cli {
         value_parser = clap::value_parser!(u32).range(..=i64::from(i32::MAX))
     )]
     max_turns: u32,
-    /// Data folder (default: ./resources/data, ../java/resources/data, then next to the binary)
+    /// Data folder (default: ./resources/data, next to the binary, then ./rust/resources/data)
     #[arg(long, value_name = "DIR")]
     data: Option<PathBuf>,
 }

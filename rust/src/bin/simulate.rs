@@ -1,5 +1,5 @@
 //! Plays 200 games per difficulty (seeds 1..=200, at most 200 turns, no
-//! delay) and prints the win rates, like `java/test/Simulation.java`.
+//! delay) and prints the win rates.
 //!
 //! Usage: `cargo run --release --bin simulate [-- FIRST_SEED]`
 

@@ -143,7 +143,7 @@ pub fn fight(
 
         regen_buffer += (now - time) * f64::from(mob.regeneration_rate) / rules::MOB_REGEN_DIVISOR;
         time = now;
-        // truncation towards zero, like Java's (int) cast
+        // truncation towards zero
         let regen = regen_buffer as i32;
         if regen > 0 {
             regen_buffer -= f64::from(regen);

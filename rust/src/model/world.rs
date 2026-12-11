@@ -2,7 +2,7 @@
 
 use serde::Deserialize;
 
-/// Effect names the game understands, in the order of the Java version.
+/// Effect names the game understands.
 pub const KNOWN_EFFECTS: [&str; 6] = [
     "lose_health",
     "gain_item",
@@ -47,7 +47,7 @@ impl TryFrom<EventEffectData> for EventEffect {
     type Error = String;
 
     fn try_from(data: EventEffectData) -> Result<Self, Self::Error> {
-        // value <= 0 still applies a "gain" effect once, like the Java version.
+        // value <= 0 still applies a "gain" effect once.
         let times = data.value.max(1).unsigned_abs();
         Ok(match data.name.as_str() {
             "lose_health" => EventEffect::LoseHealth { amount: data.value },

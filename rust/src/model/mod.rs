@@ -15,7 +15,7 @@ pub use stackable::{
 pub use things::{Enchantment, Info, Item, ItemValues, Weapon};
 pub use world::{Event, EventData, EventEffect, EventEffectData, Location, KNOWN_EFFECTS};
 
-/// Reads `null` like a missing list (an empty list), as the Java version does.
+/// Reads `null` like a missing list (an empty list).
 pub(crate) fn null_as_empty<'de, D, T>(deserializer: D) -> Result<Vec<T>, D::Error>
 where
     D: serde::Deserializer<'de>,

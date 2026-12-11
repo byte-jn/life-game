@@ -1,5 +1,5 @@
-//! life-game: a text based auto-battler. Rust port of the Java version; it
-//! reads the same JSON data files.
+//! life-game: a text based auto-battler for the terminal. All content is
+//! read from the JSON data files in `resources/data`.
 
 pub mod battle;
 pub mod catalog;

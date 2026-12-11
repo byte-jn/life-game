@@ -1,4 +1,4 @@
-//! All game constants in one place (same values as `Service/Rules.java`).
+//! All game constants in one place
 
 /// Chance that a location triggers one of its events.
 pub const EVENT_CHANCE: f64 = 0.7;
@@ -57,7 +57,7 @@ pub const DEFAULT_NAME: &str = "Hero";
 /// Default pause after each turn in milliseconds.
 pub const DEFAULT_DELAY_MS: u64 = 300;
 
-/// Rounds like Java's `Math.round`: half values are rounded up (towards
+/// Rounds to the nearest integer; half values are rounded up (towards
 /// positive infinity), also for negative numbers.
 pub fn round_half_up(value: f64) -> i32 {
     (value + 0.5).floor() as i32
@@ -68,7 +68,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn round_half_up_matches_java() {
+    fn round_half_up_rounds_halves_up() {
         assert_eq!(round_half_up(2.5), 3);
         assert_eq!(round_half_up(2.49), 2);
         assert_eq!(round_half_up(-2.5), -2);

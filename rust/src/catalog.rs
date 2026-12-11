@@ -1,5 +1,5 @@
-//! Loading and validation of the game data (the JSON files shared with the
-//! Java version).
+//! Loading and validation of the game data (the JSON files in
+//! `resources/data`).
 
 use std::collections::HashSet;
 use std::fs;
@@ -85,26 +85,21 @@ impl CatalogData {
 }
 
 /// Data folders tried when no `--data` is given, in this order:
-/// `./resources/data`, `../java/resources/data`, then next to the binary
-/// (`<exe dir>/resources/data`, and `java/resources/data` or
-/// `resources/data` in the folders above the binary).
+/// `./resources/data`, then next to the binary (`<exe dir>/resources/data`
+/// and `resources/data` in every folder above it, which finds
+/// `rust/resources/data` for a binary in `rust/target/release`), then
+/// `./rust/resources/data` (start from the repository root).
 pub fn default_data_dirs() -> Vec<PathBuf> {
-    let mut dirs = vec![
-        PathBuf::from("resources").join("data"),
-        PathBuf::from("..")
-            .join("java")
-            .join("resources")
-            .join("data"),
-    ];
+    let mut dirs = vec![PathBuf::from("resources").join("data")];
     if let Some(exe_dir) = std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(Path::to_path_buf))
     {
         for dir in exe_dir.ancestors() {
             dirs.push(dir.join("resources").join("data"));
-            dirs.push(dir.join("java").join("resources").join("data"));
         }
     }
+    dirs.push(PathBuf::from("rust").join("resources").join("data"));
     dirs
 }
 
@@ -134,7 +129,7 @@ fn load_fallback() -> Result<Catalog> {
 #[cfg(not(feature = "embedded"))]
 fn load_fallback() -> Result<Catalog> {
     Err(GameError::DataFolderNotFound(
-        "tried ./resources/data, ../java/resources/data and the folders of the binary \
+        "tried ./resources/data, the folders of the binary and ./rust/resources/data \
          (use --data <dir>)"
             .to_string(),
     ))

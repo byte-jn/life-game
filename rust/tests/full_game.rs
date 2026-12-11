@@ -1,4 +1,4 @@
-//! Loads all JSON files of the shared data folder and plays whole games.
+//! Loads all JSON files of the data folder and plays whole games.
 
 use std::fs;
 use std::path::PathBuf;
@@ -9,14 +9,12 @@ use life_game::{Catalog, Game, GameOptions, GameOutcome};
 
 fn data_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("java")
         .join("resources")
         .join("data")
 }
 
 fn catalog() -> Catalog {
-    Catalog::load(&data_dir()).expect("the shared data folder is valid")
+    Catalog::load(&data_dir()).expect("the data folder is valid")
 }
 
 fn json_count(folder: &str) -> usize {

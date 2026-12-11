@@ -1,5 +1,5 @@
 //! With the feature `embedded`, generates the list of JSON data files
-//! (`include_str!` of every file in `../java/resources/data/<folder>/`).
+//! (`include_str!` of every file in `resources/data/<folder>/`).
 
 use std::env;
 use std::fs;
@@ -22,11 +22,7 @@ fn main() {
         return;
     }
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("set by cargo"));
-    let data_dir = manifest_dir
-        .join("..")
-        .join("java")
-        .join("resources")
-        .join("data");
+    let data_dir = manifest_dir.join("resources").join("data");
     let mut code = String::from("pub static FILES: &[(&str, &str, &str)] = &[\n");
     for folder in FOLDERS {
         let dir = data_dir.join(folder);
