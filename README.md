@@ -20,7 +20,13 @@ Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
 Rules, balance table, tests and the JSON data format (how to add mobs, weapons
 and events): [`java/README.md`](java/README.md).
 
-The Rust port of this version is on the branch `release/rust`.
+## How this was made
+
+The original Java version was written by Jannis Lauer. Most of the current
+Java code was added with AI (Claude by Anthropic): the bug fixes, the rules
+class, the time based battle, level ups, the Demon King, events and effects,
+the command line options, the end summary, the JUnit tests, the simulation, the
+CI workflow and the documentation.
 
 ## License
 
