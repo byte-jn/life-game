@@ -3,7 +3,7 @@
 
 export * as rules from './rules.js';
 export { Random } from './rng.js';
-export { JavaRandom } from './java-random.js';
+export { ReferenceRandom } from './reference-random.js';
 export { DataError, UsageError } from './errors.js';
 export * from './model.js';
 export { Catalog, CatalogData, FOLDERS, defaultDataDirs, findDataDir, loadCatalog, parseEntity } from './catalog.js';

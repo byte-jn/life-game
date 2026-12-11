@@ -1,4 +1,4 @@
-// The balance targets of java/test/Simulation.java, and the simulation program.
+// The balance targets of the difficulties, and the simulation program.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -26,7 +26,7 @@ async function winRate(catalog, difficulty) {
   return (wins * 100) / RUNS;
 }
 
-test('the win rates meet the balance targets of the Java version', async () => {
+test('the win rates meet the balance targets', async () => {
   const catalog = Catalog.load(DATA_DIR);
   const rates = [];
   for (let difficulty = 1; difficulty <= 5; difficulty++) {
@@ -41,8 +41,8 @@ test('the win rates meet the balance targets of the Java version', async () => {
   assert.ok(meinLeben <= 5, `Mein Leben hardly ever won: ${table}`);
 });
 
-test('the simulation with java.util.Random prints the table of the Java version', () => {
-  const table = execFileSync(process.execPath, [SIMULATE, '--java-random', '--data', DATA_DIR], { encoding: 'utf8' });
+test('the simulation with the reference random generator prints the reference table', () => {
+  const table = execFileSync(process.execPath, [SIMULATE, '--reference-random', '--data', DATA_DIR], { encoding: 'utf8' });
   const rates = [...table.matchAll(/\| (\d+\.\d) % \|/g)].map((match) => match[1]);
   assert.deepEqual(rates, ['100.0', '98.0', '62.0', '13.5', '2.0'], table);
   assert.ok(table.startsWith('| Difficulty | Wins | Defeats | Turn limit | Win rate | Avg turns | Avg deaths |\n'));

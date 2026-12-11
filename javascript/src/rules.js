@@ -1,5 +1,5 @@
 // @ts-check
-/** All game constants in one place (same values as `Service/Rules.java`). */
+/** All game constants in one place. */
 
 /** Chance that a location triggers one of its events. */
 export const EVENT_CHANCE = 0.7;
@@ -59,9 +59,9 @@ export const DEFAULT_NAME = 'Hero';
 export const DEFAULT_DELAY_MS = 300;
 
 /**
- * Rounds like Java's `Math.round`: half values are rounded up (towards
- * positive infinity), also for negative numbers. JavaScript's `Math.round`
- * already works this way; the function only makes the intent visible.
+ * Rounds half values up (towards positive infinity), also for negative
+ * numbers. JavaScript's `Math.round` already works this way; the function
+ * only makes the intent visible.
  * @param {number} value
  * @returns {number}
  */
@@ -70,7 +70,7 @@ export function roundHalfUp(value) {
 }
 
 /**
- * Truncation towards zero, like Java's `(int)` cast.
+ * Truncation towards zero (cast to a whole number).
  * @param {number} value
  * @returns {number}
  */
@@ -79,9 +79,8 @@ export function truncate(value) {
 }
 
 /**
- * Formats a number with a fixed number of decimals like Java's
- * `String.format("%.1f", value)`: the shortest decimal form of the number is
- * rounded half up (18.15 gives "18.2", while `toFixed` gives "18.1" because
+ * Formats a number with a fixed number of decimals: the shortest decimal
+ * form of the number is rounded half up (18.15 gives "18.2", while `toFixed` gives "18.1" because
  * the binary value is 18.149999...).
  * @param {number} value
  * @param {number} digits

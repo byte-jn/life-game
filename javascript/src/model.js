@@ -246,7 +246,7 @@ export class Weapon extends Countable {
   }
 }
 
-/** Effect names the game understands, in the order of the Java version. */
+/** Effect names the game understands. */
 export const KNOWN_EFFECTS = Object.freeze([
   'lose_health',
   'gain_item',

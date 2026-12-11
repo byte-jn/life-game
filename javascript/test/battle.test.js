@@ -57,7 +57,7 @@ test('enchantment factors multiply per count', () => {
 });
 
 test('wear is limited for extreme durability factors', () => {
-  const brittle = new Enchantment({ name: 'Rust', change: new ItemValues({ durabilityIncrease: -100 }) });
+  const brittle = new Enchantment({ name: 'Corrosion', change: new ItemValues({ durabilityIncrease: -100 }) });
   assert.equal(wear([brittle]), 100);
 });
 

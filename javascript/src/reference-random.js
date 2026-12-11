@@ -1,16 +1,17 @@
 // @ts-check
 /**
- * The generator of `java.util.Random` (48 bit linear congruential generator),
- * with the same methods as {@link import('./rng.js').Random}. A game created
- * with it draws the same numbers as the Java version with the same seed and
- * so replays the Java game exactly. Used by the tests and by
- * `bin/simulate.js --java-random`; the game itself uses the faster Random.
+ * The reference random generator (a 48-bit linear congruential generator),
+ * with the same methods as {@link import('./rng.js').Random}. The stored
+ * reference games in `test-helpers/reference-games/` and the reference
+ * balance table were made with it, so a game created with it replays them
+ * exactly. Used by the tests and by `bin/simulate.js --reference-random`;
+ * the game itself uses the faster Random.
  */
 
 const MULTIPLIER = 0x5deece66dn;
 const MASK = (1n << 48n) - 1n;
 
-export class JavaRandom {
+export class ReferenceRandom {
   /** @param {bigint | number} seed */
   constructor(seed) {
     /** @private */
@@ -26,14 +27,14 @@ export class JavaRandom {
     return Number(BigInt.asIntN(32, this.seed >> BigInt(48 - bits)));
   }
 
-  /** @returns {number} like `Random.nextDouble()` */
+  /** @returns {number} uniform double in [0, 1) with 53 random bits */
   nextDouble() {
     return (this.next(26) * 2 ** 27 + this.next(27)) * 2 ** -53;
   }
 
   /**
    * @param {number} bound positive int
-   * @returns {number} like `Random.nextInt(bound)`
+   * @returns {number} uniform integer in [0, bound)
    */
   nextInt(bound) {
     if (!Number.isInteger(bound) || bound <= 0 || bound > 2 ** 31 - 1) {
@@ -45,7 +46,7 @@ export class JavaRandom {
     for (;;) {
       const bits = this.next(31);
       const value = bits % bound;
-      // Java rejects the values whose int sum overflows (modulo bias)
+      // reject the values whose 32 bit sum overflows (modulo bias)
       if (((bits - value + (bound - 1)) | 0) >= 0) {
         return value;
       }

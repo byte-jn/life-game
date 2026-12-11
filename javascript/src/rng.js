@@ -22,7 +22,7 @@ function rotl(value, shift) {
 
 /**
  * What the game needs from a random number generator; implemented by
- * {@link Random} and by `JavaRandom`.
+ * {@link Random} and by `ReferenceRandom`.
  * @typedef {object} RandomSource
  * @property {() => number} nextDouble uniform double in [0, 1)
  * @property {(bound: number) => number} nextInt uniform integer in [0, bound)
