@@ -1,0 +1,43 @@
+name: Assembly build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: x86-64 Linux (NASM)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: assembly
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install NASM
+        run: sudo apt-get update && sudo apt-get install -y nasm make
+
+      - name: Check generated data is up to date
+        run: |
+          python3 tools/gen_data.py
+          git diff --exit-code -- src/data.asm src/data.inc
+
+      - name: Build
+        run: make
+
+      - name: Smoke run
+        run: ./life-game --seed 1 --difficulty 3 --name Test --delay 0 --max-turns 200 | tail -n 16
+
+      - name: Tests
+        run: ./tests/run.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compare with the Java version (java.util.Random build)
+        run: ./tests/compare_java.sh 20
