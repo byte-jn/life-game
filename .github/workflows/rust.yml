@@ -43,3 +43,8 @@ jobs:
 
       - name: Smoke run
         run: cargo run --release -- --seed 1 --difficulty 3 --name Test --delay 0 --max-turns 200
+
+      - name: Smoke run from the repository root
+        working-directory: .
+        shell: bash
+        run: ./rust/target/release/life-game --seed 1 --difficulty 3 --name Test --delay 0 --max-turns 200
