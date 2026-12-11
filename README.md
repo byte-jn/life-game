@@ -45,10 +45,10 @@ details: [`go/README.md`](go/README.md).
 
 ## How this was made
 
-The Go version was ported from the Java version of the game. The Go code was
-written entirely with AI (Claude by Anthropic): code, tests, simulation, CI
-workflow and documentation. It was checked with automated tests and the win
-rate simulation, not reviewed line by line by a person.
+The Go version was ported from the Java version of the game by Jannis Lauer.
+The Go code was written entirely with AI (Claude by Anthropic): code, tests,
+simulation, CI workflow and documentation. It was checked with automated tests
+and the win rate simulation, not reviewed line by line by a person.
 
 ## License
 
