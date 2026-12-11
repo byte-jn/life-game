@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds life-game without make: nasm + ld only.
-# Usage: ./build.sh [extra nasm flags, e.g. -DJAVA_RNG]
+# Usage: ./build.sh [extra nasm flags, e.g. -DREFERENCE_RNG]
 set -e
 cd "$(dirname "$0")"
 mkdir -p build

@@ -1,6 +1,6 @@
 # Builds the assembly version of life-game (x86-64 Linux, no libc).
-# Needs only nasm and ld. The game data (src/data.asm, src/data.inc) is
-# generated from ../java/resources/data with `make data` (needs python3).
+# Needs only nasm and ld. The game data lives in src/data.asm and
+# src/data.inc and is edited by hand (see README.md, "Game data").
 
 NASM    ?= nasm
 LD      ?= ld
@@ -11,9 +11,9 @@ MODULES := main io rng data game battle effects
 SOURCES := $(MODULES:%=src/%.asm)
 HEADERS := src/common.inc src/data.inc
 OBJECTS := $(MODULES:%=build/%.o)
-JAVA_OBJECTS := $(MODULES:%=build/java/%.o)
+REF_OBJECTS := $(MODULES:%=build/refrng/%.o)
 
-.PHONY: all test simulate java-rng data clean
+.PHONY: all test simulate reference-rng clean
 
 all: life-game
 
@@ -24,16 +24,17 @@ build/%.o: src/%.asm $(HEADERS)
 	@mkdir -p build
 	$(NASM) $(NFLAGS) -o $@ $<
 
-# Variant with the random number generator of java.util.Random, used to
-# compare the output with the Java version line by line (tests/compare_java.sh).
-java-rng: life-game-javarng
+# Variant with a 48 bit linear congruential reference generator instead of
+# splitmix64 (-DREFERENCE_RNG). tests/run.sh checks that its simulation
+# reproduces the stored win table exactly.
+reference-rng: life-game-refrng
 
-life-game-javarng: $(JAVA_OBJECTS)
-	$(LD) $(LDFLAGS) -o $@ $(JAVA_OBJECTS)
+life-game-refrng: $(REF_OBJECTS)
+	$(LD) $(LDFLAGS) -o $@ $(REF_OBJECTS)
 
-build/java/%.o: src/%.asm $(HEADERS)
-	@mkdir -p build/java
-	$(NASM) $(NFLAGS) -DJAVA_RNG -o $@ $<
+build/refrng/%.o: src/%.asm $(HEADERS)
+	@mkdir -p build/refrng
+	$(NASM) $(NFLAGS) -DREFERENCE_RNG -o $@ $<
 
 test: life-game
 	./tests/run.sh
@@ -41,8 +42,5 @@ test: life-game
 simulate: life-game
 	./life-game --simulate
 
-data:
-	python3 tools/gen_data.py
-
 clean:
-	rm -rf build life-game life-game-javarng
+	rm -rf build life-game life-game-refrng

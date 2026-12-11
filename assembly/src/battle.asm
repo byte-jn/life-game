@@ -1,4 +1,4 @@
-; battle.asm - the mob and the time based battle (Java: MobEntity, Battle).
+; battle.asm - the mob and the time based battle.
 ;
 ; Each side attacks in the rhythm of its weapon's cool down, the hero first.
 ; Damage = weapon damage x enchantment factor x multiplier x random 0.9-1.1
@@ -51,7 +51,7 @@ mob_spawn:
     addsd xmm2, xmm1
     cvtsi2sd xmm0, [rbx + M_HEALTH]
     mulsd xmm0, xmm2
-    call java_round
+    call round_half_up
     mov [rel mob_health], rax
     mov [rel mob_max], rax
     mov rax, [rbx + M_REGEN]
@@ -165,7 +165,7 @@ damage:
     mulsd xmm1, [rsp]           ; x multiplier
     mulsd xmm1, [rsp + 8]       ; x spread
     movapd xmm0, xmm1
-    call java_round
+    call round_half_up
     mov ecx, 1
     cmp rax, rcx
     cmovl rax, rcx

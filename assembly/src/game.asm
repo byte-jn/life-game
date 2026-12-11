@@ -1,9 +1,8 @@
-; game.asm - the hero, inventory lists and the turn loop (Java: Player,
-; Stackable, Instance).
+; game.asm - the hero, inventory lists and the turn loop.
 ;
 ; Player state lives in global variables (p_*). Inventories are stack lists
 ; (see common.inc): weapons, enchantments, items and infos keep the order in
-; which they were gained, like the Java lists, and equal names stack (count).
+; which they were gained, and equal names stack (count).
 
 %define MODULE_GAME
 %include "common.inc"
@@ -66,7 +65,7 @@ list_find:
 
 ; list_add(rdi = list, rsi = template index) -> rax = entry, rdx = 1 if the
 ; entry is new (count 1, durability 0), 0 if an existing entry was stacked
-; (count + 1). Java: Stackable.addOrStack with a fresh copy.
+; (count + 1).
 list_add:
     push rdi
     call list_find
@@ -226,11 +225,11 @@ add_kill:
     addsd xmm1, [rel level_hp_bonus]
     cvtsi2sd xmm0, [rel p_max]
     mulsd xmm0, xmm1
-    call java_round
+    call round_half_up
     mov [rel p_max], rax
     cvtsi2sd xmm0, rax
     mulsd xmm0, [rel level_up_heal]
-    call java_round
+    call round_half_up
     mov rdi, rax
     call player_heal
     mov eax, 1
@@ -264,7 +263,7 @@ loot_count:
 
 ; ================================================================= printing
 
-; print_entry(rdi = name, rsi = count) - "name" or "name xN" (Stackable).
+; print_entry(rdi = name, rsi = count) - "name" or "name xN".
 print_entry:
     push rbx
     mov rbx, rsi
@@ -297,7 +296,7 @@ print_weapon_entry:
     movsd xmm0, [rbx + S_DUR]
     xorpd xmm1, xmm1
     maxsd xmm0, xmm1
-    call java_round
+    call round_half_up
     PINT rax
     PS ")"
 .done:
@@ -406,7 +405,7 @@ add_names:
     ret
 
 ; game_init(rdi = difficulty entry) - new hero for the difficulty and a new
-; game (turn 0, no outcome). Java: Catalog.newPlayer + Player.resolve.
+; game (turn 0, no outcome): start values and equipment of the difficulty.
 game_init:
     push rbx
     mov rbx, rdi
@@ -501,7 +500,7 @@ choose_difficulty:
     call parse_long
     test rdx, rdx
     jz .not_a_number
-    movsxd rcx, eax         ; must fit into a Java int
+    movsxd rcx, eax         ; must fit into a signed 32 bit int
     cmp rcx, rax
     jne .not_a_number
     mov rdi, rax
@@ -846,7 +845,7 @@ check_death:
     inc qword [rel p_deaths]
     cvtsi2sd xmm0, [rel p_max]
     mulsd xmm0, [rel respawn_health]
-    call java_round
+    call round_half_up
     mov ecx, 1
     cmp rax, rcx
     cmovl rax, rcx

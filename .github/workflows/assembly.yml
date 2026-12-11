@@ -20,11 +20,6 @@ jobs:
       - name: Install NASM
         run: sudo apt-get update && sudo apt-get install -y nasm make
 
-      - name: Check generated data is up to date
-        run: |
-          python3 tools/gen_data.py
-          git diff --exit-code -- src/data.asm src/data.inc
-
       - name: Build
         run: make
 
@@ -33,11 +28,3 @@ jobs:
 
       - name: Tests
         run: ./tests/run.sh
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Compare with the Java version (java.util.Random build)
-        run: ./tests/compare_java.sh 20

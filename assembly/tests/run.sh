@@ -30,10 +30,10 @@ run_game() {
 
 echo "== build"
 if command -v make > /dev/null; then
-  make -s all java-rng || { echo "FAIL: build"; exit 1; }
+  make -s all reference-rng || { echo "FAIL: build"; exit 1; }
 else
   ./build.sh > /dev/null || { echo "FAIL: build"; exit 1; }
-  ./build.sh -DJAVA_RNG > /dev/null && mv life-game life-game-javarng && ./build.sh > /dev/null
+  ./build.sh -DREFERENCE_RNG > /dev/null && mv life-game life-game-refrng && ./build.sh > /dev/null
 fi
 
 echo "== full games, every difficulty"
@@ -129,23 +129,25 @@ if [ "$elapsed" -ge 280 ]; then pass; else fail "delay: 3 turns with --delay 100
 echo "== simulation"
 ./life-game --simulate > "$tmp/sim.txt"
 cat "$tmp/sim.txt"
-# win rates of the Java version for seeds 1-200 (java/README.md)
-java_rates=(100.0 98.0 62.0 13.5 2.0)
+# reference win rates for seeds 1-200 (README.md, "Difficulties and balance")
+ref_rates=(100.0 98.0 62.0 13.5 2.0)
 for difficulty in 1 2 3 4 5; do
   rate=$(awk -F'|' -v d="$difficulty" '$2 ~ "^ "d" " { gsub(/[ %]/, "", $6); print $6 }' "$tmp/sim.txt")
   if [ -z "$rate" ]; then fail "simulation: no row for difficulty $difficulty"; continue; fi
-  java=${java_rates[$((difficulty - 1))]}
-  if awk -v a="$rate" -v j="$java" 'BEGIN { d = a - j; if (d < 0) d = -d; exit !(d <= 10) }'; then
+  ref=${ref_rates[$((difficulty - 1))]}
+  if awk -v a="$rate" -v r="$ref" 'BEGIN { d = a - r; if (d < 0) d = -d; exit !(d <= 10) }'; then
     pass
   else
-    fail "simulation: difficulty $difficulty win rate $rate % differs more than 10 points from Java ($java %)"
+    fail "simulation: difficulty $difficulty win rate $rate % differs more than 10 points from the reference ($ref %)"
   fi
 done
-# With the java.util.Random generator the simulation must give exactly the
-# Java results (wins per difficulty for seeds 1-200 with the current data).
-./life-game-javarng --simulate > "$tmp/sim_java.txt"
-wins=$(awk -F'|' 'NR > 2 { gsub(/ /, "", $3); printf "%s ", $3 }' "$tmp/sim_java.txt")
-if [ "$wins" = "200 196 124 27 4 " ]; then pass; else fail "java-rng simulation: wins '$wins', Java has '200 196 124 27 4'"; fi
+# With the 48 bit LCG reference generator the simulation must give exactly
+# the stored wins per difficulty (seeds 1-200 with the current data). After
+# an intended change of the rules or the data, update the reference values.
+./life-game-refrng --simulate > "$tmp/sim_ref.txt"
+cat "$tmp/sim_ref.txt"
+wins=$(awk -F'|' 'NR > 2 { gsub(/ /, "", $3); printf "%s ", $3 }' "$tmp/sim_ref.txt")
+if [ "$wins" = "200 196 124 27 4 " ]; then pass; else fail "reference-rng simulation: wins '$wins', expected '200 196 124 27 4'"; fi
 
 echo
 if [ "$failures" -eq 0 ]; then

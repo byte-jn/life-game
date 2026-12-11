@@ -146,7 +146,7 @@ out_int:
     ret
 
 ; out_fixed1(xmm0 = double) - appends the number with one decimal, rounded
-; half up like Java's "%.1f" (e.g. 3.25 -> "3.3").
+; half up (e.g. 3.25 -> "3.3").
 out_fixed1:
     cmp byte [rel out_quiet], 0
     jne .ret
@@ -163,7 +163,7 @@ out_fixed1:
     add rsp, 16
 .positive:
     mulsd xmm0, [rel ten]
-    call java_round         ; rax = round(x * 10)
+    call round_half_up         ; rax = round(x * 10)
     xor edx, edx
     mov ecx, 10
     div rcx
@@ -246,7 +246,7 @@ err_int:
 
 ; parse_long(rdi = zero terminated string) -> rax = value, rdx = 1 if the
 ; text is a valid 64 bit number, else rdx = 0. Accepts an optional + or -
-; and at least one digit, nothing else (like Java's Long.parseLong).
+; and at least one digit, nothing else.
 parse_long:
     xor eax, eax            ; accumulated magnitude
     xor r8d, r8d            ; 1 = negative
@@ -298,7 +298,7 @@ parse_long:
     ret
 
 ; trim(rdi = zero terminated string) -> rax = start of the string without
-; leading and trailing bytes <= space (Java's String.trim); the string is
+; leading and trailing bytes <= space; the string is
 ; cut in place after the last kept byte.
 trim:
     mov rax, rdi
@@ -371,7 +371,7 @@ in_fill:
 ; Reads one line from stdin without the line break. Longer lines are cut to
 ; the capacity (the rest of the line is skipped). The buffer is always zero
 ; terminated. Returns rax = length, or -1 at end of input when nothing was
-; read (like Scanner.nextLine throwing NoSuchElementException in Java).
+; read.
 read_line:
     push rbx
     push r12

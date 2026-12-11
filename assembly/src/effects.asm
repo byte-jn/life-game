@@ -1,4 +1,4 @@
-; effects.asm - event effects and the passive effects of infos (Java: Effects).
+; effects.asm - event effects and the passive effects of infos.
 ;
 ;   lose_health       damage, reduced by "Hidden Path" (x 0.5) and "Bandit Rumor" (x 0.75)
 ;   heal              health, never above the maximum
@@ -47,7 +47,7 @@ effects_regeneration:
     jz .done
     cvtsi2sd xmm0, rbx
     mulsd xmm0, [rel safe_rest]
-    call java_round
+    call round_half_up
     mov rbx, rax
 .done:
     mov rax, rbx
@@ -79,7 +79,7 @@ reduced_damage:
 .apply:
     cvtsi2sd xmm0, rbx
     mulsd xmm0, [rsp]
-    call java_round
+    call round_half_up
     add rsp, 16
     pop rbx
     ret

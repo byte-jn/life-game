@@ -22,7 +22,7 @@
 %define SYS_CLOCK_GETTIME 228
 %define SYS_GETRANDOM     318
 
-; ---- rules (Java: Service/Rules.java) ----
+; ---- rules of the game (described in README.md) ----
 %define EVENT_CHANCE        0.7     ; a location triggers one of its events
 %define ENCOUNTER_CHANCE    0.5     ; a mob attacks (after the event)
 %define KILLS_PER_LEVEL     2       ; kills per level up
@@ -170,7 +170,7 @@ extern err_str, err_int, err_flush, read_line, sleep_ms, sys_exit
 extern parse_long, trim, is_blank
 %endif
 %ifndef MODULE_RNG
-extern rng_seed, rng_seed_default, rng_double, rng_int, java_round
+extern rng_seed, rng_seed_default, rng_double, rng_int, round_half_up
 %endif
 %ifndef MODULE_DATA
 extern weapon_table, lootable_weapons, enchantment_table, item_table, info_table

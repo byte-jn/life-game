@@ -1,12 +1,11 @@
-; main.asm - entry point, command line options and the balance simulation
-; (Java: Main, GameOptions, test/Simulation).
+; main.asm - entry point, command line options and the balance simulation.
 ;
 ;   life-game [--seed N] [--delay MS] [--difficulty N] [--name X]
 ;             [--max-turns N] [--help]
 ;   life-game --simulate [--seed FIRST]     (hidden: win rate table)
 ;
 ; Invalid options print "Error: ..." and "Use --help ..." to stderr and end
-; the program with exit code 1, like the Java version.
+; the program with exit code 1.
 
 %define MODULE_MAIN
 %include "common.inc"
@@ -245,7 +244,7 @@ at_least:
     call option_error
 
 ; parse_int(rdi = text, rsi = minimum) -> rax = number that fits into a
-; Java int and is >= minimum.
+; signed 32 bit int and is >= minimum.
 parse_int:
     push rbx
     mov rbx, rsi
