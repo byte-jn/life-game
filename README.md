@@ -54,9 +54,9 @@ architecture and details: [`javascript/README.md`](javascript/README.md).
 
 ## How this was made
 
-The JavaScript version was ported from the Java version of the game. The
-JavaScript code was written entirely with AI (Claude by Anthropic): code,
-tests, simulation, CI workflow and documentation. It was checked with
+The JavaScript version was ported from the Java version of the game by Jannis
+Lauer. The JavaScript code was written entirely with AI (Claude by Anthropic):
+code, tests, simulation, CI workflow and documentation. It was checked with
 automated tests and the win rate simulation, not reviewed line by line by a
 person.
 
