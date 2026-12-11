@@ -122,13 +122,13 @@ node bin/simulate.js --java-random     # with java.util.Random: the Java table
 
 Win rates (200 games, at most 200 turns, no delay):
 
-| Difficulty | Java seeds 1-200 | Rust seeds 1-200 | JS seeds 1-200 | JS seeds 1001-1200 | JS seeds 5001-5200 |
-|---|---|---|---|---|---|
-| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
-| 2 Don't hurt me | 98.0 % | 98.0 % | 100.0 % | 99.5 % | 96.5 % |
-| 3 Do or die | 62.0 % | 70.0 % | 64.0 % | 66.5 % | 60.0 % |
-| 4 Call me Terror | 13.5 % | 12.5 % | 10.5 % | 14.5 % | 15.5 % |
-| 5 Mein Leben | 2.0 % | 0.5 % | 0.5 % | 1.0 % | 2.5 % |
+| Difficulty | Java seeds 1-200 | JS seeds 1-200 | JS seeds 1001-1200 | JS seeds 5001-5200 |
+|---|---|---|---|---|
+| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
+| 2 Don't hurt me | 98.0 % | 100.0 % | 99.5 % | 96.5 % |
+| 3 Do or die | 62.0 % | 64.0 % | 66.5 % | 60.0 % |
+| 4 Call me Terror | 13.5 % | 10.5 % | 14.5 % | 15.5 % |
+| 5 Mein Leben | 2.0 % | 0.5 % | 1.0 % | 2.5 % |
 
 The numbers differ per seed range because the random number generators
 differ; they stay in the range of the Java version (Java seeds 1001-1200:
@@ -138,8 +138,7 @@ prints exactly the Java table (100.0 / 98.0 / 62.0 / 13.5 / 2.0 %).
 ## Differences to Java
 
 - **Random numbers:** xoshiro128** seeded with SplitMix64 instead of
-  `java.util.Random`, so the same seed gives another game than in Java (and
-  in Rust). `JavaRandom` exists for the tests and `simulate.js --java-random`.
+  `java.util.Random`, so the same seed gives another game than in Java. `JavaRandom` exists for the tests and `simulate.js --java-random`.
 - **`--data DIR`** selects the data folder, and the folder is searched (see
   above); Java always reads `resources/data` relative to the working directory.
 - **Stricter JSON types:** a string where a number is expected (`"health":
