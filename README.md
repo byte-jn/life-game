@@ -31,6 +31,17 @@ Umlaute werden in den JSON-Dateien so geschrieben:
 | `(Ue)` / `(ue)` | Ü / ü |
 | `(sz)` / `(Sz)` | ß / ẞ |
 
+## Entstehung
+
+Die Fenster-Version hat Jannis Lauer geschrieben.
+Mit KI (Claude von Anthropic) überarbeitet wurden:
+
+- das Fenster reagiert während der Wartezeiten, ESC beendet das Spiel
+- das Spiel endet, wenn der Held besiegt ist, und zeigt Punkte
+- die Namen von Gegnern, Orten und Waffen (entschärft, Werte und Ränge unverändert)
+- der Umlaut in „Phönix“, der Code `(Sz)` für großes ß
+- `requirements.txt` und diese README
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
