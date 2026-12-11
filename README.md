@@ -41,7 +41,7 @@ Umlauts are typed as replacement codes / Umlaute als Ersatzcodes:
 | `release/rust` | port of the Java version to Rust |
 | `release/python-windowmode` | older German variant in a window (pygame) |
 | `feature/henry` | German variant with its own enemies, locations and weapons |
-| `release/python-beta` | first single-file version (June 2024) |
+| tag `0.9.0` | first single-file version (June 2024), see the release "Life Game 0.9.0" |
 
 ## License
 
