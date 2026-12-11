@@ -66,7 +66,7 @@ func TestEnchantmentFactorsArePoweredByCount(t *testing.T) {
 	if DamageFactor(nil) != 1 || Wear(nil) != 1 {
 		t.Fatal("no enchantment, no change")
 	}
-	broken := []*model.Enchantment{model.NewEnchantment("Rust", 1, model.ItemValues{DurabilityIncrease: -100})}
+	broken := []*model.Enchantment{model.NewEnchantment("Corrosion", 1, model.ItemValues{DurabilityIncrease: -100})}
 	if Wear(broken) != 100 {
 		t.Fatalf("wear is limited: %v", Wear(broken))
 	}

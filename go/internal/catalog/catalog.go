@@ -1,9 +1,9 @@
-// Package catalog loads the game data (the JSON files shared with the Java
-// version), validates it and hands out copies of the templates.
+// Package catalog loads the game data (the JSON files in resources/data),
+// validates it and hands out copies of the templates.
 package catalog
 
-// Copies the shared data for the build tag "embedded" (see embedded.go).
-//go:generate go run ../tools/copydata ../../../java/resources/data embedded_data
+// Copies the game data for the build tag "embedded" (see embedded.go).
+//go:generate go run ../tools/copydata ../../resources/data embedded_data
 
 import (
 	"errors"
@@ -152,28 +152,22 @@ func Load(dir string) (*Catalog, error) {
 }
 
 // DefaultDataDirs are the folders tried when no --data is given, in this
-// order: ./resources/data, ../java/resources/data, then next to the binary
-// (resources/data and java/resources/data in the folder of the binary and
-// every folder above it).
+// order: ./resources/data, resources/data next to the binary,
+// ./go/resources/data (start from the repository root), then resources/data
+// in every folder above the binary.
 func DefaultDataDirs() []string {
-	dirs := []string{
-		filepath.Join("resources", "data"),
-		filepath.Join("..", "java", "resources", "data"),
-	}
+	dirs := []string{filepath.Join("resources", "data")}
+	var above []string
 	if exe, err := os.Executable(); err == nil {
 		dir := filepath.Dir(exe)
-		for {
-			dirs = append(dirs,
-				filepath.Join(dir, "resources", "data"),
-				filepath.Join(dir, "java", "resources", "data"))
-			parent := filepath.Dir(dir)
-			if parent == dir {
-				break
-			}
+		dirs = append(dirs, filepath.Join(dir, "resources", "data"))
+		for parent := filepath.Dir(dir); parent != dir; parent = filepath.Dir(dir) {
 			dir = parent
+			above = append(above, filepath.Join(dir, "resources", "data"))
 		}
 	}
-	return dirs
+	dirs = append(dirs, filepath.Join("go", "resources", "data"))
+	return append(dirs, above...)
 }
 
 // FindDataDir returns the first existing folder of DefaultDataDirs.
@@ -200,8 +194,8 @@ func LoadDefault(dir string) (*Catalog, error) {
 	if embeddedData != nil {
 		return Embedded()
 	}
-	return nil, fmt.Errorf("%w: tried ./resources/data, ../java/resources/data and the folders "+
-		"of the binary (use --data DIR)", ErrDataFolderNotFound)
+	return nil, fmt.Errorf("%w: tried ./resources/data, resources/data next to the binary, "+
+		"./go/resources/data and the folders above the binary (use --data DIR)", ErrDataFolderNotFound)
 }
 
 // HasEmbedded reports whether the binary contains the game data.

@@ -1,4 +1,4 @@
-// Package testutil helps the tests to find the shared game data.
+// Package testutil helps the tests to find the game data.
 package testutil
 
 import (
@@ -7,8 +7,9 @@ import (
 	"testing"
 )
 
-// DataDir returns the absolute path of java/resources/data, searched from
-// the working directory of the test upwards.
+// DataDir returns the absolute path of resources/data in the module root
+// (the folder with go.mod), searched from the working directory of the test
+// upwards.
 func DataDir(t testing.TB) string {
 	t.Helper()
 	dir, err := os.Getwd()
@@ -16,13 +17,16 @@ func DataDir(t testing.TB) string {
 		t.Fatal(err)
 	}
 	for {
-		candidate := filepath.Join(dir, "java", "resources", "data")
-		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+			candidate := filepath.Join(dir, "resources", "data")
+			if info, err := os.Stat(candidate); err != nil || !info.IsDir() {
+				t.Fatalf("%s not found", candidate)
+			}
 			return candidate
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
-			t.Fatal("java/resources/data not found above the working directory")
+			t.Fatal("go.mod not found above the working directory")
 		}
 		dir = parent
 	}

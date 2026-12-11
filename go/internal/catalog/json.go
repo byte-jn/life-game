@@ -12,7 +12,7 @@ import (
 )
 
 // decodeStrict parses one JSON document into target (a pointer to a struct
-// whose defaults are already set). Like the Java version, unknown fields are
+// whose defaults are already set). Unknown fields are
 // errors (field names are case sensitive), a "null" document is an error,
 // and null lists stay empty.
 func decodeStrict(path string, contents []byte, target any) error {

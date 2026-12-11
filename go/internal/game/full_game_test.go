@@ -11,7 +11,7 @@ import (
 	"life-game/internal/testutil"
 )
 
-// Integration tests with the shared data in java/resources/data.
+// Integration tests with the game data in resources/data.
 
 func realCatalog(t *testing.T) *catalog.Catalog {
 	t.Helper()
@@ -80,8 +80,8 @@ func TestDifficultyFiveIsPermadeathWithFixedName(t *testing.T) {
 	}
 }
 
-// TestBalanceTargets plays 200 games per difficulty like
-// java/test/Simulation.java and checks the same targets.
+// TestBalanceTargets plays 200 games per difficulty like cmd/simulate and
+// checks the balance targets.
 func TestBalanceTargets(t *testing.T) {
 	if testing.Short() {
 		t.Skip("simulation skipped in short mode")

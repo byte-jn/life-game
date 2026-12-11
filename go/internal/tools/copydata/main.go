@@ -1,5 +1,5 @@
-// Command copydata copies the game data folder (the JSON files of the Java
-// version) into a folder that go:embed can read. It is run by
+// Command copydata copies the game data folder (the JSON files in
+// resources/data) into a folder that go:embed can read. It is run by
 // "go generate ./internal/catalog" before building with -tags embedded.
 //
 // Usage: copydata SOURCE TARGET

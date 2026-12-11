@@ -1,5 +1,5 @@
-// Package rules holds all game constants (same values as Service/Rules.java)
-// and the Java style rounding used by the game.
+// Package rules holds all game constants and the rounding used by the game
+// (half values are rounded up).
 package rules
 
 import "math"
@@ -63,7 +63,7 @@ const (
 	DefaultDelayMs = 300
 )
 
-// RoundHalfUp rounds like Java's Math.round: half values are rounded up
+// RoundHalfUp rounds to the nearest integer: half values are rounded up
 // (towards positive infinity), also for negative numbers.
 func RoundHalfUp(value float64) int {
 	return int(math.Floor(value + 0.5))

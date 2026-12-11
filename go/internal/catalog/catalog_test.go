@@ -375,8 +375,14 @@ func TestLoadDefaultUsesDataOption(t *testing.T) {
 	if err != nil || catalog.Boss() == nil {
 		t.Fatalf("got %v", err)
 	}
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
 	dirs := DefaultDataDirs()
-	if dirs[0] != filepath.Join("resources", "data") || dirs[1] != filepath.Join("..", "java", "resources", "data") {
-		t.Fatalf("search order %v", dirs[:2])
+	if len(dirs) < 3 || dirs[0] != filepath.Join("resources", "data") ||
+		dirs[1] != filepath.Join(filepath.Dir(exe), "resources", "data") ||
+		dirs[2] != filepath.Join("go", "resources", "data") {
+		t.Fatalf("search order %v", dirs)
 	}
 }

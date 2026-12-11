@@ -1,5 +1,5 @@
 // Command simulate plays 200 games per difficulty (seeds 1-200, at most 200
-// turns, no delay) and prints the win rates, like java/test/Simulation.java.
+// turns, no delay) and prints the win rates.
 //
 // Usage: simulate [--data DIR] [FIRST_SEED]
 package main

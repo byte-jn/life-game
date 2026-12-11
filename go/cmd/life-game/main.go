@@ -26,8 +26,9 @@ Options:
   --difficulty N   difficulty code 1-5, skips the question
   --name X         hero name, skips the question
   --max-turns N    end the game after N turns (default: no limit)
-  --data DIR       data folder (default: ./resources/data,
-                   ../java/resources/data, then next to the binary)
+  --data DIR       data folder (default: ./resources/data, then
+                   resources/data next to the binary, then
+                   ./go/resources/data)
   --help           show this help
 `
 
@@ -78,8 +79,8 @@ var valueOptions = map[string]bool{
 	"--name": true, "--max-turns": true, "--data": true,
 }
 
-// parse reads the command line options with the same rules and messages as
-// the Java version.
+// parse reads the command line options. Unknown options, missing values and
+// values out of range are errors.
 func parse(args []string) (cliOptions, error) {
 	options := cliOptions{game: game.DefaultOptions()}
 	for i := 0; i < len(args); i++ {

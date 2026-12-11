@@ -118,7 +118,7 @@ func Fight(player *model.Player, mob *model.Mob, cat *catalog.Catalog, rng *rand
 
 		regenBuffer += (now - time) * float64(mob.RegenerationRate) / rules.MobRegenDivisor
 		time = now
-		// truncation towards zero, like Java's (int) cast
+		// truncation towards zero
 		if regen := int(regenBuffer); regen > 0 {
 			regenBuffer -= float64(regen)
 			mob.Health = min(mob.MaxHealth, mob.Health+regen)

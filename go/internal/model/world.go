@@ -1,6 +1,6 @@
 package model
 
-// Effect names the game understands, in the order of the Java version.
+// Effect names the game understands.
 const (
 	EffectLoseHealth      = "lose_health"
 	EffectGainItem        = "gain_item"
