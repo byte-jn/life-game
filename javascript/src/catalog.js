@@ -1,7 +1,7 @@
 // @ts-check
 /**
- * Loading and validation of the game data (the JSON files shared with the
- * Java version in `java/resources/data`).
+ * Loading and validation of the game data (the JSON files in
+ * `resources/data`).
  *
  * Every file is one entity. Unknown fields are errors, `null` lists are
  * empty lists, and all references between the files are checked when the
@@ -374,31 +374,26 @@ function isDirectory(dir) {
 
 /**
  * Data folders tried when no `--data` is given, in this order:
- * `./resources/data`, `../java/resources/data`, then next to the script
- * (`resources/data` and `java/resources/data` in the folder of the program
- * and every folder above it).
- * @param {{ cwd?: string, scriptDir?: string }} [where]
+ * `./resources/data`, then next to the program (`<package dir>/resources/data`,
+ * the package dir is the folder above `src/`), then
+ * `./javascript/resources/data` (start from the root of the repository).
+ * @param {{ cwd?: string, packageDir?: string }} [where]
  * @returns {string[]}
  */
 export function defaultDataDirs({
   cwd = process.cwd(),
-  scriptDir = path.dirname(fileURLToPath(import.meta.url)),
+  packageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
 } = {}) {
-  const dirs = [path.join(cwd, 'resources', 'data'), path.join(cwd, '..', 'java', 'resources', 'data')];
-  let dir = path.resolve(scriptDir);
-  for (;;) {
-    dirs.push(path.join(dir, 'resources', 'data'), path.join(dir, 'java', 'resources', 'data'));
-    const parent = path.dirname(dir);
-    if (parent === dir) {
-      return dirs;
-    }
-    dir = parent;
-  }
+  return [
+    path.join(cwd, 'resources', 'data'),
+    path.join(path.resolve(packageDir), 'resources', 'data'),
+    path.join(cwd, 'javascript', 'resources', 'data'),
+  ];
 }
 
 /**
  * First existing folder of {@link defaultDataDirs}.
- * @param {{ cwd?: string, scriptDir?: string }} [where]
+ * @param {{ cwd?: string, packageDir?: string }} [where]
  * @returns {string | undefined}
  */
 export function findDataDir(where) {
@@ -417,7 +412,7 @@ export function loadCatalog(dataDir) {
   const found = findDataDir();
   if (!found) {
     throw new DataError(
-      'Data folder not found: tried ./resources/data, ../java/resources/data and the folders of the program (use --data DIR)',
+      'Data folder not found: tried ./resources/data, resources/data next to the program and ./javascript/resources/data (use --data DIR)',
     );
   }
   return Catalog.load(found);

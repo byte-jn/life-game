@@ -17,8 +17,8 @@ Options:
   --difficulty N   difficulty code 1-5, skips the question
   --name X         hero name, skips the question
   --max-turns N    end the game after N turns (default: no limit)
-  --data DIR       data folder (default: ./resources/data, ../java/resources/data
-                   or next to the program)
+  --data DIR       data folder (default: ./resources/data, then resources/data
+                   next to the program, then ./javascript/resources/data)
   --help           show this help
 `;
 
@@ -40,7 +40,7 @@ function value(args, index, option) {
 }
 
 /**
- * Parses a whole number like Java's `Long.parseLong`.
+ * Parses a whole number in the 64 bit signed range.
  * @param {string} option
  * @param {string} text
  * @returns {bigint}

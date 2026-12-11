@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 import { Catalog, CatalogData } from '../src/catalog.js';
 
-/** The data folder shared with the Java version. */
-export const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'java', 'resources', 'data');
+/** The game data folder of the package. */
+export const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'resources', 'data');
 
 /**
  * Catalog from in-memory files.
@@ -34,7 +34,7 @@ export class Sink {
 }
 
 /**
- * Copies the shared data folder to a temporary folder for tests that break files.
+ * Copies the game data folder to a temporary folder for tests that break files.
  * @returns {{ dir: string, replace(file: string, from: string, to: string): void, write(file: string, text: string): void, remove(): void }}
  */
 export function copyOfData() {

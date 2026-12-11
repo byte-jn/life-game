@@ -1,4 +1,4 @@
-// Integration tests: the shared data folder, whole games and the program itself.
+// Integration tests: the game data folder, whole games and the program itself.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';

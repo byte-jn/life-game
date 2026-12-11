@@ -1,7 +1,7 @@
 {
   "name": "life-game",
   "version": "1.0.0",
-  "description": "A text based auto-battler for the terminal (JavaScript port of the Java version)",
+  "description": "A text based auto-battler for the terminal",
   "type": "module",
   "main": "src/index.js",
   "exports": "./src/index.js",
@@ -10,6 +10,7 @@
   },
   "files": [
     "bin/",
+    "resources/",
     "src/"
   ],
   "scripts": {

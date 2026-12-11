@@ -187,7 +187,7 @@ test('null lists are empty and null files are errors', () => {
   assert.throws(() => new CatalogData().addFile('mobs', 'mobs/zombie.json', 'null'), /Empty JSON \(null\) in mobs\/zombie\.json/);
 });
 
-test('every file of the shared data folder is loaded', () => {
+test('every file of the game data folder is loaded', () => {
   const data = CatalogData.readDir(DATA_DIR);
   for (const folder of FOLDERS) {
     const count = readdirSync(path.join(DATA_DIR, folder)).filter((name) => name.endsWith('.json')).length;
@@ -285,14 +285,16 @@ test('a missing folder is reported', () => {
 });
 
 test('the data folder is searched in the documented order', () => {
-  const dirs = defaultDataDirs({ cwd: '/game/javascript', scriptDir: '/opt/life-game/src' });
-  assert.deepEqual(dirs.slice(0, 4), [
-    path.join('/game/javascript', 'resources', 'data'),
-    path.join('/game/javascript', '..', 'java', 'resources', 'data'),
-    path.join(path.resolve('/opt/life-game/src'), 'resources', 'data'),
-    path.join(path.resolve('/opt/life-game/src'), 'java', 'resources', 'data'),
+  const dirs = defaultDataDirs({ cwd: '/game', packageDir: '/opt/life-game' });
+  assert.deepEqual(dirs, [
+    path.join('/game', 'resources', 'data'),
+    path.join(path.resolve('/opt/life-game'), 'resources', 'data'),
+    path.join('/game', 'javascript', 'resources', 'data'),
   ]);
-  assert.equal(findDataDir({ cwd: path.join(DATA_DIR, '..', '..', '..', 'javascript') }), path.join(DATA_DIR, '..', '..', '..', 'javascript', '..', 'java', 'resources', 'data'));
+  const packageDir = path.join(DATA_DIR, '..', '..');
+  assert.equal(findDataDir({ cwd: packageDir, packageDir: '/does-not-exist' }), path.join(packageDir, 'resources', 'data'));
+  assert.equal(findDataDir({ cwd: path.join(packageDir, '..'), packageDir: '/does-not-exist' }), path.join(packageDir, '..', 'javascript', 'resources', 'data'));
+  assert.equal(findDataDir({ cwd: '/does-not-exist', packageDir }), path.join(path.resolve(packageDir), 'resources', 'data'));
   assert.ok(findDataDir(), 'found next to the program from any folder');
   assert.equal(loadCatalog().boss().name, 'Demon King');
   assert.equal(loadCatalog(DATA_DIR).players.length, 5);
