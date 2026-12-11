@@ -42,9 +42,10 @@ more: [`rust/README.md`](rust/README.md).
 
 ## How this was made
 
-The Rust version was ported from the Java version of the game. Its code was
-written entirely with AI (Claude by Anthropic) and checked with automated
-tests and the win rate simulation.
+The Rust version was ported from the Java version of the game by Jannis
+Lauer. Its code was written entirely with AI (Claude by Anthropic) and checked
+with automated tests and the win rate simulation, not reviewed line by line by
+a person.
 
 ## License
 
