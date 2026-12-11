@@ -39,8 +39,12 @@ Umlauts are typed as replacement codes / Umlaute als Ersatzcodes:
 | `release/python` | this branch: Python, English and German |
 | `release/java` | rewrite in Java 17 (time based battles, level ups, Demon King, JSON data, tests) |
 | `release/rust` | port of the Java version to Rust |
+| `release/golang` | port of the Java version to Go |
+| `release/javascript` | port of the Java version to JavaScript (Node.js) |
+| `release/assembly` | port of the Java version to x86-64 assembly (Linux, WSL) |
 | `release/python-windowmode` | older German variant in a window (pygame) |
 | `feature/henry` | German variant with its own enemies, locations and weapons |
+| `plan/graphical-version` | plan for a graphical browser version |
 | tag `0.9.0` | first single-file version (June 2024), see the release "Life Game 0.9.0" |
 
 ## License
