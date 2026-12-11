@@ -33,3 +33,9 @@ out-test/
 # Rust build output
 rust/target/
 !rust/src/bin/
+
+# Go build output
+go/life-game
+go/simulate
+go/*.exe
+go/internal/catalog/embedded_data/
