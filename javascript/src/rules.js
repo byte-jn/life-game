@@ -77,3 +77,27 @@ export function roundHalfUp(value) {
 export function truncate(value) {
   return Math.trunc(value);
 }
+
+/**
+ * Formats a number with a fixed number of decimals like Java's
+ * `String.format("%.1f", value)`: the shortest decimal form of the number is
+ * rounded half up (18.15 gives "18.2", while `toFixed` gives "18.1" because
+ * the binary value is 18.149999...).
+ * @param {number} value
+ * @param {number} digits
+ * @returns {string}
+ */
+export function formatFixed(value, digits) {
+  const text = String(Math.abs(value));
+  if (!Number.isFinite(value) || /e/i.test(text)) {
+    return value.toFixed(digits);
+  }
+  const [whole, fraction = ''] = text.split('.');
+  let kept = whole + fraction.slice(0, digits).padEnd(digits, '0');
+  if (fraction.length > digits && fraction[digits] >= '5') {
+    kept = (BigInt(kept) + 1n).toString().padStart(kept.length, '0');
+  }
+  const head = kept.slice(0, kept.length - digits) || '0';
+  const sign = value < 0 || Object.is(value, -0) ? '-' : '';
+  return digits > 0 ? `${sign}${head}.${kept.slice(kept.length - digits)}` : `${sign}${head}`;
+}

@@ -1,0 +1,390 @@
+Test sets out on difficulty "Do or die".
+
+--- Turn 1 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Among old ruins you find a weapon that is still usable.
+Test finds a weapon: DiamondSword. Primary weapon: DiamondSword
+Test (1000 HP, DiamondSword) fights skeleton (80 HP, Bow)
+  Test hits with DiamondSword for 22 (skeleton 58 HP)
+  skeleton hits with Bow for 7 (Test 993 HP)
+  Test hits with DiamondSword for 22 (skeleton 37 HP)
+  skeleton hits with Bow for 9 (Test 984 HP)
+  Test hits with DiamondSword for 22 (skeleton 16 HP)
+  skeleton hits with Bow for 9 (Test 975 HP)
+  Test hits with DiamondSword for 20 (skeleton 0 HP)
+  Test defeats skeleton after 3.0 s of battle.
+[Turn 1] Lv 1 | HP 985/1000 | DiamondSword (296) | Kills 1 | Deaths 0 | Loot 0
+
+--- Turn 2 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 2] Lv 1 | HP 995/1000 | DiamondSword (296) | Kills 1 | Deaths 0 | Loot 1
+
+--- Turn 3 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Among old ruins you find a weapon that is still usable.
+Test finds a weapon: Iron Sword. Primary weapon: DiamondSword
+Test (995 HP, DiamondSword) fights chicken (100 HP, Iron Sword)
+  Test hits with DiamondSword for 22 (chicken 78 HP)
+  chicken hits with Iron Sword for 7 (Test 988 HP)
+  Test hits with DiamondSword for 18 (chicken 61 HP)
+  chicken hits with Iron Sword for 7 (Test 981 HP)
+  Test hits with DiamondSword for 18 (chicken 44 HP)
+  chicken hits with Iron Sword for 7 (Test 974 HP)
+  Test hits with DiamondSword for 19 (chicken 26 HP)
+  chicken hits with Iron Sword for 6 (Test 968 HP)
+  Test hits with DiamondSword for 20 (chicken 7 HP)
+  chicken hits with Iron Sword for 8 (Test 960 HP)
+  Test hits with DiamondSword for 19 (chicken 0 HP)
+  Test defeats chicken after 5.0 s of battle.
+chicken dropped Iron Sword. Test now wields DiamondSword.
+Level up! Test is now level 2 (max HP 1100).
+[Turn 3] Lv 2 | HP 1100/1100 | DiamondSword (290) | Kills 2 | Deaths 0 | Loot 1
+
+--- Turn 4 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You find a hidden treasure chest!
+Test finds: Gold Coin
+Test (1100 HP, DiamondSword) fights skeleton (86 HP, Bow)
+  Test hits with DiamondSword for 23 (skeleton 63 HP)
+  skeleton hits with Bow for 8 (Test 1092 HP)
+  Test hits with DiamondSword for 21 (skeleton 43 HP)
+  skeleton hits with Bow for 8 (Test 1084 HP)
+  Test hits with DiamondSword for 21 (skeleton 23 HP)
+  skeleton hits with Bow for 8 (Test 1076 HP)
+  Test hits with DiamondSword for 23 (skeleton 1 HP)
+  skeleton hits with Bow for 7 (Test 1069 HP)
+  Test hits with DiamondSword for 21 (skeleton 0 HP)
+  Test defeats skeleton after 4.0 s of battle.
+[Turn 4] Lv 2 | HP 1079/1100 | DiamondSword (285) | Kills 3 | Deaths 0 | Loot 2
+
+--- Turn 5 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+[Turn 5] Lv 2 | HP 1089/1100 | DiamondSword (285) | Kills 3 | Deaths 0 | Loot 2
+
+--- Turn 6 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Power
+Test (1089 HP, DiamondSword) fights chicken (108 HP, Iron Sword)
+  Test hits with DiamondSword for 24 (chicken 84 HP)
+  chicken hits with Iron Sword for 6 (Test 1083 HP)
+  Test hits with DiamondSword for 24 (chicken 61 HP)
+  chicken hits with Iron Sword for 7 (Test 1076 HP)
+  Test hits with DiamondSword for 24 (chicken 38 HP)
+  chicken hits with Iron Sword for 7 (Test 1069 HP)
+  Test hits with DiamondSword for 24 (chicken 15 HP)
+  chicken hits with Iron Sword for 6 (Test 1063 HP)
+  Test hits with DiamondSword for 23 (chicken 0 HP)
+  Test defeats chicken after 4.2 s of battle.
+Level up! Test is now level 3 (max HP 1210).
+[Turn 6] Lv 3 | HP 1210/1210 | DiamondSword (280) | Kills 4 | Deaths 0 | Loot 2
+
+--- Turn 7 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+Nothing happens here.
+Test (1210 HP, DiamondSword) fights zombie (174 HP, Stone Axe)
+  Test hits with DiamondSword for 25 (zombie 149 HP)
+  zombie hits with Stone Axe for 10 (Test 1200 HP)
+  Test hits with DiamondSword for 24 (zombie 126 HP)
+  zombie hits with Stone Axe for 9 (Test 1191 HP)
+  Test hits with DiamondSword for 27 (zombie 100 HP)
+  zombie hits with Stone Axe for 9 (Test 1182 HP)
+  Test hits with DiamondSword for 26 (zombie 75 HP)
+  Test hits with DiamondSword for 27 (zombie 49 HP)
+  zombie hits with Stone Axe for 8 (Test 1174 HP)
+  Test hits with DiamondSword for 27 (zombie 23 HP)
+  zombie hits with Stone Axe for 10 (Test 1164 HP)
+  Test hits with DiamondSword for 28 (zombie 0 HP)
+  Test defeats zombie after 6.3 s of battle.
+zombie dropped Stone Axe. Test now wields DiamondSword.
+[Turn 7] Lv 3 | HP 1174/1210 | DiamondSword (273) | Kills 5 | Deaths 0 | Loot 2
+
+--- Turn 8 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+Test (1174 HP, DiamondSword) fights chicken (116 HP, Iron Sword)
+  Test hits with DiamondSword for 28 (chicken 88 HP)
+  chicken hits with Iron Sword for 7 (Test 1167 HP)
+  Test hits with DiamondSword for 28 (chicken 61 HP)
+  chicken hits with Iron Sword for 7 (Test 1160 HP)
+  Test hits with DiamondSword for 29 (chicken 33 HP)
+  chicken hits with Iron Sword for 7 (Test 1153 HP)
+  Test hits with DiamondSword for 28 (chicken 6 HP)
+  chicken hits with Iron Sword for 7 (Test 1146 HP)
+  Test hits with DiamondSword for 24 (chicken 0 HP)
+  Test defeats chicken after 4.2 s of battle.
+Level up! Test is now level 4 (max HP 1331).
+[Turn 8] Lv 4 | HP 1331/1331 | DiamondSword (268) | Kills 6 | Deaths 0 | Loot 3
+
+--- Turn 9 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You meet a friendly traveler who gives you advice.
+Test learns: Hidden Path - A narrow hidden path can be used to avoid dangerous roads.
+[Turn 9] Lv 4 | HP 1331/1331 | DiamondSword (268) | Kills 6 | Deaths 0 | Loot 3
+
+--- Turn 10 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 0 health.
+Test (1331 HP, DiamondSword) fights skeleton (99 HP, Bow)
+  Test hits with DiamondSword for 29 (skeleton 70 HP)
+  skeleton hits with Bow for 8 (Test 1323 HP)
+  skeleton hits with Bow for 8 (Test 1315 HP)
+  Test hits with DiamondSword for 30 (skeleton 41 HP)
+  skeleton hits with Bow for 8 (Test 1307 HP)
+  Test hits with DiamondSword for 28 (skeleton 14 HP)
+  skeleton hits with Bow for 8 (Test 1299 HP)
+  Test hits with DiamondSword for 30 (skeleton 0 HP)
+  Test defeats skeleton after 3.2 s of battle.
+[Turn 10] Lv 4 | HP 1309/1331 | DiamondSword (264) | Kills 7 | Deaths 0 | Loot 3
+
+--- Turn 11 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You meet a friendly traveler who gives you advice.
+Test learns: Bandit Rumor - The traveler whispers about bandits hiding near the mountain pass.
+[Turn 11] Lv 4 | HP 1319/1331 | DiamondSword (264) | Kills 7 | Deaths 0 | Loot 3
+
+--- Turn 12 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+Test (1319 HP, DiamondSword) fights skeleton (99 HP, Bow)
+  Test hits with DiamondSword for 27 (skeleton 72 HP)
+  skeleton hits with Bow for 8 (Test 1311 HP)
+  skeleton hits with Bow for 7 (Test 1304 HP)
+  Test hits with DiamondSword for 28 (skeleton 45 HP)
+  skeleton hits with Bow for 8 (Test 1296 HP)
+  Test hits with DiamondSword for 28 (skeleton 18 HP)
+  skeleton hits with Bow for 9 (Test 1287 HP)
+  Test hits with DiamondSword for 28 (skeleton 0 HP)
+  Test defeats skeleton after 3.2 s of battle.
+Level up! Test is now level 5 (max HP 1464).
+[Turn 12] Lv 5 | HP 1464/1464 | DiamondSword (260) | Kills 8 | Deaths 0 | Loot 3
+
+--- Turn 13 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Power x2
+Test (1464 HP, DiamondSword) fights chicken (132 HP, Iron Sword)
+  Test hits with DiamondSword for 37 (chicken 95 HP)
+  chicken hits with Iron Sword for 7 (Test 1457 HP)
+  Test hits with DiamondSword for 36 (chicken 60 HP)
+  chicken hits with Iron Sword for 7 (Test 1450 HP)
+  Test hits with DiamondSword for 37 (chicken 24 HP)
+  chicken hits with Iron Sword for 7 (Test 1443 HP)
+  Test hits with DiamondSword for 33 (chicken 0 HP)
+  Test defeats chicken after 3.3 s of battle.
+[Turn 13] Lv 5 | HP 1453/1464 | DiamondSword (256) | Kills 9 | Deaths 0 | Loot 3
+
+--- Turn 14 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You meet a friendly traveler who gives you advice.
+Test learns: Safe Rest - Resting near the village will help you recover faster.
+[Turn 14] Lv 5 | HP 1463/1464 | DiamondSword (256) | Kills 9 | Deaths 0 | Loot 3
+
+--- Turn 15 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Nothing happens here.
+[Turn 15] Lv 5 | HP 1464/1464 | DiamondSword (256) | Kills 9 | Deaths 0 | Loot 3
+
+--- Turn 16 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+You find a hidden treasure chest!
+Test finds: Gemstone
+[Turn 16] Lv 5 | HP 1464/1464 | DiamondSword (256) | Kills 9 | Deaths 0 | Loot 4
+
+--- Turn 17 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+Nothing happens here.
+Test (1464 HP, DiamondSword) fights skeleton (106 HP, Bow)
+  Test hits with DiamondSword for 38 (skeleton 68 HP)
+  skeleton hits with Bow for 8 (Test 1456 HP)
+  skeleton hits with Bow for 8 (Test 1448 HP)
+  Test hits with DiamondSword for 32 (skeleton 37 HP)
+  skeleton hits with Bow for 7 (Test 1441 HP)
+  Test hits with DiamondSword for 34 (skeleton 4 HP)
+  skeleton hits with Bow for 8 (Test 1433 HP)
+  Test hits with DiamondSword for 36 (skeleton 0 HP)
+  Test defeats skeleton after 3.3 s of battle.
+skeleton dropped Bow. Test now wields DiamondSword.
+Level up! Test is now level 6 (max HP 1610).
+[Turn 17] Lv 6 | HP 1610/1610 | DiamondSword (252) | Kills 10 | Deaths 0 | Loot 4
+
+--- Turn 18 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 18] Lv 6 | HP 1610/1610 | DiamondSword (252) | Kills 10 | Deaths 0 | Loot 5
+
+--- Turn 19 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 19] Lv 6 | HP 1610/1610 | DiamondSword (252) | Kills 10 | Deaths 0 | Loot 6
+
+--- Turn 20 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+Test (1610 HP, DiamondSword) fights chicken (140 HP, Iron Sword)
+  Test hits with DiamondSword for 38 (chicken 102 HP)
+  chicken hits with Iron Sword for 6 (Test 1604 HP)
+  Test hits with DiamondSword for 33 (chicken 70 HP)
+  chicken hits with Iron Sword for 7 (Test 1597 HP)
+  Test hits with DiamondSword for 34 (chicken 37 HP)
+  chicken hits with Iron Sword for 8 (Test 1589 HP)
+  Test hits with DiamondSword for 35 (chicken 3 HP)
+  chicken hits with Iron Sword for 6 (Test 1583 HP)
+  Test hits with DiamondSword for 38 (chicken 0 HP)
+  Test defeats chicken after 4.4 s of battle.
+[Turn 20] Lv 6 | HP 1593/1610 | DiamondSword (247) | Kills 11 | Deaths 0 | Loot 6
+
+--- Turn 21 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+Test (1593 HP, DiamondSword) fights skeleton (112 HP, Bow)
+  Test hits with DiamondSword for 38 (skeleton 74 HP)
+  skeleton hits with Bow for 8 (Test 1585 HP)
+  skeleton hits with Bow for 8 (Test 1577 HP)
+  Test hits with DiamondSword for 34 (skeleton 41 HP)
+  skeleton hits with Bow for 9 (Test 1568 HP)
+  Test hits with DiamondSword for 33 (skeleton 9 HP)
+  skeleton hits with Bow for 8 (Test 1560 HP)
+  Test hits with DiamondSword for 35 (skeleton 0 HP)
+  Test defeats skeleton after 3.3 s of battle.
+Level up! Test is now level 7 (max HP 1771).
+[Turn 21] Lv 7 | HP 1771/1771 | DiamondSword (243) | Kills 12 | Deaths 0 | Loot 6
+
+--- Turn 22 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You are ambushed by a group of bandits!
+Test knows the area and loses only 4 health instead of 10.
+[Turn 22] Lv 7 | HP 1771/1771 | DiamondSword (243) | Kills 12 | Deaths 0 | Loot 6
+
+--- Turn 23 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+Nothing happens here.
+[Turn 23] Lv 7 | HP 1771/1771 | DiamondSword (243) | Kills 12 | Deaths 0 | Loot 6
+
+--- Turn 24 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Power x3
+[Turn 24] Lv 7 | HP 1771/1771 | DiamondSword (243) | Kills 12 | Deaths 0 | Loot 6
+
+--- Turn 25 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 0 health.
+[Turn 25] Lv 7 | HP 1771/1771 | DiamondSword (243) | Kills 12 | Deaths 0 | Loot 6
+
+--- Turn 26 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You meet a friendly traveler who gives you advice.
+Test has heard it all before.
+The sky turns black. The Demon King blocks the way!
+Test (1771 HP, DiamondSword) fights Demon King (2072 HP, Hellfire Scythe)
+  Test hits with DiamondSword for 41 (Demon King 2031 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1734 HP)
+  Test hits with DiamondSword for 47 (Demon King 1986 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1695 HP)
+  Test hits with DiamondSword for 42 (Demon King 1946 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1655 HP)
+  Test hits with DiamondSword for 49 (Demon King 1899 HP)
+  Test hits with DiamondSword for 49 (Demon King 1853 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1618 HP)
+  Test hits with DiamondSword for 49 (Demon King 1806 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1578 HP)
+  Test hits with DiamondSword for 48 (Demon King 1760 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1541 HP)
+  Test hits with DiamondSword for 42 (Demon King 1721 HP)
+  Test hits with DiamondSword for 44 (Demon King 1679 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1502 HP)
+  Test hits with DiamondSword for 48 (Demon King 1633 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1463 HP)
+  Test hits with DiamondSword for 47 (Demon King 1589 HP)
+  Test hits with DiamondSword for 45 (Demon King 1546 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1426 HP)
+  Test hits with DiamondSword for 49 (Demon King 1499 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1385 HP)
+  Test hits with DiamondSword for 48 (Demon King 1454 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1347 HP)
+  Test hits with DiamondSword for 45 (Demon King 1411 HP)
+  Test hits with DiamondSword for 46 (Demon King 1367 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1308 HP)
+  Test hits with DiamondSword for 40 (Demon King 1330 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1271 HP)
+  Test hits with DiamondSword for 49 (Demon King 1283 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1230 HP)
+  Test hits with DiamondSword for 45 (Demon King 1240 HP)
+  Test hits with DiamondSword for 42 (Demon King 1200 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1190 HP)
+  Test hits with DiamondSword for 42 (Demon King 1161 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1147 HP)
+  Test hits with DiamondSword for 42 (Demon King 1121 HP)
+  Test hits with DiamondSword for 47 (Demon King 1076 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1107 HP)
+  Test hits with DiamondSword for 47 (Demon King 1032 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1064 HP)
+  Test hits with DiamondSword for 44 (Demon King 990 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1023 HP)
+  Test hits with DiamondSword for 45 (Demon King 947 HP)
+  Test hits with DiamondSword for 43 (Demon King 907 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 984 HP)
+  Test hits with DiamondSword for 42 (Demon King 867 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 940 HP)
+  Test hits with DiamondSword for 44 (Demon King 825 HP)
+  Test hits with DiamondSword for 48 (Demon King 780 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 904 HP)
+  Test hits with DiamondSword for 47 (Demon King 735 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 863 HP)
+  Test hits with DiamondSword for 41 (Demon King 696 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 824 HP)
+  Test hits with DiamondSword for 41 (Demon King 658 HP)
+  Test hits with DiamondSword for 42 (Demon King 618 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 784 HP)
+  Test hits with DiamondSword for 49 (Demon King 571 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 746 HP)
+  Test hits with DiamondSword for 46 (Demon King 528 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 706 HP)
+  Test hits with DiamondSword for 49 (Demon King 481 HP)
+  Test hits with DiamondSword for 45 (Demon King 438 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 669 HP)
+  Test hits with DiamondSword for 42 (Demon King 398 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 629 HP)
+  Test hits with DiamondSword for 45 (Demon King 356 HP)
+  Test hits with DiamondSword for 47 (Demon King 311 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 588 HP)
+  Test hits with DiamondSword for 48 (Demon King 265 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 550 HP)
+  Test hits with DiamondSword for 42 (Demon King 226 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 511 HP)
+  Test hits with DiamondSword for 45 (Demon King 183 HP)
+  Test hits with DiamondSword for 49 (Demon King 136 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 475 HP)
+  Test hits with DiamondSword for 46 (Demon King 93 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 436 HP)
+  Test hits with DiamondSword for 49 (Demon King 46 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 395 HP)
+  Test hits with DiamondSword for 49 (Demon King 0 HP)
+  Test defeats Demon King after 54.4 s of battle.
+The Demon King falls. The land is free, and songs about Test will be sung for ages.
+
+============================================
+Result:       Victory - the final boss is defeated
+Name:         Test
+Difficulty:   Do or die (normal)
+Turns:        26
+Level:        7
+Kills:        13
+Deaths:       0
+Loot:         6
+HP:           395/1771
+Weapon:       DiamondSword (195)
+Weapons:      Sword (100), DiamondSword (195), Iron Sword x2 (250), Stone Axe (120), Bow (60)
+Enchantments: Power x3
+Items:        Ancient Relic x4, Gold Coin, Gemstone
+Infos:        Hidden Path, Bandit Rumor, Safe Rest
+============================================

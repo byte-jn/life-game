@@ -1,0 +1,1455 @@
+Test sets out on difficulty "Do or die".
+
+--- Turn 1 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Power
+Test (1000 HP, Sword) fights zombie (150 HP, Stone Axe)
+  Test hits with Sword for 12 (zombie 138 HP)
+  zombie hits with Stone Axe for 9 (Test 991 HP)
+  Test hits with Sword for 11 (zombie 128 HP)
+  zombie hits with Stone Axe for 10 (Test 981 HP)
+  Test hits with Sword for 11 (zombie 118 HP)
+  zombie hits with Stone Axe for 10 (Test 971 HP)
+  Test hits with Sword for 12 (zombie 107 HP)
+  zombie hits with Stone Axe for 10 (Test 961 HP)
+  Test hits with Sword for 12 (zombie 97 HP)
+  zombie hits with Stone Axe for 9 (Test 952 HP)
+  Test hits with Sword for 11 (zombie 87 HP)
+  zombie hits with Stone Axe for 9 (Test 943 HP)
+  Test hits with Sword for 13 (zombie 75 HP)
+  Test hits with Sword for 11 (zombie 65 HP)
+  zombie hits with Stone Axe for 9 (Test 934 HP)
+  Test hits with Sword for 13 (zombie 54 HP)
+  zombie hits with Stone Axe for 8 (Test 926 HP)
+  Test hits with Sword for 12 (zombie 43 HP)
+  zombie hits with Stone Axe for 9 (Test 917 HP)
+  Test hits with Sword for 11 (zombie 33 HP)
+  zombie hits with Stone Axe for 9 (Test 908 HP)
+  Test hits with Sword for 13 (zombie 21 HP)
+  zombie hits with Stone Axe for 9 (Test 899 HP)
+  Test hits with Sword for 13 (zombie 10 HP)
+  Test hits with Sword for 12 (zombie 0 HP)
+  Test defeats zombie after 16.4 s of battle.
+[Turn 1] Lv 1 | HP 909/1000 | Sword (86) | Kills 1 | Deaths 0 | Loot 0
+
+--- Turn 2 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+[Turn 2] Lv 1 | HP 919/1000 | Sword (86) | Kills 1 | Deaths 0 | Loot 0
+
+--- Turn 3 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Sharpness
+[Turn 3] Lv 1 | HP 929/1000 | Sword (86) | Kills 1 | Deaths 0 | Loot 0
+
+--- Turn 4 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+Test (929 HP, Sword) fights zombie (150 HP, Stone Axe)
+  Test hits with Sword for 13 (zombie 137 HP)
+  zombie hits with Stone Axe for 10 (Test 919 HP)
+  Test hits with Sword for 13 (zombie 125 HP)
+  zombie hits with Stone Axe for 9 (Test 910 HP)
+  Test hits with Sword for 13 (zombie 113 HP)
+  zombie hits with Stone Axe for 9 (Test 901 HP)
+  Test hits with Sword for 13 (zombie 101 HP)
+  zombie hits with Stone Axe for 9 (Test 892 HP)
+  Test hits with Sword for 13 (zombie 90 HP)
+  zombie hits with Stone Axe for 8 (Test 884 HP)
+  Test hits with Sword for 14 (zombie 77 HP)
+  zombie hits with Stone Axe for 10 (Test 874 HP)
+  Test hits with Sword for 12 (zombie 66 HP)
+  Test hits with Sword for 13 (zombie 54 HP)
+  zombie hits with Stone Axe for 9 (Test 865 HP)
+  Test hits with Sword for 13 (zombie 43 HP)
+  zombie hits with Stone Axe for 9 (Test 856 HP)
+  Test hits with Sword for 14 (zombie 30 HP)
+  zombie hits with Stone Axe for 9 (Test 847 HP)
+  Test hits with Sword for 12 (zombie 19 HP)
+  zombie hits with Stone Axe for 9 (Test 838 HP)
+  Test hits with Sword for 13 (zombie 7 HP)
+  zombie hits with Stone Axe for 10 (Test 828 HP)
+  Test hits with Sword for 13 (zombie 0 HP)
+  Test defeats zombie after 15.1 s of battle.
+Level up! Test is now level 2 (max HP 1100).
+[Turn 4] Lv 2 | HP 1100/1100 | Sword (72) | Kills 2 | Deaths 0 | Loot 1
+
+--- Turn 5 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+You find a hidden treasure chest!
+Test finds: Gold Coin
+[Turn 5] Lv 2 | HP 1100/1100 | Sword (72) | Kills 2 | Deaths 0 | Loot 2
+
+--- Turn 6 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 0 health.
+Test (1100 HP, Sword) fights chicken (108 HP, Iron Sword)
+  Test hits with Sword for 14 (chicken 94 HP)
+  chicken hits with Iron Sword for 7 (Test 1093 HP)
+  chicken hits with Iron Sword for 7 (Test 1086 HP)
+  Test hits with Sword for 12 (chicken 83 HP)
+  chicken hits with Iron Sword for 7 (Test 1079 HP)
+  Test hits with Sword for 15 (chicken 69 HP)
+  chicken hits with Iron Sword for 7 (Test 1072 HP)
+  Test hits with Sword for 14 (chicken 56 HP)
+  chicken hits with Iron Sword for 7 (Test 1065 HP)
+  Test hits with Sword for 13 (chicken 45 HP)
+  chicken hits with Iron Sword for 7 (Test 1058 HP)
+  Test hits with Sword for 14 (chicken 32 HP)
+  chicken hits with Iron Sword for 7 (Test 1051 HP)
+  Test hits with Sword for 15 (chicken 18 HP)
+  chicken hits with Iron Sword for 7 (Test 1044 HP)
+  Test hits with Sword for 15 (chicken 4 HP)
+  chicken hits with Iron Sword for 7 (Test 1037 HP)
+  Test hits with Sword for 13 (chicken 0 HP)
+  Test defeats chicken after 10.1 s of battle.
+[Turn 6] Lv 2 | HP 1047/1100 | Sword (63) | Kills 3 | Deaths 0 | Loot 2
+
+--- Turn 7 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 7] Lv 2 | HP 1057/1100 | Sword (63) | Kills 3 | Deaths 0 | Loot 3
+
+--- Turn 8 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+[Turn 8] Lv 2 | HP 1067/1100 | Sword (63) | Kills 3 | Deaths 0 | Loot 3
+
+--- Turn 9 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+You meet a friendly traveler who gives you advice.
+Test learns: Safe Rest - Resting near the village will help you recover faster.
+Test (1067 HP, Sword) fights skeleton (86 HP, Bow)
+  Test hits with Sword for 15 (skeleton 71 HP)
+  skeleton hits with Bow for 8 (Test 1059 HP)
+  skeleton hits with Bow for 9 (Test 1050 HP)
+  Test hits with Sword for 13 (skeleton 59 HP)
+  skeleton hits with Bow for 8 (Test 1042 HP)
+  Test hits with Sword for 14 (skeleton 46 HP)
+  skeleton hits with Bow for 8 (Test 1034 HP)
+  Test hits with Sword for 15 (skeleton 32 HP)
+  skeleton hits with Bow for 8 (Test 1026 HP)
+  skeleton hits with Bow for 8 (Test 1018 HP)
+  Test hits with Sword for 14 (skeleton 20 HP)
+  skeleton hits with Bow for 7 (Test 1011 HP)
+  Test hits with Sword for 13 (skeleton 8 HP)
+  skeleton hits with Bow for 8 (Test 1003 HP)
+  Test hits with Sword for 15 (skeleton 0 HP)
+  Test defeats skeleton after 7.6 s of battle.
+Level up! Test is now level 3 (max HP 1210).
+[Turn 9] Lv 3 | HP 1210/1210 | Sword (55) | Kills 4 | Deaths 0 | Loot 3
+
+--- Turn 10 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You meet a friendly traveler who gives you advice.
+Test learns: Hidden Path - A narrow hidden path can be used to avoid dangerous roads.
+Test (1210 HP, Sword) fights skeleton (93 HP, Bow)
+  Test hits with Sword for 15 (skeleton 78 HP)
+  skeleton hits with Bow for 8 (Test 1202 HP)
+  skeleton hits with Bow for 8 (Test 1194 HP)
+  Test hits with Sword for 15 (skeleton 64 HP)
+  skeleton hits with Bow for 8 (Test 1186 HP)
+  Test hits with Sword for 15 (skeleton 50 HP)
+  skeleton hits with Bow for 8 (Test 1178 HP)
+  Test hits with Sword for 15 (skeleton 36 HP)
+  skeleton hits with Bow for 7 (Test 1171 HP)
+  skeleton hits with Bow for 8 (Test 1163 HP)
+  Test hits with Sword for 15 (skeleton 23 HP)
+  skeleton hits with Bow for 8 (Test 1155 HP)
+  Test hits with Sword for 15 (skeleton 9 HP)
+  skeleton hits with Bow for 7 (Test 1148 HP)
+  Test hits with Sword for 14 (skeleton 0 HP)
+  Test defeats skeleton after 7.6 s of battle.
+[Turn 10] Lv 3 | HP 1158/1210 | Sword (48) | Kills 5 | Deaths 0 | Loot 3
+
+--- Turn 11 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You meet a friendly traveler who gives you advice.
+Test learns: Bandit Rumor - The traveler whispers about bandits hiding near the mountain pass.
+Test (1158 HP, Sword) fights skeleton (93 HP, Bow)
+  Test hits with Sword for 14 (skeleton 79 HP)
+  skeleton hits with Bow for 8 (Test 1150 HP)
+  skeleton hits with Bow for 8 (Test 1142 HP)
+  Test hits with Sword for 13 (skeleton 67 HP)
+  skeleton hits with Bow for 9 (Test 1133 HP)
+  Test hits with Sword for 14 (skeleton 54 HP)
+  skeleton hits with Bow for 8 (Test 1125 HP)
+  Test hits with Sword for 13 (skeleton 42 HP)
+  skeleton hits with Bow for 8 (Test 1117 HP)
+  skeleton hits with Bow for 7 (Test 1110 HP)
+  Test hits with Sword for 15 (skeleton 29 HP)
+  skeleton hits with Bow for 9 (Test 1101 HP)
+  Test hits with Sword for 15 (skeleton 15 HP)
+  skeleton hits with Bow for 9 (Test 1092 HP)
+  Test hits with Sword for 15 (skeleton 1 HP)
+  skeleton hits with Bow for 8 (Test 1084 HP)
+  Test hits with Sword for 15 (skeleton 0 HP)
+  Test defeats skeleton after 8.8 s of battle.
+Level up! Test is now level 4 (max HP 1331).
+[Turn 11] Lv 4 | HP 1331/1331 | Sword (40) | Kills 6 | Deaths 0 | Loot 3
+
+--- Turn 12 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+[Turn 12] Lv 4 | HP 1331/1331 | Sword (40) | Kills 6 | Deaths 0 | Loot 3
+
+--- Turn 13 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Gemstone
+Test (1331 HP, Sword) fights chicken (124 HP, Iron Sword)
+  Test hits with Sword for 16 (chicken 108 HP)
+  chicken hits with Iron Sword for 6 (Test 1325 HP)
+  chicken hits with Iron Sword for 7 (Test 1318 HP)
+  Test hits with Sword for 15 (chicken 94 HP)
+  chicken hits with Iron Sword for 6 (Test 1312 HP)
+  Test hits with Sword for 14 (chicken 81 HP)
+  chicken hits with Iron Sword for 7 (Test 1305 HP)
+  Test hits with Sword for 15 (chicken 67 HP)
+  chicken hits with Iron Sword for 6 (Test 1299 HP)
+  Test hits with Sword for 16 (chicken 53 HP)
+  chicken hits with Iron Sword for 7 (Test 1292 HP)
+  Test hits with Sword for 15 (chicken 39 HP)
+  chicken hits with Iron Sword for 7 (Test 1285 HP)
+  Test hits with Sword for 15 (chicken 25 HP)
+  chicken hits with Iron Sword for 7 (Test 1278 HP)
+  Test hits with Sword for 14 (chicken 12 HP)
+  chicken hits with Iron Sword for 7 (Test 1271 HP)
+  Test hits with Sword for 14 (chicken 0 HP)
+  Test defeats chicken after 10.1 s of battle.
+[Turn 13] Lv 4 | HP 1281/1331 | Sword (30) | Kills 7 | Deaths 0 | Loot 4
+
+--- Turn 14 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You are ambushed by a group of bandits!
+Test knows the area and loses only 4 health instead of 10.
+Test (1277 HP, Sword) fights skeleton (99 HP, Bow)
+  Test hits with Sword for 16 (skeleton 83 HP)
+  skeleton hits with Bow for 8 (Test 1269 HP)
+  skeleton hits with Bow for 7 (Test 1262 HP)
+  Test hits with Sword for 15 (skeleton 69 HP)
+  skeleton hits with Bow for 8 (Test 1254 HP)
+  Test hits with Sword for 16 (skeleton 54 HP)
+  skeleton hits with Bow for 8 (Test 1246 HP)
+  Test hits with Sword for 15 (skeleton 40 HP)
+  skeleton hits with Bow for 7 (Test 1239 HP)
+  skeleton hits with Bow for 8 (Test 1231 HP)
+  Test hits with Sword for 16 (skeleton 26 HP)
+  skeleton hits with Bow for 8 (Test 1223 HP)
+  Test hits with Sword for 15 (skeleton 12 HP)
+  skeleton hits with Bow for 8 (Test 1215 HP)
+  Test hits with Sword for 14 (skeleton 0 HP)
+  Test defeats skeleton after 7.6 s of battle.
+Level up! Test is now level 5 (max HP 1464).
+[Turn 14] Lv 5 | HP 1464/1464 | Sword (23) | Kills 8 | Deaths 0 | Loot 4
+
+--- Turn 15 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Rocks tumble down the slope and hit you.
+Test knows the area and loses only 11 health instead of 30.
+[Turn 15] Lv 5 | HP 1463/1464 | Sword (23) | Kills 8 | Deaths 0 | Loot 4
+
+--- Turn 16 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Rocks tumble down the slope and hit you.
+Test knows the area and loses only 11 health instead of 30.
+Test (1452 HP, Sword) fights skeleton (106 HP, Bow)
+  Test hits with Sword for 16 (skeleton 90 HP)
+  skeleton hits with Bow for 9 (Test 1443 HP)
+  skeleton hits with Bow for 8 (Test 1435 HP)
+  Test hits with Sword for 17 (skeleton 74 HP)
+  skeleton hits with Bow for 8 (Test 1427 HP)
+  Test hits with Sword for 16 (skeleton 59 HP)
+  skeleton hits with Bow for 8 (Test 1419 HP)
+  Test hits with Sword for 15 (skeleton 45 HP)
+  skeleton hits with Bow for 9 (Test 1410 HP)
+  skeleton hits with Bow for 9 (Test 1401 HP)
+  Test hits with Sword for 16 (skeleton 31 HP)
+  skeleton hits with Bow for 8 (Test 1393 HP)
+  Test hits with Sword for 15 (skeleton 17 HP)
+  skeleton hits with Bow for 8 (Test 1385 HP)
+  Test hits with Sword for 16 (skeleton 2 HP)
+  skeleton hits with Bow for 8 (Test 1377 HP)
+  Test hits with Sword for 15 (skeleton 0 HP)
+  Test defeats skeleton after 8.8 s of battle.
+skeleton dropped Bow. Test now wields Sword.
+[Turn 16] Lv 5 | HP 1387/1464 | Sword (14) | Kills 9 | Deaths 0 | Loot 4
+
+--- Turn 17 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Gold Coin
+Test (1387 HP, Sword) fights skeleton (106 HP, Bow)
+  Test hits with Sword for 16 (skeleton 90 HP)
+  skeleton hits with Bow for 8 (Test 1379 HP)
+  skeleton hits with Bow for 9 (Test 1370 HP)
+  Test hits with Sword for 17 (skeleton 74 HP)
+  skeleton hits with Bow for 7 (Test 1363 HP)
+  Test hits with Sword for 15 (skeleton 60 HP)
+  skeleton hits with Bow for 8 (Test 1355 HP)
+  Test hits with Sword for 17 (skeleton 44 HP)
+  skeleton hits with Bow for 9 (Test 1346 HP)
+  skeleton hits with Bow for 7 (Test 1339 HP)
+  Test hits with Sword for 16 (skeleton 30 HP)
+  skeleton hits with Bow for 7 (Test 1332 HP)
+  Test hits with Sword for 17 (skeleton 14 HP)
+  skeleton hits with Bow for 8 (Test 1324 HP)
+  Test hits with Sword for 17 (skeleton 0 HP)
+  Test defeats skeleton after 7.6 s of battle.
+skeleton dropped Bow. Test now wields Sword.
+Level up! Test is now level 6 (max HP 1610).
+[Turn 17] Lv 6 | HP 1610/1610 | Sword (7) | Kills 10 | Deaths 0 | Loot 5
+
+--- Turn 18 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Nothing happens here.
+Test (1610 HP, Sword) fights zombie (210 HP, Stone Axe)
+  Test hits with Sword for 18 (zombie 192 HP)
+  zombie hits with Stone Axe for 9 (Test 1601 HP)
+  Test hits with Sword for 15 (zombie 178 HP)
+  zombie hits with Stone Axe for 9 (Test 1592 HP)
+  Test hits with Sword for 18 (zombie 161 HP)
+  zombie hits with Stone Axe for 9 (Test 1583 HP)
+  Test hits with Sword for 17 (zombie 145 HP)
+  zombie hits with Stone Axe for 9 (Test 1574 HP)
+  Test hits with Sword for 16 (zombie 131 HP)
+  zombie hits with Stone Axe for 9 (Test 1565 HP)
+  Test hits with Sword for 16 (zombie 116 HP)
+  zombie hits with Stone Axe for 10 (Test 1555 HP)
+  Test hits with Sword for 16 (zombie 101 HP)
+  Sword breaks!
+  Test now uses Bow.
+  Test hits with Bow for 12 (zombie 90 HP)
+  zombie hits with Stone Axe for 9 (Test 1546 HP)
+  Test hits with Bow for 14 (zombie 77 HP)
+  zombie hits with Stone Axe for 9 (Test 1537 HP)
+  Test hits with Bow for 12 (zombie 66 HP)
+  Test hits with Bow for 13 (zombie 54 HP)
+  zombie hits with Stone Axe for 9 (Test 1528 HP)
+  Test hits with Bow for 13 (zombie 42 HP)
+  zombie hits with Stone Axe for 9 (Test 1519 HP)
+  Test hits with Bow for 14 (zombie 29 HP)
+  Test hits with Bow for 13 (zombie 17 HP)
+  zombie hits with Stone Axe for 9 (Test 1510 HP)
+  Test hits with Bow for 13 (zombie 5 HP)
+  zombie hits with Stone Axe for 9 (Test 1501 HP)
+  Test hits with Bow for 12 (zombie 0 HP)
+  Test defeats zombie after 17.0 s of battle.
+zombie dropped Stone Axe. Test now wields Bow.
+[Turn 18] Lv 6 | HP 1511/1610 | Bow x2 (51) | Kills 11 | Deaths 0 | Loot 5
+
+--- Turn 19 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 99 health.
+Test (1610 HP, Bow) fights skeleton (112 HP, Bow)
+  Test hits with Bow for 13 (skeleton 99 HP)
+  skeleton hits with Bow for 8 (Test 1602 HP)
+  skeleton hits with Bow for 8 (Test 1594 HP)
+  Test hits with Bow for 14 (skeleton 86 HP)
+  skeleton hits with Bow for 8 (Test 1586 HP)
+  Test hits with Bow for 14 (skeleton 73 HP)
+  skeleton hits with Bow for 8 (Test 1578 HP)
+  Test hits with Bow for 12 (skeleton 62 HP)
+  skeleton hits with Bow for 8 (Test 1570 HP)
+  Test hits with Bow for 13 (skeleton 50 HP)
+  skeleton hits with Bow for 8 (Test 1562 HP)
+  Test hits with Bow for 14 (skeleton 37 HP)
+  skeleton hits with Bow for 8 (Test 1554 HP)
+  Test hits with Bow for 13 (skeleton 25 HP)
+  skeleton hits with Bow for 8 (Test 1546 HP)
+  Test hits with Bow for 12 (skeleton 14 HP)
+  skeleton hits with Bow for 8 (Test 1538 HP)
+  Test hits with Bow for 13 (skeleton 2 HP)
+  skeleton hits with Bow for 7 (Test 1531 HP)
+  Test hits with Bow for 14 (skeleton 0 HP)
+  Test defeats skeleton after 9.5 s of battle.
+Level up! Test is now level 7 (max HP 1771).
+[Turn 19] Lv 7 | HP 1771/1771 | Bow x2 (40) | Kills 12 | Deaths 0 | Loot 5
+
+--- Turn 20 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+You meet a friendly traveler who gives you advice.
+Test has heard it all before.
+The sky turns black. The Demon King blocks the way!
+Test (1771 HP, Bow) fights Demon King (2072 HP, Hellfire Scythe)
+  Test hits with Bow for 13 (Demon King 2059 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1731 HP)
+  Test hits with Bow for 13 (Demon King 2048 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1687 HP)
+  Test hits with Bow for 12 (Demon King 2038 HP)
+  Test hits with Bow for 13 (Demon King 2027 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1643 HP)
+  Test hits with Bow for 14 (Demon King 2015 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1603 HP)
+  Test hits with Bow for 13 (Demon King 2004 HP)
+  Test hits with Bow for 14 (Demon King 1992 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1565 HP)
+  Test hits with Bow for 13 (Demon King 1981 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1525 HP)
+  Test hits with Bow for 13 (Demon King 1970 HP)
+  Test hits with Bow for 13 (Demon King 1959 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1486 HP)
+  Test hits with Bow for 14 (Demon King 1948 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1447 HP)
+  Test hits with Bow for 14 (Demon King 1936 HP)
+  Test hits with Bow for 14 (Demon King 1924 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1409 HP)
+  Test hits with Bow for 14 (Demon King 1912 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1368 HP)
+  Test hits with Bow for 14 (Demon King 1900 HP)
+  Test hits with Bow for 14 (Demon King 1888 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1328 HP)
+  Test hits with Bow for 12 (Demon King 1878 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1289 HP)
+  Test hits with Bow for 15 (Demon King 1865 HP)
+  Test hits with Bow for 13 (Demon King 1854 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1252 HP)
+  Test hits with Bow for 14 (Demon King 1842 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1211 HP)
+  Test hits with Bow for 15 (Demon King 1830 HP)
+  Test hits with Bow for 14 (Demon King 1818 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1169 HP)
+  Test hits with Bow for 13 (Demon King 1807 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1132 HP)
+  Test hits with Bow for 14 (Demon King 1795 HP)
+  Test hits with Bow for 13 (Demon King 1784 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1090 HP)
+  Test hits with Bow for 14 (Demon King 1772 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1050 HP)
+  Test hits with Bow for 13 (Demon King 1761 HP)
+  Test hits with Bow for 14 (Demon King 1749 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1010 HP)
+  Test hits with Bow for 14 (Demon King 1737 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 970 HP)
+  Test hits with Bow for 14 (Demon King 1725 HP)
+  Test hits with Bow for 15 (Demon King 1713 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 930 HP)
+  Test hits with Bow for 15 (Demon King 1700 HP)
+  Test hits with Bow for 14 (Demon King 1688 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 893 HP)
+  Test hits with Bow for 13 (Demon King 1677 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 850 HP)
+  Test hits with Bow for 15 (Demon King 1664 HP)
+  Test hits with Bow for 13 (Demon King 1653 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 808 HP)
+  Test hits with Bow for 14 (Demon King 1641 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 765 HP)
+  Test hits with Bow for 15 (Demon King 1628 HP)
+  Test hits with Bow for 14 (Demon King 1616 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 725 HP)
+  Test hits with Bow for 14 (Demon King 1604 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 682 HP)
+  Test hits with Bow for 13 (Demon King 1593 HP)
+  Test hits with Bow for 14 (Demon King 1582 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 639 HP)
+  Test hits with Bow for 15 (Demon King 1569 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 597 HP)
+  Test hits with Bow for 13 (Demon King 1558 HP)
+  Test hits with Bow for 14 (Demon King 1546 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 555 HP)
+  Test hits with Bow for 13 (Demon King 1535 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 512 HP)
+  Test hits with Bow for 14 (Demon King 1523 HP)
+  Test hits with Bow for 13 (Demon King 1512 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 473 HP)
+  Test hits with Bow for 13 (Demon King 1501 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 429 HP)
+  Test hits with Bow for 15 (Demon King 1488 HP)
+  Test hits with Bow for 13 (Demon King 1477 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 391 HP)
+  Test hits with Bow for 15 (Demon King 1465 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 352 HP)
+  Test hits with Bow for 13 (Demon King 1454 HP)
+  Test hits with Bow for 13 (Demon King 1443 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 315 HP)
+  Test hits with Bow for 13 (Demon King 1432 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 272 HP)
+  Test hits with Bow for 14 (Demon King 1420 HP)
+  Test hits with Bow for 15 (Demon King 1407 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 231 HP)
+  Test hits with Bow for 15 (Demon King 1394 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 193 HP)
+  Test hits with Bow for 15 (Demon King 1381 HP)
+  Test hits with Bow for 14 (Demon King 1369 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 154 HP)
+  Test hits with Bow for 14 (Demon King 1357 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 113 HP)
+  Test hits with Bow for 13 (Demon King 1347 HP)
+  Test hits with Bow for 15 (Demon King 1334 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 73 HP)
+  Test hits with Bow for 13 (Demon King 1323 HP)
+  Test hits with Bow for 13 (Demon King 1312 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 36 HP)
+  Test hits with Bow for 14 (Demon King 1300 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 0 HP)
+  Demon King defeats Test after 68.8 s of battle.
+The Demon King laughs and vanishes. He will return when Test has grown stronger.
+Test died and respawns with half health (5 respawns left).
+[Turn 20] Lv 7 | HP 906/1771 | Bow (31) | Kills 12 | Deaths 1 | Loot 5
+
+--- Turn 21 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+A wandering shaman gives you a carved totem.
+Test finds: Totem Of Undying
+Test (906 HP, Bow) fights zombie (222 HP, Stone Axe)
+  Test hits with Bow for 13 (zombie 209 HP)
+  zombie hits with Stone Axe for 9 (Test 897 HP)
+  Test hits with Bow for 15 (zombie 195 HP)
+  zombie hits with Stone Axe for 9 (Test 888 HP)
+  Test hits with Bow for 13 (zombie 183 HP)
+  zombie hits with Stone Axe for 10 (Test 878 HP)
+  Test hits with Bow for 15 (zombie 169 HP)
+  Test hits with Bow for 15 (zombie 155 HP)
+  zombie hits with Stone Axe for 9 (Test 869 HP)
+  Test hits with Bow for 14 (zombie 142 HP)
+  zombie hits with Stone Axe for 9 (Test 860 HP)
+  Test hits with Bow for 14 (zombie 129 HP)
+  Test hits with Bow for 14 (zombie 116 HP)
+  zombie hits with Stone Axe for 10 (Test 850 HP)
+  Test hits with Bow for 13 (zombie 104 HP)
+  zombie hits with Stone Axe for 8 (Test 842 HP)
+  Test hits with Bow for 15 (zombie 90 HP)
+  zombie hits with Stone Axe for 9 (Test 833 HP)
+  Test hits with Bow for 15 (zombie 76 HP)
+  Test hits with Bow for 14 (zombie 63 HP)
+  zombie hits with Stone Axe for 10 (Test 823 HP)
+  Test hits with Bow for 13 (zombie 51 HP)
+  zombie hits with Stone Axe for 9 (Test 814 HP)
+  Test hits with Bow for 13 (zombie 39 HP)
+  Test hits with Bow for 14 (zombie 26 HP)
+  zombie hits with Stone Axe for 9 (Test 805 HP)
+  Test hits with Bow for 13 (zombie 14 HP)
+  zombie hits with Stone Axe for 9 (Test 796 HP)
+  Test hits with Bow for 13 (zombie 2 HP)
+  Test hits with Bow for 12 (zombie 0 HP)
+  Test defeats zombie after 17.9 s of battle.
+[Turn 21] Lv 7 | HP 816/1771 | Bow (12) | Kills 13 | Deaths 1 | Loot 5
+
+--- Turn 22 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+[Turn 22] Lv 7 | HP 826/1771 | Bow (12) | Kills 13 | Deaths 1 | Loot 5
+
+--- Turn 23 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Rocks tumble down the slope and hit you.
+Test knows the area and loses only 11 health instead of 30.
+Test (815 HP, Bow) fights zombie (222 HP, Stone Axe)
+  Test hits with Bow for 14 (zombie 208 HP)
+  zombie hits with Stone Axe for 10 (Test 805 HP)
+  Test hits with Bow for 14 (zombie 195 HP)
+  zombie hits with Stone Axe for 8 (Test 797 HP)
+  Test hits with Bow for 13 (zombie 183 HP)
+  zombie hits with Stone Axe for 9 (Test 788 HP)
+  Test hits with Bow for 12 (zombie 172 HP)
+  Test hits with Bow for 14 (zombie 159 HP)
+  zombie hits with Stone Axe for 8 (Test 780 HP)
+  Test hits with Bow for 13 (zombie 147 HP)
+  zombie hits with Stone Axe for 9 (Test 771 HP)
+  Test hits with Bow for 14 (zombie 134 HP)
+  Test hits with Bow for 13 (zombie 122 HP)
+  zombie hits with Stone Axe for 8 (Test 763 HP)
+  Test hits with Bow for 14 (zombie 109 HP)
+  zombie hits with Stone Axe for 9 (Test 754 HP)
+  Test hits with Bow for 15 (zombie 95 HP)
+  zombie hits with Stone Axe for 8 (Test 746 HP)
+  Test hits with Bow for 13 (zombie 83 HP)
+  Bow breaks!
+  Test now uses Stone Axe.
+  zombie hits with Stone Axe for 8 (Test 738 HP)
+  Test hits with Stone Axe for 17 (zombie 68 HP)
+  zombie hits with Stone Axe for 9 (Test 729 HP)
+  Test hits with Stone Axe for 14 (zombie 55 HP)
+  zombie hits with Stone Axe for 10 (Test 719 HP)
+  Test hits with Stone Axe for 15 (zombie 42 HP)
+  zombie hits with Stone Axe for 8 (Test 711 HP)
+  Test hits with Stone Axe for 15 (zombie 28 HP)
+  zombie hits with Stone Axe for 9 (Test 702 HP)
+  Test hits with Stone Axe for 16 (zombie 14 HP)
+  zombie hits with Stone Axe for 8 (Test 694 HP)
+  Test hits with Stone Axe for 15 (zombie 0 HP)
+  Test defeats zombie after 20.0 s of battle.
+zombie dropped Stone Axe. Test now wields Stone Axe.
+Level up! Test is now level 8 (max HP 1948).
+[Turn 23] Lv 8 | HP 1191/1948 | Stone Axe x2 (114) | Kills 14 | Deaths 1 | Loot 5
+
+--- Turn 24 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+[Turn 24] Lv 8 | HP 1211/1948 | Stone Axe x2 (114) | Kills 14 | Deaths 1 | Loot 5
+
+--- Turn 25 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You find a hidden treasure chest!
+Test finds: Gemstone
+The sky turns black. The Demon King blocks the way!
+Test (1211 HP, Stone Axe) fights Demon King (2184 HP, Hellfire Scythe)
+  Test hits with Stone Axe for 17 (Demon King 2167 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1174 HP)
+  Test hits with Stone Axe for 17 (Demon King 2153 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1131 HP)
+  Test hits with Stone Axe for 17 (Demon King 2139 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1091 HP)
+  Test hits with Stone Axe for 17 (Demon King 2125 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1049 HP)
+  Test hits with Stone Axe for 16 (Demon King 2112 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1006 HP)
+  Test hits with Stone Axe for 15 (Demon King 2100 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 966 HP)
+  Test hits with Stone Axe for 17 (Demon King 2086 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 925 HP)
+  Test hits with Stone Axe for 15 (Demon King 2075 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 884 HP)
+  Test hits with Stone Axe for 17 (Demon King 2061 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 844 HP)
+  Test hits with Stone Axe for 16 (Demon King 2048 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 804 HP)
+  Test hits with Stone Axe for 17 (Demon King 2034 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 768 HP)
+  Test hits with Stone Axe for 15 (Demon King 2022 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 725 HP)
+  Test hits with Stone Axe for 17 (Demon King 2008 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 682 HP)
+  Test hits with Stone Axe for 15 (Demon King 1996 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 640 HP)
+  Test hits with Stone Axe for 16 (Demon King 1984 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 598 HP)
+  Test hits with Stone Axe for 17 (Demon King 1970 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 559 HP)
+  Test hits with Stone Axe for 17 (Demon King 1956 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 520 HP)
+  Test hits with Stone Axe for 17 (Demon King 1942 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 477 HP)
+  Test hits with Stone Axe for 15 (Demon King 1930 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 434 HP)
+  Test hits with Stone Axe for 15 (Demon King 1918 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 394 HP)
+  Test hits with Stone Axe for 17 (Demon King 1904 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 357 HP)
+  Test hits with Stone Axe for 17 (Demon King 1891 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 319 HP)
+  Test hits with Stone Axe for 15 (Demon King 1879 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 280 HP)
+  Test hits with Stone Axe for 15 (Demon King 1867 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 242 HP)
+  Test hits with Stone Axe for 17 (Demon King 1853 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 199 HP)
+  Test hits with Stone Axe for 16 (Demon King 1840 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 158 HP)
+  Test hits with Stone Axe for 15 (Demon King 1828 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 114 HP)
+  Test hits with Stone Axe for 14 (Demon King 1818 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 71 HP)
+  Test hits with Stone Axe for 15 (Demon King 1806 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 28 HP)
+  Test hits with Stone Axe for 16 (Demon King 1793 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 0 HP)
+  Demon King defeats Test after 46.4 s of battle.
+The Demon King laughs and vanishes. He will return when Test has grown stronger.
+The Totem Of Undying shatters. Test rises with full health!
+[Turn 25] Lv 8 | HP 1948/1948 | Stone Axe x2 (82) | Kills 14 | Deaths 1 | Loot 6
+
+--- Turn 26 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 0 health.
+Test (1948 HP, Stone Axe) fights chicken (156 HP, Iron Sword)
+  Test hits with Stone Axe for 17 (chicken 139 HP)
+  chicken hits with Iron Sword for 8 (Test 1940 HP)
+  chicken hits with Iron Sword for 8 (Test 1932 HP)
+  Test hits with Stone Axe for 15 (chicken 125 HP)
+  chicken hits with Iron Sword for 7 (Test 1925 HP)
+  Test hits with Stone Axe for 18 (chicken 109 HP)
+  chicken hits with Iron Sword for 7 (Test 1918 HP)
+  Test hits with Stone Axe for 15 (chicken 95 HP)
+  chicken hits with Iron Sword for 7 (Test 1911 HP)
+  chicken hits with Iron Sword for 6 (Test 1905 HP)
+  Test hits with Stone Axe for 17 (chicken 80 HP)
+  chicken hits with Iron Sword for 7 (Test 1898 HP)
+  Test hits with Stone Axe for 16 (chicken 65 HP)
+  chicken hits with Iron Sword for 7 (Test 1891 HP)
+  Test hits with Stone Axe for 15 (chicken 52 HP)
+  chicken hits with Iron Sword for 7 (Test 1884 HP)
+  chicken hits with Iron Sword for 6 (Test 1878 HP)
+  Test hits with Stone Axe for 18 (chicken 36 HP)
+  chicken hits with Iron Sword for 7 (Test 1871 HP)
+  Test hits with Stone Axe for 16 (chicken 21 HP)
+  chicken hits with Iron Sword for 7 (Test 1864 HP)
+  Test hits with Stone Axe for 17 (chicken 6 HP)
+  chicken hits with Iron Sword for 6 (Test 1858 HP)
+  chicken hits with Iron Sword for 7 (Test 1851 HP)
+  Test hits with Stone Axe for 18 (chicken 0 HP)
+  Test defeats chicken after 15.8 s of battle.
+[Turn 26] Lv 8 | HP 1861/1948 | Stone Axe x2 (71) | Kills 15 | Deaths 1 | Loot 6
+
+--- Turn 27 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You meet a friendly traveler who gives you advice.
+Test has heard it all before.
+Test (1861 HP, Stone Axe) fights zombie (234 HP, Stone Axe)
+  Test hits with Stone Axe for 17 (zombie 217 HP)
+  zombie hits with Stone Axe for 9 (Test 1852 HP)
+  zombie hits with Stone Axe for 10 (Test 1842 HP)
+  Test hits with Stone Axe for 15 (zombie 203 HP)
+  zombie hits with Stone Axe for 10 (Test 1832 HP)
+  Test hits with Stone Axe for 17 (zombie 188 HP)
+  zombie hits with Stone Axe for 9 (Test 1823 HP)
+  Test hits with Stone Axe for 15 (zombie 174 HP)
+  zombie hits with Stone Axe for 10 (Test 1813 HP)
+  Test hits with Stone Axe for 15 (zombie 161 HP)
+  zombie hits with Stone Axe for 9 (Test 1804 HP)
+  Test hits with Stone Axe for 17 (zombie 145 HP)
+  zombie hits with Stone Axe for 9 (Test 1795 HP)
+  Test hits with Stone Axe for 17 (zombie 130 HP)
+  zombie hits with Stone Axe for 10 (Test 1785 HP)
+  Test hits with Stone Axe for 17 (zombie 115 HP)
+  zombie hits with Stone Axe for 9 (Test 1776 HP)
+  Test hits with Stone Axe for 16 (zombie 100 HP)
+  zombie hits with Stone Axe for 9 (Test 1767 HP)
+  Test hits with Stone Axe for 15 (zombie 87 HP)
+  zombie hits with Stone Axe for 8 (Test 1759 HP)
+  Test hits with Stone Axe for 17 (zombie 71 HP)
+  zombie hits with Stone Axe for 9 (Test 1750 HP)
+  Test hits with Stone Axe for 17 (zombie 56 HP)
+  zombie hits with Stone Axe for 10 (Test 1740 HP)
+  Test hits with Stone Axe for 17 (zombie 40 HP)
+  zombie hits with Stone Axe for 9 (Test 1731 HP)
+  Test hits with Stone Axe for 18 (zombie 24 HP)
+  zombie hits with Stone Axe for 10 (Test 1721 HP)
+  Test hits with Stone Axe for 16 (zombie 10 HP)
+  zombie hits with Stone Axe for 9 (Test 1712 HP)
+  Test hits with Stone Axe for 17 (zombie 0 HP)
+  Test defeats zombie after 23.6 s of battle.
+Level up! Test is now level 9 (max HP 2143).
+[Turn 27] Lv 9 | HP 2143/2143 | Stone Axe x2 (54) | Kills 16 | Deaths 1 | Loot 6
+
+--- Turn 28 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You find a hidden treasure chest!
+Test finds: Gold Coin
+[Turn 28] Lv 9 | HP 2143/2143 | Stone Axe x2 (54) | Kills 16 | Deaths 1 | Loot 7
+
+--- Turn 29 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+The sky turns black. The Demon King blocks the way!
+Test (2143 HP, Stone Axe) fights Demon King (2296 HP, Hellfire Scythe)
+  Test hits with Stone Axe for 17 (Demon King 2279 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 2104 HP)
+  Test hits with Stone Axe for 18 (Demon King 2264 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 2066 HP)
+  Test hits with Stone Axe for 18 (Demon King 2249 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 2023 HP)
+  Test hits with Stone Axe for 16 (Demon King 2236 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1983 HP)
+  Test hits with Stone Axe for 15 (Demon King 2224 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1944 HP)
+  Test hits with Stone Axe for 15 (Demon King 2212 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1905 HP)
+  Test hits with Stone Axe for 15 (Demon King 2200 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1861 HP)
+  Test hits with Stone Axe for 16 (Demon King 2188 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1818 HP)
+  Test hits with Stone Axe for 18 (Demon King 2173 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1781 HP)
+  Test hits with Stone Axe for 16 (Demon King 2160 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1742 HP)
+  Test hits with Stone Axe for 18 (Demon King 2145 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1703 HP)
+  Test hits with Stone Axe for 18 (Demon King 2130 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1665 HP)
+  Test hits with Stone Axe for 16 (Demon King 2117 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1622 HP)
+  Test hits with Stone Axe for 15 (Demon King 2105 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1580 HP)
+  Test hits with Stone Axe for 17 (Demon King 2092 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1542 HP)
+  Test hits with Stone Axe for 17 (Demon King 2078 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1501 HP)
+  Test hits with Stone Axe for 17 (Demon King 2064 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1459 HP)
+  Test hits with Stone Axe for 17 (Demon King 2050 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1422 HP)
+  Test hits with Stone Axe for 15 (Demon King 2038 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1381 HP)
+  Test hits with Stone Axe for 18 (Demon King 2023 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1339 HP)
+  Test hits with Stone Axe for 17 (Demon King 2009 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1298 HP)
+  Test hits with Stone Axe for 15 (Demon King 1998 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1259 HP)
+  Test hits with Stone Axe for 17 (Demon King 1984 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1219 HP)
+  Test hits with Stone Axe for 18 (Demon King 1969 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1177 HP)
+  Test hits with Stone Axe for 16 (Demon King 1956 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 1141 HP)
+  Test hits with Stone Axe for 17 (Demon King 1942 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1102 HP)
+  Test hits with Stone Axe for 16 (Demon King 1929 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1064 HP)
+  Test hits with Stone Axe for 15 (Demon King 1918 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1026 HP)
+  Test hits with Stone Axe for 16 (Demon King 1905 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 988 HP)
+  Test hits with Stone Axe for 16 (Demon King 1892 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 946 HP)
+  Test hits with Stone Axe for 17 (Demon King 1878 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 904 HP)
+  Test hits with Stone Axe for 18 (Demon King 1863 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 860 HP)
+  Test hits with Stone Axe for 18 (Demon King 1848 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 819 HP)
+  Test hits with Stone Axe for 17 (Demon King 1834 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 780 HP)
+  Test hits with Stone Axe for 17 (Demon King 1821 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 738 HP)
+  Test hits with Stone Axe for 16 (Demon King 1808 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 698 HP)
+  Test hits with Stone Axe for 16 (Demon King 1795 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 659 HP)
+  Test hits with Stone Axe for 18 (Demon King 1780 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 621 HP)
+  Test hits with Stone Axe for 15 (Demon King 1768 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 585 HP)
+  Test hits with Stone Axe for 17 (Demon King 1754 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 547 HP)
+  Test hits with Stone Axe for 16 (Demon King 1742 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 508 HP)
+  Test hits with Stone Axe for 16 (Demon King 1729 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 470 HP)
+  Test hits with Stone Axe for 18 (Demon King 1714 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 430 HP)
+  Test hits with Stone Axe for 15 (Demon King 1702 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 392 HP)
+  Test hits with Stone Axe for 16 (Demon King 1689 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 355 HP)
+  Test hits with Stone Axe for 18 (Demon King 1674 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 315 HP)
+  Test hits with Stone Axe for 16 (Demon King 1661 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 278 HP)
+  Test hits with Stone Axe for 18 (Demon King 1647 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 235 HP)
+  Test hits with Stone Axe for 18 (Demon King 1632 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 192 HP)
+  Test hits with Stone Axe for 18 (Demon King 1617 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 151 HP)
+  Test hits with Stone Axe for 18 (Demon King 1602 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 113 HP)
+  Test hits with Stone Axe for 18 (Demon King 1587 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 72 HP)
+  Test hits with Stone Axe for 17 (Demon King 1573 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 30 HP)
+  Test hits with Stone Axe for 17 (Demon King 1559 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 0 HP)
+  Demon King defeats Test after 84.8 s of battle.
+The Demon King laughs and vanishes. He will return when Test has grown stronger.
+Test died and respawns with half health (4 respawns left).
+[Turn 29] Lv 9 | HP 1082/2143 | Stone Axe (117) | Kills 16 | Deaths 2 | Loot 7
+
+--- Turn 30 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+[Turn 30] Lv 9 | HP 1102/2143 | Stone Axe (117) | Kills 16 | Deaths 2 | Loot 7
+
+--- Turn 31 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 150 health.
+Test (1252 HP, Stone Axe) fights skeleton (131 HP, Bow)
+  Test hits with Stone Axe for 17 (skeleton 114 HP)
+  skeleton hits with Bow for 9 (Test 1243 HP)
+  skeleton hits with Bow for 7 (Test 1236 HP)
+  Test hits with Stone Axe for 16 (skeleton 99 HP)
+  skeleton hits with Bow for 8 (Test 1228 HP)
+  skeleton hits with Bow for 9 (Test 1219 HP)
+  Test hits with Stone Axe for 18 (skeleton 83 HP)
+  skeleton hits with Bow for 8 (Test 1211 HP)
+  Test hits with Stone Axe for 17 (skeleton 67 HP)
+  skeleton hits with Bow for 7 (Test 1204 HP)
+  skeleton hits with Bow for 8 (Test 1196 HP)
+  Test hits with Stone Axe for 17 (skeleton 52 HP)
+  skeleton hits with Bow for 9 (Test 1187 HP)
+  Test hits with Stone Axe for 17 (skeleton 36 HP)
+  skeleton hits with Bow for 9 (Test 1178 HP)
+  skeleton hits with Bow for 7 (Test 1171 HP)
+  Test hits with Stone Axe for 17 (skeleton 21 HP)
+  skeleton hits with Bow for 7 (Test 1164 HP)
+  skeleton hits with Bow for 8 (Test 1156 HP)
+  Test hits with Stone Axe for 18 (skeleton 5 HP)
+  skeleton hits with Bow for 8 (Test 1148 HP)
+  Test hits with Stone Axe for 17 (skeleton 0 HP)
+  Test defeats skeleton after 12.6 s of battle.
+skeleton dropped Bow. Test now wields Bow.
+[Turn 31] Lv 9 | HP 1158/2143 | Bow (60) | Kills 17 | Deaths 2 | Loot 7
+
+--- Turn 32 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You are ambushed by a group of bandits!
+Test knows the area and loses only 4 health instead of 10.
+Test (1154 HP, Bow) fights skeleton (131 HP, Bow)
+  Test hits with Bow for 15 (skeleton 116 HP)
+  skeleton hits with Bow for 9 (Test 1145 HP)
+  skeleton hits with Bow for 7 (Test 1138 HP)
+  Test hits with Bow for 14 (skeleton 103 HP)
+  skeleton hits with Bow for 7 (Test 1131 HP)
+  Test hits with Bow for 14 (skeleton 90 HP)
+  skeleton hits with Bow for 8 (Test 1123 HP)
+  Test hits with Bow for 14 (skeleton 77 HP)
+  skeleton hits with Bow for 7 (Test 1116 HP)
+  Test hits with Bow for 16 (skeleton 62 HP)
+  skeleton hits with Bow for 8 (Test 1108 HP)
+  Test hits with Bow for 14 (skeleton 49 HP)
+  skeleton hits with Bow for 8 (Test 1100 HP)
+  Test hits with Bow for 16 (skeleton 34 HP)
+  skeleton hits with Bow for 8 (Test 1092 HP)
+  Test hits with Bow for 16 (skeleton 19 HP)
+  skeleton hits with Bow for 8 (Test 1084 HP)
+  Test hits with Bow for 16 (skeleton 4 HP)
+  skeleton hits with Bow for 7 (Test 1077 HP)
+  Test hits with Bow for 15 (skeleton 0 HP)
+  Test defeats skeleton after 9.5 s of battle.
+Level up! Test is now level 10 (max HP 2357).
+[Turn 32] Lv 10 | HP 1676/2357 | Bow (49) | Kills 18 | Deaths 2 | Loot 7
+
+--- Turn 33 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 33] Lv 10 | HP 1686/2357 | Bow (49) | Kills 18 | Deaths 2 | Loot 8
+
+--- Turn 34 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+Nothing happens here.
+[Turn 34] Lv 10 | HP 1696/2357 | Bow (49) | Kills 18 | Deaths 2 | Loot 8
+
+--- Turn 35 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+Nothing happens here.
+The sky turns black. The Demon King blocks the way!
+Test (1696 HP, Bow) fights Demon King (2408 HP, Hellfire Scythe)
+  Test hits with Bow for 15 (Demon King 2393 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1654 HP)
+  Test hits with Bow for 14 (Demon King 2381 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1612 HP)
+  Test hits with Bow for 16 (Demon King 2367 HP)
+  Test hits with Bow for 17 (Demon King 2352 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1568 HP)
+  Test hits with Bow for 15 (Demon King 2339 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1530 HP)
+  Test hits with Bow for 15 (Demon King 2326 HP)
+  Test hits with Bow for 16 (Demon King 2312 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 1494 HP)
+  Test hits with Bow for 14 (Demon King 2300 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1454 HP)
+  Test hits with Bow for 15 (Demon King 2287 HP)
+  Test hits with Bow for 15 (Demon King 2274 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 1418 HP)
+  Test hits with Bow for 15 (Demon King 2262 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1381 HP)
+  Test hits with Bow for 17 (Demon King 2247 HP)
+  Test hits with Bow for 16 (Demon King 2233 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1344 HP)
+  Test hits with Bow for 15 (Demon King 2220 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1301 HP)
+  Test hits with Bow for 16 (Demon King 2206 HP)
+  Test hits with Bow for 15 (Demon King 2193 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1260 HP)
+  Test hits with Bow for 15 (Demon King 2180 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1217 HP)
+  Test hits with Bow for 15 (Demon King 2167 HP)
+  Test hits with Bow for 15 (Demon King 2154 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1174 HP)
+  Test hits with Bow for 15 (Demon King 2141 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1134 HP)
+  Test hits with Bow for 17 (Demon King 2127 HP)
+  Test hits with Bow for 15 (Demon King 2114 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1090 HP)
+  Test hits with Bow for 14 (Demon King 2102 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1049 HP)
+  Test hits with Bow for 16 (Demon King 2088 HP)
+  Test hits with Bow for 14 (Demon King 2076 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 1005 HP)
+  Test hits with Bow for 14 (Demon King 2064 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 962 HP)
+  Test hits with Bow for 15 (Demon King 2051 HP)
+  Test hits with Bow for 15 (Demon King 2038 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 921 HP)
+  Test hits with Bow for 14 (Demon King 2026 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 881 HP)
+  Test hits with Bow for 14 (Demon King 2014 HP)
+  Test hits with Bow for 14 (Demon King 2003 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 844 HP)
+  Test hits with Bow for 17 (Demon King 1988 HP)
+  Test hits with Bow for 14 (Demon King 1976 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 807 HP)
+  Test hits with Bow for 17 (Demon King 1961 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 769 HP)
+  Test hits with Bow for 15 (Demon King 1948 HP)
+  Test hits with Bow for 14 (Demon King 1936 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 728 HP)
+  Test hits with Bow for 15 (Demon King 1923 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 689 HP)
+  Test hits with Bow for 14 (Demon King 1911 HP)
+  Test hits with Bow for 14 (Demon King 1899 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 647 HP)
+  Test hits with Bow for 15 (Demon King 1886 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 609 HP)
+  Test hits with Bow for 15 (Demon King 1873 HP)
+  Test hits with Bow for 16 (Demon King 1860 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 571 HP)
+  Test hits with Bow for 14 (Demon King 1848 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 535 HP)
+  Test hits with Bow for 16 (Demon King 1834 HP)
+  Test hits with Bow for 16 (Demon King 1820 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 494 HP)
+  Test hits with Bow for 14 (Demon King 1808 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 453 HP)
+  Test hits with Bow for 16 (Demon King 1794 HP)
+  Bow breaks!
+  Test now uses Stone Axe.
+  Demon King hits with Hellfire Scythe for 40 (Test 413 HP)
+  Test hits with Stone Axe for 18 (Demon King 1779 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 374 HP)
+  Test hits with Stone Axe for 18 (Demon King 1764 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 331 HP)
+  Test hits with Stone Axe for 18 (Demon King 1750 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 294 HP)
+  Test hits with Stone Axe for 16 (Demon King 1737 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 251 HP)
+  Test hits with Stone Axe for 17 (Demon King 1723 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 209 HP)
+  Test hits with Stone Axe for 19 (Demon King 1707 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 167 HP)
+  Test hits with Stone Axe for 16 (Demon King 1694 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 124 HP)
+  Test hits with Stone Axe for 18 (Demon King 1679 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 80 HP)
+  Test hits with Stone Axe for 18 (Demon King 1664 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 37 HP)
+  Test hits with Stone Axe for 19 (Demon King 1649 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 0 HP)
+  Demon King defeats Test after 65.6 s of battle.
+The Demon King laughs and vanishes. He will return when Test has grown stronger.
+Test died and respawns with half health (3 respawns left).
+[Turn 35] Lv 10 | HP 1199/2357 | Stone Axe (97) | Kills 18 | Deaths 3 | Loot 8
+
+--- Turn 36 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+Nothing happens here.
+Test (1199 HP, Stone Axe) fights chicken (172 HP, Iron Sword)
+  Test hits with Stone Axe for 17 (chicken 155 HP)
+  chicken hits with Iron Sword for 7 (Test 1192 HP)
+  chicken hits with Iron Sword for 7 (Test 1185 HP)
+  Test hits with Stone Axe for 18 (chicken 138 HP)
+  chicken hits with Iron Sword for 6 (Test 1179 HP)
+  Test hits with Stone Axe for 16 (chicken 124 HP)
+  chicken hits with Iron Sword for 8 (Test 1171 HP)
+  Test hits with Stone Axe for 18 (chicken 107 HP)
+  chicken hits with Iron Sword for 7 (Test 1164 HP)
+  chicken hits with Iron Sword for 7 (Test 1157 HP)
+  Test hits with Stone Axe for 16 (chicken 93 HP)
+  chicken hits with Iron Sword for 7 (Test 1150 HP)
+  Test hits with Stone Axe for 18 (chicken 76 HP)
+  chicken hits with Iron Sword for 6 (Test 1144 HP)
+  Test hits with Stone Axe for 18 (chicken 60 HP)
+  chicken hits with Iron Sword for 7 (Test 1137 HP)
+  chicken hits with Iron Sword for 7 (Test 1130 HP)
+  Test hits with Stone Axe for 18 (chicken 44 HP)
+  chicken hits with Iron Sword for 6 (Test 1124 HP)
+  Test hits with Stone Axe for 18 (chicken 27 HP)
+  chicken hits with Iron Sword for 6 (Test 1118 HP)
+  Test hits with Stone Axe for 19 (chicken 10 HP)
+  chicken hits with Iron Sword for 7 (Test 1111 HP)
+  chicken hits with Iron Sword for 7 (Test 1104 HP)
+  Test hits with Stone Axe for 17 (chicken 0 HP)
+  Test defeats chicken after 15.8 s of battle.
+chicken dropped Iron Sword. Test now wields Stone Axe.
+[Turn 36] Lv 10 | HP 1114/2357 | Stone Axe (85) | Kills 19 | Deaths 3 | Loot 8
+
+--- Turn 37 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You drink from the clear water and feel refreshed.
+Test recovers 150 health.
+[Turn 37] Lv 10 | HP 1274/2357 | Stone Axe (85) | Kills 19 | Deaths 3 | Loot 8
+
+--- Turn 38 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Gemstone
+Test (1274 HP, Stone Axe) fights chicken (172 HP, Iron Sword)
+  Test hits with Stone Axe for 19 (chicken 153 HP)
+  chicken hits with Iron Sword for 6 (Test 1268 HP)
+  chicken hits with Iron Sword for 7 (Test 1261 HP)
+  Test hits with Stone Axe for 16 (chicken 138 HP)
+  chicken hits with Iron Sword for 7 (Test 1254 HP)
+  Test hits with Stone Axe for 16 (chicken 124 HP)
+  chicken hits with Iron Sword for 8 (Test 1246 HP)
+  Test hits with Stone Axe for 18 (chicken 107 HP)
+  chicken hits with Iron Sword for 7 (Test 1239 HP)
+  chicken hits with Iron Sword for 7 (Test 1232 HP)
+  Test hits with Stone Axe for 19 (chicken 90 HP)
+  chicken hits with Iron Sword for 7 (Test 1225 HP)
+  Test hits with Stone Axe for 17 (chicken 74 HP)
+  chicken hits with Iron Sword for 7 (Test 1218 HP)
+  Test hits with Stone Axe for 18 (chicken 58 HP)
+  chicken hits with Iron Sword for 7 (Test 1211 HP)
+  chicken hits with Iron Sword for 7 (Test 1204 HP)
+  Test hits with Stone Axe for 16 (chicken 44 HP)
+  chicken hits with Iron Sword for 7 (Test 1197 HP)
+  Test hits with Stone Axe for 18 (chicken 27 HP)
+  chicken hits with Iron Sword for 7 (Test 1190 HP)
+  Test hits with Stone Axe for 16 (chicken 13 HP)
+  chicken hits with Iron Sword for 8 (Test 1182 HP)
+  chicken hits with Iron Sword for 6 (Test 1176 HP)
+  Test hits with Stone Axe for 16 (chicken 0 HP)
+  Test defeats chicken after 15.8 s of battle.
+chicken dropped Iron Sword. Test now wields Stone Axe.
+Level up! Test is now level 11 (max HP 2593).
+[Turn 38] Lv 11 | HP 1834/2593 | Stone Axe (74) | Kills 20 | Deaths 3 | Loot 9
+
+--- Turn 39 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You are ambushed by a group of bandits!
+Test knows the area and loses only 4 health instead of 10.
+The sky turns black. The Demon King blocks the way!
+Test (1830 HP, Stone Axe) fights Demon King (2520 HP, Hellfire Scythe)
+  Test hits with Stone Axe for 19 (Demon King 2501 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1788 HP)
+  Test hits with Stone Axe for 18 (Demon King 2486 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1746 HP)
+  Test hits with Stone Axe for 16 (Demon King 2473 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1705 HP)
+  Test hits with Stone Axe for 16 (Demon King 2460 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1666 HP)
+  Test hits with Stone Axe for 19 (Demon King 2444 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1629 HP)
+  Test hits with Stone Axe for 18 (Demon King 2429 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1586 HP)
+  Test hits with Stone Axe for 16 (Demon King 2416 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1549 HP)
+  Test hits with Stone Axe for 20 (Demon King 2400 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1506 HP)
+  Test hits with Stone Axe for 18 (Demon King 2385 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1468 HP)
+  Test hits with Stone Axe for 18 (Demon King 2370 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1425 HP)
+  Test hits with Stone Axe for 16 (Demon King 2357 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1386 HP)
+  Test hits with Stone Axe for 17 (Demon King 2343 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1347 HP)
+  Test hits with Stone Axe for 18 (Demon King 2328 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1310 HP)
+  Test hits with Stone Axe for 17 (Demon King 2314 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 1271 HP)
+  Test hits with Stone Axe for 17 (Demon King 2301 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1234 HP)
+  Test hits with Stone Axe for 16 (Demon King 2288 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1193 HP)
+  Test hits with Stone Axe for 18 (Demon King 2273 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1155 HP)
+  Test hits with Stone Axe for 17 (Demon King 2259 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1115 HP)
+  Test hits with Stone Axe for 17 (Demon King 2245 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1074 HP)
+  Test hits with Stone Axe for 19 (Demon King 2229 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1032 HP)
+  Test hits with Stone Axe for 17 (Demon King 2215 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 990 HP)
+  Test hits with Stone Axe for 18 (Demon King 2201 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 948 HP)
+  Test hits with Stone Axe for 19 (Demon King 2185 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 910 HP)
+  Test hits with Stone Axe for 18 (Demon King 2170 HP)
+  Demon King hits with Hellfire Scythe for 36 (Test 874 HP)
+  Test hits with Stone Axe for 18 (Demon King 2155 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 835 HP)
+  Test hits with Stone Axe for 17 (Demon King 2141 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 796 HP)
+  Test hits with Stone Axe for 17 (Demon King 2127 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 755 HP)
+  Test hits with Stone Axe for 19 (Demon King 2112 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 716 HP)
+  Test hits with Stone Axe for 16 (Demon King 2099 HP)
+  Demon King hits with Hellfire Scythe for 44 (Test 672 HP)
+  Test hits with Stone Axe for 18 (Demon King 2084 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 634 HP)
+  Test hits with Stone Axe for 17 (Demon King 2070 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 597 HP)
+  Test hits with Stone Axe for 19 (Demon King 2054 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 558 HP)
+  Test hits with Stone Axe for 18 (Demon King 2039 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 516 HP)
+  Test hits with Stone Axe for 16 (Demon King 2026 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 479 HP)
+  Test hits with Stone Axe for 19 (Demon King 2011 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 441 HP)
+  Test hits with Stone Axe for 17 (Demon King 1997 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 400 HP)
+  Test hits with Stone Axe for 19 (Demon King 1981 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 361 HP)
+  Test hits with Stone Axe for 19 (Demon King 1965 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 324 HP)
+  Test hits with Stone Axe for 16 (Demon King 1952 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 284 HP)
+  Test hits with Stone Axe for 17 (Demon King 1938 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 242 HP)
+  Test hits with Stone Axe for 18 (Demon King 1924 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 201 HP)
+  Test hits with Stone Axe for 19 (Demon King 1908 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 159 HP)
+  Test hits with Stone Axe for 17 (Demon King 1894 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 122 HP)
+  Test hits with Stone Axe for 16 (Demon King 1881 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 85 HP)
+  Test hits with Stone Axe for 17 (Demon King 1867 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 44 HP)
+  Test hits with Stone Axe for 17 (Demon King 1853 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 6 HP)
+  Test hits with Stone Axe for 18 (Demon King 1838 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 0 HP)
+  Demon King defeats Test after 73.6 s of battle.
+The Demon King laughs and vanishes. He will return when Test has grown stronger.
+Test died and respawns with half health (2 respawns left).
+[Turn 39] Lv 11 | HP 1307/2593 | Stone Axe (24) | Kills 20 | Deaths 4 | Loot 9
+
+--- Turn 40 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You meet a friendly traveler who gives you advice.
+Test has heard it all before.
+Test (1307 HP, Stone Axe) fights zombie (270 HP, Stone Axe)
+  Test hits with Stone Axe for 17 (zombie 253 HP)
+  zombie hits with Stone Axe for 10 (Test 1297 HP)
+  zombie hits with Stone Axe for 8 (Test 1289 HP)
+  Test hits with Stone Axe for 18 (zombie 236 HP)
+  zombie hits with Stone Axe for 9 (Test 1280 HP)
+  Test hits with Stone Axe for 16 (zombie 222 HP)
+  zombie hits with Stone Axe for 10 (Test 1270 HP)
+  Test hits with Stone Axe for 18 (zombie 205 HP)
+  zombie hits with Stone Axe for 9 (Test 1261 HP)
+  Test hits with Stone Axe for 17 (zombie 190 HP)
+  zombie hits with Stone Axe for 9 (Test 1252 HP)
+  Test hits with Stone Axe for 17 (zombie 174 HP)
+  zombie hits with Stone Axe for 9 (Test 1243 HP)
+  Test hits with Stone Axe for 16 (zombie 160 HP)
+  zombie hits with Stone Axe for 9 (Test 1234 HP)
+  Test hits with Stone Axe for 18 (zombie 144 HP)
+  zombie hits with Stone Axe for 9 (Test 1225 HP)
+  Test hits with Stone Axe for 17 (zombie 128 HP)
+  zombie hits with Stone Axe for 10 (Test 1215 HP)
+  Test hits with Stone Axe for 19 (zombie 111 HP)
+  zombie hits with Stone Axe for 10 (Test 1205 HP)
+  Test hits with Stone Axe for 17 (zombie 95 HP)
+  zombie hits with Stone Axe for 8 (Test 1197 HP)
+  Test hits with Stone Axe for 17 (zombie 80 HP)
+  zombie hits with Stone Axe for 9 (Test 1188 HP)
+  Test hits with Stone Axe for 20 (zombie 61 HP)
+  zombie hits with Stone Axe for 9 (Test 1179 HP)
+  Test hits with Stone Axe for 18 (zombie 45 HP)
+  zombie hits with Stone Axe for 9 (Test 1170 HP)
+  Test hits with Stone Axe for 19 (zombie 28 HP)
+  zombie hits with Stone Axe for 9 (Test 1161 HP)
+  Test hits with Stone Axe for 19 (zombie 10 HP)
+  zombie hits with Stone Axe for 8 (Test 1153 HP)
+  Test hits with Stone Axe for 19 (zombie 0 HP)
+  Test defeats zombie after 25.2 s of battle.
+[Turn 40] Lv 11 | HP 1163/2593 | Stone Axe (6) | Kills 21 | Deaths 4 | Loot 9
+
+--- Turn 41 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+You meet a friendly traveler who gives you advice.
+Test has heard it all before.
+[Turn 41] Lv 11 | HP 1183/2593 | Stone Axe (6) | Kills 21 | Deaths 4 | Loot 9
+
+--- Turn 42 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Among old ruins you find a weapon that is still usable.
+Test finds a weapon: DiamondSword. Primary weapon: DiamondSword
+[Turn 42] Lv 11 | HP 1193/2593 | DiamondSword (300) | Kills 21 | Deaths 4 | Loot 9
+
+--- Turn 43 ---
+Test arrives at the village. A peaceful village with friendly inhabitants and a market square.
+An old shrine glows as you touch it. Your weapons feel different.
+Test gains an enchantment: Sharpness x2
+Test (1193 HP, DiamondSword) fights chicken (180 HP, Iron Sword)
+  Test hits with DiamondSword for 47 (chicken 133 HP)
+  chicken hits with Iron Sword for 6 (Test 1187 HP)
+  Test hits with DiamondSword for 41 (chicken 93 HP)
+  chicken hits with Iron Sword for 8 (Test 1179 HP)
+  Test hits with DiamondSword for 43 (chicken 51 HP)
+  chicken hits with Iron Sword for 7 (Test 1172 HP)
+  Test hits with DiamondSword for 46 (chicken 6 HP)
+  chicken hits with Iron Sword for 7 (Test 1165 HP)
+  Test hits with DiamondSword for 40 (chicken 0 HP)
+  Test defeats chicken after 4.2 s of battle.
+chicken dropped Iron Sword. Test now wields DiamondSword.
+Level up! Test is now level 12 (max HP 2852).
+[Turn 43] Lv 12 | HP 1898/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 9
+
+--- Turn 44 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Rocks tumble down the slope and hit you.
+Test knows the area and loses only 11 health instead of 30.
+[Turn 44] Lv 12 | HP 1897/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 9
+
+--- Turn 45 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Gemstone
+[Turn 45] Lv 12 | HP 1907/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 10
+
+--- Turn 46 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+[Turn 46] Lv 12 | HP 1917/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 10
+
+--- Turn 47 ---
+Test arrives at the lake. A calm lake surrounded by reeds and fish.
+You find a hidden treasure chest!
+Test finds: Ancient Relic
+[Turn 47] Lv 12 | HP 1927/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 11
+
+--- Turn 48 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+Nothing happens here.
+[Turn 48] Lv 12 | HP 1937/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 11
+
+--- Turn 49 ---
+Test arrives at the mountain. A high mountain with dangerous cliffs and rare minerals.
+Nothing happens here.
+[Turn 49] Lv 12 | HP 1947/2852 | DiamondSword (294) | Kills 22 | Deaths 4 | Loot 11
+
+--- Turn 50 ---
+Test arrives at the forest. A dense forest with tall trees and hidden secrets.
+You find a hidden treasure chest!
+Test finds: Gemstone
+The sky turns black. The Demon King blocks the way!
+Test (1947 HP, DiamondSword) fights Demon King (2632 HP, Hellfire Scythe)
+  Test hits with DiamondSword for 41 (Demon King 2591 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1905 HP)
+  Test hits with DiamondSword for 47 (Demon King 2546 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1864 HP)
+  Test hits with DiamondSword for 45 (Demon King 2503 HP)
+  Test hits with DiamondSword for 42 (Demon King 2463 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1822 HP)
+  Test hits with DiamondSword for 44 (Demon King 2421 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1780 HP)
+  Test hits with DiamondSword for 49 (Demon King 2374 HP)
+  Test hits with DiamondSword for 43 (Demon King 2333 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1737 HP)
+  Test hits with DiamondSword for 42 (Demon King 2293 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1694 HP)
+  Test hits with DiamondSword for 41 (Demon King 2254 HP)
+  Test hits with DiamondSword for 45 (Demon King 2211 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1652 HP)
+  Test hits with DiamondSword for 46 (Demon King 2168 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1614 HP)
+  Test hits with DiamondSword for 44 (Demon King 2126 HP)
+  Test hits with DiamondSword for 47 (Demon King 2081 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1577 HP)
+  Test hits with DiamondSword for 46 (Demon King 2037 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1537 HP)
+  Test hits with DiamondSword for 47 (Demon King 1992 HP)
+  Test hits with DiamondSword for 43 (Demon King 1951 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1495 HP)
+  Test hits with DiamondSword for 42 (Demon King 1911 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1453 HP)
+  Test hits with DiamondSword for 41 (Demon King 1872 HP)
+  Test hits with DiamondSword for 45 (Demon King 1829 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1416 HP)
+  Test hits with DiamondSword for 41 (Demon King 1790 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1375 HP)
+  Test hits with DiamondSword for 41 (Demon King 1752 HP)
+  Test hits with DiamondSword for 49 (Demon King 1705 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 1332 HP)
+  Test hits with DiamondSword for 46 (Demon King 1661 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1291 HP)
+  Test hits with DiamondSword for 45 (Demon King 1618 HP)
+  Test hits with DiamondSword for 45 (Demon King 1575 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 1254 HP)
+  Test hits with DiamondSword for 46 (Demon King 1531 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1212 HP)
+  Test hits with DiamondSword for 41 (Demon King 1492 HP)
+  Test hits with DiamondSword for 46 (Demon King 1448 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 1170 HP)
+  Test hits with DiamondSword for 48 (Demon King 1402 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 1130 HP)
+  Test hits with DiamondSword for 48 (Demon King 1356 HP)
+  Test hits with DiamondSword for 44 (Demon King 1315 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1092 HP)
+  Test hits with DiamondSword for 42 (Demon King 1275 HP)
+  Test hits with DiamondSword for 41 (Demon King 1236 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 1054 HP)
+  Test hits with DiamondSword for 47 (Demon King 1191 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 1013 HP)
+  Test hits with DiamondSword for 48 (Demon King 1145 HP)
+  Test hits with DiamondSword for 44 (Demon King 1103 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 974 HP)
+  Test hits with DiamondSword for 47 (Demon King 1058 HP)
+  Demon King hits with Hellfire Scythe for 37 (Test 937 HP)
+  Test hits with DiamondSword for 49 (Demon King 1011 HP)
+  Test hits with DiamondSword for 48 (Demon King 965 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 898 HP)
+  Test hits with DiamondSword for 49 (Demon King 918 HP)
+  Demon King hits with Hellfire Scythe for 41 (Test 857 HP)
+  Test hits with DiamondSword for 42 (Demon King 878 HP)
+  Test hits with DiamondSword for 48 (Demon King 833 HP)
+  Demon King hits with Hellfire Scythe for 38 (Test 819 HP)
+  Test hits with DiamondSword for 42 (Demon King 793 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 777 HP)
+  Test hits with DiamondSword for 47 (Demon King 748 HP)
+  Test hits with DiamondSword for 46 (Demon King 704 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 737 HP)
+  Test hits with DiamondSword for 43 (Demon King 663 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 695 HP)
+  Test hits with DiamondSword for 44 (Demon King 621 HP)
+  Test hits with DiamondSword for 46 (Demon King 577 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 655 HP)
+  Test hits with DiamondSword for 44 (Demon King 535 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 615 HP)
+  Test hits with DiamondSword for 49 (Demon King 488 HP)
+  Test hits with DiamondSword for 46 (Demon King 444 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 576 HP)
+  Test hits with DiamondSword for 48 (Demon King 399 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 537 HP)
+  Test hits with DiamondSword for 42 (Demon King 359 HP)
+  Test hits with DiamondSword for 46 (Demon King 315 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 497 HP)
+  Test hits with DiamondSword for 43 (Demon King 274 HP)
+  Demon King hits with Hellfire Scythe for 39 (Test 458 HP)
+  Test hits with DiamondSword for 41 (Demon King 235 HP)
+  Test hits with DiamondSword for 47 (Demon King 190 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 418 HP)
+  Test hits with DiamondSword for 45 (Demon King 147 HP)
+  Demon King hits with Hellfire Scythe for 42 (Test 376 HP)
+  Test hits with DiamondSword for 48 (Demon King 101 HP)
+  Test hits with DiamondSword for 41 (Demon King 62 HP)
+  Demon King hits with Hellfire Scythe for 43 (Test 333 HP)
+  Test hits with DiamondSword for 46 (Demon King 18 HP)
+  Demon King hits with Hellfire Scythe for 40 (Test 293 HP)
+  Test hits with DiamondSword for 43 (Demon King 0 HP)
+  Test defeats Demon King after 64.0 s of battle.
+The Demon King falls. The land is free, and songs about Test will be sung for ages.
+
+============================================
+Result:       Victory - the final boss is defeated
+Name:         Test
+Difficulty:   Do or die (normal)
+Turns:        50
+Level:        12
+Kills:        23
+Deaths:       4
+Loot:         12
+HP:           293/2852
+Weapon:       DiamondSword (226)
+Weapons:      Stone Axe (6), Iron Sword x3 (250), DiamondSword (226)
+Enchantments: Power, Sharpness x2
+Items:        Ancient Relic x4, Gold Coin x3, Gemstone x5
+Infos:        Safe Rest, Hidden Path, Bandit Rumor
+============================================

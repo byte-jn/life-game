@@ -176,6 +176,6 @@ export function fight(player, mob, catalog, random, out) {
   const outcome = mob.health <= 0 ? Outcome.WON : Outcome.LOST;
   const winner =
     outcome === Outcome.WON ? `${player.name} defeats ${mob.name}` : `${mob.name} defeats ${player.name}`;
-  println(out, `  ${winner} after ${time.toFixed(1)} s of battle.`);
+  println(out, `  ${winner} after ${rules.formatFixed(time, 1)} s of battle.`);
   return { outcome, seconds: time, playerHits, mobHits };
 }

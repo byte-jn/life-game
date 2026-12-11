@@ -95,11 +95,14 @@ export class Game {
    * @param {Partial<GameOptions>} options
    * @param {Console} [console]
    * @param {import('./output.js').Output} [out]
+   * @param {Random} [random] generator to use instead of one from the seed
+   *   (any object with nextDouble, nextInt and pick, e.g. to replay a game with
+   *   the random numbers of another implementation)
    * @returns {Promise<Game>}
    */
-  static async create(catalog, options, console = Console.empty(), out = NULL_OUTPUT) {
+  static async create(catalog, options, console = Console.empty(), out = NULL_OUTPUT, random = undefined) {
     const settings = gameOptions(options);
-    const random = settings.seed === null ? Random.fromEntropy() : new Random(settings.seed);
+    random ??= settings.seed === null ? Random.fromEntropy() : new Random(settings.seed);
     const player = await chooseDifficulty(catalog, settings, console, out);
     await configureName(player, settings, console, out);
     return new Game(catalog, settings, player, random, out);
