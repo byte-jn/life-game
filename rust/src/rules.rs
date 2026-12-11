@@ -1,4 +1,4 @@
-//! All game constants in one place
+//! All game constants in one place.
 
 /// Chance that a location triggers one of its events.
 pub const EVENT_CHANCE: f64 = 0.7;
