@@ -99,13 +99,13 @@ tool: the game itself uses splitmix64.
 `--delay 0`, at most 200 turns and no output, and prints a table. Win rates
 for seeds 1-200:
 
-| Difficulty | Java | Rust | Assembly | Assembly 1001.. | Assembly 5001.. | Assembly java-rng |
-|---|---|---|---|---|---|---|
-| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
-| 2 Don't hurt me | 98.0 % | 98.0 % | 99.0 % | 99.5 % | 98.0 % | 98.0 % |
-| 3 Do or die | 62.0 % | 70.0 % | 70.0 % | 67.5 % | 62.0 % | 62.0 % |
-| 4 Call me Terror | 13.5 % | 12.5 % | 14.5 % | 13.0 % | 18.5 % | 13.5 % |
-| 5 Mein Leben | 2.0 % | 0.5 % | 1.5 % | 0.5 % | 1.0 % | 2.0 % |
+| Difficulty | Java | Assembly | Assembly 1001.. | Assembly 5001.. | Assembly java-rng |
+|---|---|---|---|---|---|
+| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
+| 2 Don't hurt me | 98.0 % | 99.0 % | 99.5 % | 98.0 % | 98.0 % |
+| 3 Do or die | 62.0 % | 70.0 % | 67.5 % | 62.0 % | 62.0 % |
+| 4 Call me Terror | 13.5 % | 14.5 % | 13.0 % | 18.5 % | 13.5 % |
+| 5 Mein Leben | 2.0 % | 1.5 % | 0.5 % | 1.0 % | 2.0 % |
 
 The splitmix64 numbers differ from Java because the random numbers differ;
 they stay in the range of the Java results for other seed ranges
