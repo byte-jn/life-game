@@ -1,0 +1,25 @@
+{
+  "name": "life-game",
+  "version": "1.0.0",
+  "description": "A text based auto-battler for the terminal (JavaScript port of the Java version)",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "bin": {
+    "life-game": "bin/life-game.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "scripts": {
+    "start": "node bin/life-game.js",
+    "test": "node --test",
+    "simulate": "node bin/simulate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "private": true
+}

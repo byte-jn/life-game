@@ -1,0 +1,12 @@
+{
+  "difficultySlogan": "Do or die",
+  "difficulty": "normal",
+  "difficultyCode": 3,
+  "health": 1000,
+  "regenerationRate": 10,
+  "enemyDamageMultiplier": 1.0,
+  "weapon": [
+    "Sword"
+  ],
+  "respawns": 6
+}
