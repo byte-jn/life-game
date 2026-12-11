@@ -33,3 +33,9 @@ out-test/
 # Rust build output
 rust/target/
 !rust/src/bin/
+
+# Assembly build output
+*.o
+assembly/build/
+assembly/life-game
+assembly/life-game-javarng
