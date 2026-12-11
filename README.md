@@ -1,57 +1,71 @@
 # life-game (Assembly)
 
 A text-based hero story in the terminal with battles, weapons, enemies and
-locations. It is an auto-battler: you watch what the hero does.
+locations. It is an auto-battler: you choose a difficulty and watch what the
+hero does. Time based battles with weapon wear and enchantments, level ups,
+weapon drops, events and infos with effects, totems, respawns or permadeath,
+and the Demon King as final boss.
 
-This branch holds the x86-64 assembly port in [`assembly/`](assembly/) and the
-Java version it was ported from in [`java/`](java/). Both use the same rules,
-constants, command line options and game data from
-[`java/resources/data/`](java/resources/data/).
+The game is written in x86-64 assembly (NASM syntax) for Linux, without
+libc: only raw syscalls. The code lives in [`assembly/`](assembly/).
 
-## Assembly version
+## Requirements
 
-NASM syntax for x86-64 Linux, no libc, only raw syscalls. Runs on Linux PCs
-and on Windows through WSL.
+- x86-64 Linux, or Windows with WSL (Windows Subsystem for Linux, e.g. Ubuntu
+  in WSL 2; build and run inside WSL)
+- `nasm` (2.14 or newer) and `ld` (binutils); `make` is optional
+- Ubuntu / Debian / WSL: `sudo apt install nasm make`
+
+## Build and run
 
 ```bash
 cd assembly
 make                 # or ./build.sh (needs only nasm and ld)
+./life-game
 ./life-game --difficulty 3 --seed 42
 ```
 
-Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
-`--name X`, `--max-turns N`, `--help`. The game data is compiled into the
-binary; after changing the JSON files run `make data` (`python3
-tools/gen_data.py`) and rebuild. Tests: `./tests/run.sh`; win rates:
-`./life-game --simulate`. Details: [`assembly/README.md`](assembly/README.md).
+## Options
 
-## Java version
+| Option | Meaning |
+|---|---|
+| `--seed N` | Random seed; the same seed replays the same game. |
+| `--delay MS` | Pause after each turn in milliseconds (default 300, 0 = none). |
+| `--difficulty N` | Difficulty code 1-5; without it you are asked. |
+| `--name X` | Hero name; without it the difficulty's name is used or you are asked. |
+| `--max-turns N` | End the game after N turns (default: no limit). |
+| `--help` | Show the options. |
 
-The Java version is the reference: time based battles with weapon wear and
-enchantments, level ups, weapon drops, events and infos with effects, totems,
-respawns or permadeath, and the Demon King as final boss.
+## Game data
+
+All content (weapons, enchantments, items, infos, events, locations, mobs
+and difficulties) is compiled into the binary from the tables in
+[`assembly/src/data.asm`](assembly/src/data.asm) and
+[`assembly/src/data.inc`](assembly/src/data.inc). They are edited by hand;
+change them and rebuild. How the tables work and how to add content is
+described in [`assembly/README.md`](assembly/README.md#game-data).
+
+## Tests and simulation
 
 ```bash
-cd java
-javac -cp "lib/*" -d out $(find src -name '*.java')
-java -cp "out:lib/*" Main
+cd assembly
+./tests/run.sh               # or: make test
+./life-game --simulate       # win rate per difficulty, seeds 1-200
 ```
 
-Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
-`--name X`, `--max-turns N`, `--help`. Details: [`java/README.md`](java/README.md).
+The tests play full games for every difficulty and check options, prompts,
+determinism, the turn limit, the delay and the win rates of the simulation.
+CI runs build, a smoke game and the tests on ubuntu-latest
+([`.github/workflows/assembly.yml`](.github/workflows/assembly.yml)).
+Rules, balance and details: [`assembly/README.md`](assembly/README.md).
 
 ## How this was made
 
-The assembly version in [`assembly/`](assembly/) was written entirely with AI
-(Claude by Anthropic): code, tests, simulation, CI workflow and documentation.
-It was checked with automated tests and the win rate simulation, not reviewed
-line by line by a person.
-
-The original Java version was written by Jannis Lauer. Most of the current
-Java code was added with AI (Claude by Anthropic): the bug fixes, the rules
-class, the time based battle, level ups, the Demon King, events and effects,
-the command line options, the end summary, the JUnit tests, the simulation, the
-CI workflow and the documentation.
+The assembly version was ported from the Java version of the game. The
+assembly code was written entirely with AI (Claude by Anthropic): code,
+tests, simulation, CI workflow and documentation. It was checked with
+automated tests and the win rate simulation, not reviewed line by line by a
+person.
 
 ## License
 
