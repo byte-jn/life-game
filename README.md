@@ -32,20 +32,25 @@ Umlauts are typed as replacement codes / Umlaute als Ersatzcodes:
 (sz) = ß    (Sz) = ẞ
 ```
 
-## Other versions / Weitere Versionen
+## Other Python versions / Weitere Python-Versionen
 
-| Branch | Content |
+| Branch / Tag | Content / Inhalt |
 |---|---|
-| `release/python` | this branch: Python, English and German |
-| `release/java` | rewrite in Java 17 (time based battles, level ups, Demon King, JSON data, tests) |
-| `release/rust` | port of the Java version to Rust |
-| `release/golang` | port of the Java version to Go |
-| `release/javascript` | port of the Java version to JavaScript (Node.js) |
-| `release/assembly` | port of the Java version to x86-64 assembly (Linux, WSL) |
-| `release/python-windowmode` | older German variant in a window (pygame) |
-| `feature/henry` | German variant with its own enemies, locations and weapons |
-| `plan/graphical-version` | plan for a graphical browser version |
-| tag `0.9.0` | first single-file version (June 2024), see the release "Life Game 0.9.0" |
+| `release/python` | this branch: English and German / dieser Branch: Englisch und Deutsch |
+| `feature/henry` | German variant with its own enemies, locations and weapons / deutsche Variante mit eigenen Gegnern, Orten und Waffen |
+| `release/python-windowmode` | German variant in a window (pygame) / deutsche Variante im Fenster (pygame) |
+| tag `0.9.0` | first single-file version (June 2024) / erste Version in einer Datei (Juni 2024) |
+
+## How this was made / Entstehung
+
+The game was written by Jannis Lauer. AI (Claude by Anthropic) made only small changes:
+the language prompt at the start (`choose_language` in `python/LifeGame.py`), the fix
+for the input mode in `python/fight.py`, this README and the repository structure.
+
+Das Spiel hat Jannis Lauer geschrieben. Mit KI (Claude von Anthropic) entstanden nur
+kleine Änderungen: die Sprachabfrage beim Start (`choose_language` in
+`python/LifeGame.py`), die Korrektur des Eingabemodus in `python/fight.py`, diese
+README und die Ordnerstruktur.
 
 ## License
 
