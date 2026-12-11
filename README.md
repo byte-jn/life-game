@@ -61,8 +61,8 @@ Rules, balance and details: [`assembly/README.md`](assembly/README.md).
 
 ## How this was made
 
-The assembly version was ported from the Java version of the game. The
-assembly code was written entirely with AI (Claude by Anthropic): code,
+The assembly version was ported from the Java version of the game by Jannis
+Lauer. The assembly code was written entirely with AI (Claude by Anthropic): code,
 tests, simulation, CI workflow and documentation. It was checked with
 automated tests and the win rate simulation, not reviewed line by line by a
 person.
