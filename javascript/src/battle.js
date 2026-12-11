@@ -97,7 +97,7 @@ export function damageWithSpread(weapon, enchantments, multiplier, spread) {
  * @param {import('./model.js').Weapon} weapon
  * @param {readonly import('./model.js').Enchantment[]} enchantments
  * @param {number} multiplier
- * @param {import('./rng.js').Random} random
+ * @param {import('./rng.js').RandomSource} random
  * @returns {number}
  */
 export function damage(weapon, enchantments, multiplier, random) {
@@ -110,7 +110,7 @@ export function damage(weapon, enchantments, multiplier, random) {
  * @param {import('./model.js').Player} player
  * @param {import('./model.js').Mob} mob a fresh copy, it is changed
  * @param {import('./catalog.js').Catalog} catalog
- * @param {import('./rng.js').Random} random
+ * @param {import('./rng.js').RandomSource} random
  * @param {import('./output.js').Output} out
  * @returns {BattleResult}
  */

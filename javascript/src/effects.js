@@ -52,7 +52,7 @@ function inGroup(group, filter) {
  * @param {import('./model.js').EventEffect} effect
  * @param {import('./model.js').Player} player
  * @param {import('./catalog.js').Catalog} catalog
- * @param {import('./rng.js').Random} random
+ * @param {import('./rng.js').RandomSource} random
  * @param {import('./output.js').Output} out
  */
 export function apply(effect, player, catalog, random, out) {

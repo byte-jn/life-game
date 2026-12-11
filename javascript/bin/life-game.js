@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @ts-check
 // Command line entry point: node bin/life-game.js --help
 import { main } from '../src/cli.js';
 

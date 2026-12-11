@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @ts-check
 // Plays 200 games per difficulty (seeds FIRST_SEED.., at most 200 turns, no
 // delay) and prints the win rates, like java/test/Simulation.java.
 //
@@ -24,6 +25,7 @@ const MAX_TURNS = 200;
  * @param {boolean} javaRandom
  */
 async function play(catalog, difficulty, firstSeed, javaRandom) {
+  /** @type {Record<string, number>} */
   const outcomes = { [GameOutcome.VICTORY]: 0, [GameOutcome.DEFEAT]: 0, [GameOutcome.TURN_LIMIT]: 0 };
   let turns = 0;
   let deaths = 0;

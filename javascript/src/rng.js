@@ -20,6 +20,15 @@ function rotl(value, shift) {
   return ((value << shift) | (value >>> (32 - shift))) >>> 0;
 }
 
+/**
+ * What the game needs from a random number generator; implemented by
+ * {@link Random} and by `JavaRandom`.
+ * @typedef {object} RandomSource
+ * @property {() => number} nextDouble uniform double in [0, 1)
+ * @property {(bound: number) => number} nextInt uniform integer in [0, bound)
+ * @property {<T>(list: readonly T[]) => T} pick random entry of a non-empty array
+ */
+
 export class Random {
   /**
    * @param {bigint | number} seed any integer; negative seeds use their 64 bit two's complement

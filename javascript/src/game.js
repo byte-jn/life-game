@@ -70,7 +70,7 @@ export class Game {
    * @param {import('./catalog.js').Catalog} catalog
    * @param {GameOptions} options
    * @param {import('./model.js').Player} player
-   * @param {Random} random
+   * @param {import('./rng.js').RandomSource} random
    * @param {import('./output.js').Output} out
    */
   constructor(catalog, options, player, random, out) {
@@ -95,7 +95,7 @@ export class Game {
    * @param {Partial<GameOptions>} options
    * @param {Console} [console]
    * @param {import('./output.js').Output} [out]
-   * @param {Random} [random] generator to use instead of one from the seed
+   * @param {import('./rng.js').RandomSource} [random] generator to use instead of one from the seed
    *   (any object with nextDouble, nextInt and pick, e.g. to replay a game with
    *   the random numbers of another implementation)
    * @returns {Promise<Game>}

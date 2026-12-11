@@ -263,7 +263,7 @@ function lineAndColumn(text, offset) {
  * @param {string} folder sub folder, one of {@link FOLDERS}
  * @param {string} file path, only used in error messages
  * @param {string} contents
- * @returns {Record<string, any>}
+ * @returns {any} the entity with all fields, defaults for missing ones
  */
 export function parseEntity(folder, file, contents) {
   const spec = /** @type {Record<string, Record<string, FieldReader>>} */ (SPECS)[folder];
@@ -299,7 +299,7 @@ export function parseEntity(folder, file, contents) {
 /** The raw content of all JSON files, before references are checked. */
 export class CatalogData {
   constructor() {
-    /** @type {Record<string, Record<string, any>[]>} */
+    /** Parsed files per folder. @type {Record<string, any[]>} */
     this.files = Object.fromEntries(FOLDERS.map((folder) => [folder, []]));
   }
 
@@ -686,7 +686,7 @@ function checkUnique(errors, kind, list) {
 /**
  * Checks codes and numbers of the difficulties.
  * @param {string[]} errors
- * @param {Record<string, any>[]} players
+ * @param {any[]} players
  */
 function checkDifficulties(errors, players) {
   const codes = new Set();

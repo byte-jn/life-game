@@ -85,11 +85,14 @@ export class Console {
       return null;
     }
     this.start();
-    /** @type {string | null | undefined} */
-    let line = this.lines.shift();
-    if (line === undefined) {
-      line = this.closed ? null : await new Promise((resolve) => this.waiting.push(resolve));
-    }
+    const buffered = this.lines.shift();
+    /** @type {string | null} */
+    const line =
+      buffered !== undefined
+        ? buffered
+        : this.closed
+          ? null
+          : await new Promise((resolve) => this.waiting.push(resolve));
     if (line === null) {
       this.eof = true;
       return null;
