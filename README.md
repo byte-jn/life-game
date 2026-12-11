@@ -43,6 +43,17 @@ Umlaute werden in den JSON-Dateien so geschrieben:
 | `(Ue)` / `(ue)` | Ü / ü |
 | `(sz)` / `(Sz)` | ß / ẞ |
 
+## Entstehung
+
+Das Spiel haben Jannis Lauer und Henry Rudolph geschrieben.
+Mit KI (Claude von Anthropic) überarbeitet wurden:
+
+- die Namen von Gegnern, Orten und Waffen (entschärft, Werte und Ränge unverändert)
+- Texte und Rechtschreibung im Spiel
+- der Absturz bei unbekannter Stärke im Zufallsmodus
+- der Code `(Sz)` für großes ß
+- diese README
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
