@@ -37,7 +37,7 @@ go run ./cmd/life-game --seed 1 --difficulty 3 --name Test --delay 0 --max-turns
 | `--difficulty N` | Difficulty code 1-5. Without it you are asked. |
 | `--name X` | Hero name. Without it the difficulty's name is used or you are asked. |
 | `--max-turns N` | End the game after N turns. Default: no limit. |
-| `--data DIR` | Data folder (Go and Rust only). |
+| `--data DIR` | Data folder (not in the Java version). |
 | `--help` | Show the options. |
 
 Without `--difficulty` and `--name` the game asks on the console. At the end
@@ -53,7 +53,7 @@ Java version, so a change in `java/resources/data/` applies to all versions.
 The rules, the balance table and the data format (how to add mobs, weapons
 and events) are described in [`../java/README.md`](../java/README.md).
 
-Without `--data` the folder is searched in this order (like the Rust port):
+Without `--data` the folder is searched in this order:
 
 1. `./resources/data`
 2. `../java/resources/data` (start from `go/`)
@@ -126,7 +126,7 @@ go run ./cmd/simulate                     # 200 games per difficulty, seeds 1-20
 go run ./cmd/simulate 1001                # other first seed
 ```
 
-The tests cover the same areas as the Java and Rust tests: loading and
+The tests cover the same areas as the Java tests: loading and
 validating all JSON files (also broken copies and invalid snippets), battle,
 weapon wear and breaking, totem/respawn/permadeath, level up, info effects,
 console input and EOF, command line parsing, reproducibility with a fixed
@@ -136,13 +136,13 @@ seed, whole games with the shared data and the balance targets of
 
 Win rates (200 games per difficulty, at most 200 turns, `--delay 0`):
 
-| Difficulty | Java seeds 1-200 | Rust seeds 1-200 | Go seeds 1-200 | Go seeds 1001- | Go seeds 5001- |
-|---|---|---|---|---|---|
-| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
-| 2 Don't hurt me | 98.0 % | 98.0 % | 99.0 % | 99.0 % | 98.5 % |
-| 3 Do or die | 62.0 % | 70.0 % | 67.0 % | 69.0 % | 65.5 % |
-| 4 Call me Terror | 13.5 % | 12.5 % | 12.5 % | 14.5 % | 14.5 % |
-| 5 Mein Leben | 2.0 % | 0.5 % | 1.0 % | 1.5 % | 1.5 % |
+| Difficulty | Java seeds 1-200 | Go seeds 1-200 | Go seeds 1001- | Go seeds 5001- |
+|---|---|---|---|---|
+| 1 Can I play, Daddy? | 100.0 % | 100.0 % | 100.0 % | 100.0 % |
+| 2 Don't hurt me | 98.0 % | 99.0 % | 99.0 % | 98.5 % |
+| 3 Do or die | 62.0 % | 67.0 % | 69.0 % | 65.5 % |
+| 4 Call me Terror | 13.5 % | 12.5 % | 14.5 % | 14.5 % |
+| 5 Mein Leben | 2.0 % | 1.0 % | 1.5 % | 1.5 % |
 
 Average turns and deaths per game are also close to Java (seeds 1-200,
 difficulty 3: Java 58 turns / 3.8 deaths, Go 58 turns / 3.5 deaths).
@@ -151,7 +151,7 @@ difficulty 3: Java 58 turns / 3.8 deaths, Go 58 turns / 3.5 deaths).
 
 - **Random numbers:** Go uses PCG from `math/rand/v2`, Java uses
   `java.util.Random`. The same seed therefore plays a different (but again
-  reproducible) game than in Java or Rust; the win rates stay in the same
+  reproducible) game than in Java; the win rates stay in the same
   range (table above).
 - `--data DIR` chooses the data folder, and the data is also found when the
   program is not started from the data's parent folder.

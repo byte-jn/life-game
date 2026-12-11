@@ -39,7 +39,18 @@ java -cp "out:lib/*" Main
 Options: `--seed N`, `--delay MS` (default 300), `--difficulty N` (1-5),
 `--name X`, `--max-turns N`, `--help`. Details: [`java/README.md`](java/README.md).
 
-The Rust port of the Java version is on the branch `release/rust`.
+## How this was made
+
+The Go version in [`go/`](go/) was written entirely with AI
+(Claude by Anthropic): code, tests, simulation, CI workflow and documentation.
+It was checked with automated tests and the win rate simulation, not reviewed
+line by line by a person.
+
+The original Java version was written by Jannis Lauer. Most of the current
+Java code was added with AI (Claude by Anthropic): the bug fixes, the rules
+class, the time based battle, level ups, the Demon King, events and effects,
+the command line options, the end summary, the JUnit tests, the simulation, the
+CI workflow and the documentation.
 
 ## License
 
