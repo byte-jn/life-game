@@ -1,0 +1,10 @@
+{
+  "name": "Fire",
+  "description": "Flames lick along the blade: more damage, but slower swings and faster wear.",
+  "change": {
+    "durabilityIncrease": -10,
+    "damageIncrease": 15,
+    "coolDownIncrease": 10
+  }
+}
+
